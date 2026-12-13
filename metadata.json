@@ -1,0 +1,6 @@
+{
+  "name": "Center",
+  "description": "Center — Nine Men's Morris traditional Indian strategy board game for two players or vs computer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

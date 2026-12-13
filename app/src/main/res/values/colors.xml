@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="pearl_bg">#FFF4F8FD</color>
+    <color name="sky_accent">#FF5EB1F3</color>
+    <color name="baby_pink_accent">#FFF4A6C1</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

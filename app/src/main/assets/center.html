@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4f8fd">
+<title>Center — Nine Men's Morris</title>
+<style>
+:root{
+  --bg-top:#eaf4ff;
+  --bg-mid:#fcf8fb;
+  --bg-bot:#fde9f1;
+  --card:rgba(255,255,255,0.92);
+  --card-border:rgba(155,204,242,0.55);
+  --ink:#1b263b;
+  --muted:#5d6d84;
+  --pink:#ec749b;
+  --pink-soft:#fde7ef;
+  --pink-border:#f5b4ca;
+  --sky:#4aa3e8;
+  --sky-soft:#e7f4ff;
+  --sky-border:#9fd1fa;
+  --board:linear-gradient(145deg,#ffffff,#eef6fe);
+  --board-rim:#b8d9f4;
+  --line:#7aa3c7;
+  --p1:#ec749b;
+  --p2:#4aa3e8;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{
+  margin:0;
+  padding:0;
+  width:100%;
+}
+body{
+  padding-bottom:28px;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(155,209,250,0.42), transparent 44%),
+    radial-gradient(circle at 88% 14%, rgba(246,182,206,0.42), transparent 46%),
+    linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bot) 100%);
+  color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+header{
+  text-align:center;
+  padding:16px 16px 8px;
+}
+header .eyebrow{
+  display:inline-block;
+  padding:6px 14px;
+  border-radius:999px;
+  background:linear-gradient(90deg,#e4f2ff,#fde7f0);
+  border:1px solid rgba(164,205,240,0.6);
+  color:#345678;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font:700 10px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  box-shadow:0 4px 14px rgba(109,153,196,0.12);
+}
+h1{
+  margin:8px 0 2px;
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(28px,6.5vw,44px);
+  font-weight:700;
+  letter-spacing:.03em;
+  background:linear-gradient(120deg,#24476e 0%,#4079b3 48%,#c4517d 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+header p{
+  margin:0;
+  color:var(--muted);
+  font-size:13px;
+  font-weight:500;
+}
+.app{
+  width:min(1080px,94vw);
+  margin:10px auto 22px;
+  display:grid;
+  grid-template-columns:minmax(280px,1.15fr) minmax(270px,.85fr);
+  gap:14px;
+}
+.card{
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:22px;
+  padding:15px;
+  box-shadow:0 14px 34px rgba(74,106,144,0.09),0 3px 10px rgba(226,134,168,0.07);
+}
+.board-card{
+  padding:13px;
+}
+.board-wrap{
+  background:var(--board);
+  border-radius:18px;
+  padding:clamp(8px,2.2vw,16px);
+  border:1.5px solid var(--board-rim);
+  box-shadow:inset 0 2px 10px rgba(255,255,255,0.85),inset 0 -8px 20px rgba(124,162,199,0.16),0 8px 22px rgba(96,133,173,0.12);
+}
+svg{
+  display:block;
+  width:100%;
+  height:auto;
+  touch-action:manipulation;
+}
+.board-lines{
+  stroke:var(--line);
+  stroke-width:2.6;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.hit-target{
+  fill:transparent;
+  stroke:none;
+  cursor:pointer;
+}
+.point{
+  cursor:pointer;
+  stroke:var(--line);
+  stroke-width:2;
+  fill:#ffffff;
+  pointer-events:none;
+}
+.point.selected{
+  stroke:#ec749b;
+  stroke-width:4.5;
+  fill:#fff5f9;
+  filter:drop-shadow(0 0 6px rgba(236,116,155,0.65));
+}
+.point.legal{
+  stroke:#3b9ae1;
+  stroke-width:3.4;
+  fill:#eef7ff;
+  filter:drop-shadow(0 0 4px rgba(74,163,232,0.5));
+}
+.piece{
+  stroke:#ffffff;
+  stroke-width:2.4;
+  filter:drop-shadow(0 3px 4px rgba(42,67,98,0.28));
+  pointer-events:none;
+}
+.piece.p1{fill:var(--p1)}
+.piece.p2{fill:var(--p2)}
+.piece-sheen{
+  fill:rgba(255,255,255,0.34);
+  pointer-events:none;
+}
+.side{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.score-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.player{
+  padding:11px 12px;
+  border-radius:16px;
+  background:#f8fbff;
+  border:1.5px solid #e2ecf7;
+  transition:all .2s ease;
+}
+.player.p1-card.active{
+  background:linear-gradient(145deg,#fff5f8,#fde8f1);
+  border-color:var(--pink);
+  box-shadow:0 6px 18px rgba(236,116,155,0.18);
+}
+.player.p2-card.active{
+  background:linear-gradient(145deg,#f4faff,#e4f2ff);
+  border-color:var(--sky);
+  box-shadow:0 6px 18px rgba(74,163,232,0.18);
+}
+.player strong{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+}
+.dot{
+  width:12px;
+  height:12px;
+  border-radius:50%;
+  display:inline-block;
+  border:1.5px solid #ffffff;
+  box-shadow:0 1px 3px rgba(0,0,0,0.18);
+}
+.p1dot{background:var(--p1)}
+.p2dot{background:var(--p2)}
+.count{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:24px;
+  font-weight:700;
+  margin-top:3px;
+  color:var(--ink);
+}
+.sub{
+  font-size:12px;
+  color:var(--muted);
+}
+.status{
+  margin-top:10px;
+  background:linear-gradient(90deg,#f2f8ff 0%,#fff4f8 100%);
+  border:1px solid #dceaf8;
+  border-left:4px solid var(--sky);
+  padding:11px 13px;
+  border-radius:12px;
+  font-size:14px;
+  line-height:1.45;
+  font-weight:500;
+  color:var(--ink);
+  min-height:48px;
+}
+h2{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:18px;
+  margin:0 0 11px;
+  color:#233754;
+}
+.section-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-bottom:11px;
+}
+.section-head h2{margin:0}
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+}
+button,select,input{
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  font-size:14px;
+}
+button{
+  border:1px solid #d5e6f7;
+  background:linear-gradient(180deg,#ffffff,#f3f8fe);
+  color:#203551;
+  font-weight:600;
+  border-radius:13px;
+  padding:11px 12px;
+  min-height:46px;
+  cursor:pointer;
+  box-shadow:0 4px 12px rgba(72,113,157,0.08);
+  transition:transform .12s,box-shadow .15s,background .15s;
+}
+button:active:not(:disabled){transform:scale(0.97)}
+button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
+button.primary{
+  background:linear-gradient(135deg,#56acf0 0%,#eb7da4 100%);
+  border-color:transparent;
+  color:#ffffff;
+  box-shadow:0 8px 20px rgba(96,154,218,0.28);
+}
+button.pink-tint{
+  background:linear-gradient(180deg,#fff7fa,#fdeaf2);
+  border-color:#f4c0d3;
+  color:#8f3255;
+}
+button.small-btn{
+  padding:7px 12px;
+  min-height:36px;
+  font-size:12px;
+  border-radius:999px;
+  background:#fff4f8;
+  border-color:#f3bfd2;
+  color:#8a3556;
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:9px;
+}
+.stat-box{
+  background:linear-gradient(145deg,#f8fbff,#fff7fa);
+  border:1px solid #e2edf8;
+  border-radius:14px;
+  padding:10px 12px;
+}
+.stat-label{
+  font-size:11px;
+  font-weight:600;
+  color:var(--muted);
+  text-transform:uppercase;
+  letter-spacing:.05em;
+}
+.stat-value{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:21px;
+  font-weight:700;
+  color:#2c669e;
+  margin-top:3px;
+}
+.stat-box:nth-child(even) .stat-value{
+  color:#c24d7a;
+}
+.settings{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+label{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+}
+select,input[type=color]{
+  width:100%;
+  background:#f8fbff;
+  color:var(--ink);
+  border:1.5px solid #d7e7f7;
+  border-radius:12px;
+  padding:8px 10px;
+  min-height:44px;
+}
+input[type=color]{
+  padding:4px;
+  background:#ffffff;
+}
+.help{
+  font-size:13.5px;
+  line-height:1.6;
+  color:#3c4d66;
+  margin:0;
+  padding-left:20px;
+}
+.help li{margin:5px 0}
+footer{
+  text-align:center;
+  color:var(--muted);
+  font-size:12px;
+  padding:4px 12px 20px;
+}
+@media(max-width:760px){
+  .app{grid-template-columns:1fr;width:min(620px,94vw);margin-top:6px}
+  .board-card{order:1}
+  .side{order:2}
+  .card{padding:13px;border-radius:20px}
+  header{padding-top:12px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Traditional Indian Strategy</div>
+  <h1>Center</h1>
+  <p>Nine Men's Morris · Silk &amp; Sky Edition</p>
+</header>
+<main class="app">
+  <section class="card board-card">
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 600 600" role="img" aria-label="Nine Men's Morris board">
+        <g class="board-lines">
+          <rect x="55" y="55" width="490" height="490" rx="8"/>
+          <rect x="137" y="137" width="326" height="326" rx="6"/>
+          <rect x="219" y="219" width="162" height="162" rx="4"/>
+          <path d="M300 55V219 M545 300H381 M300 545V381 M55 300H219"/>
+        </g>
+        <g id="points"></g><g id="pieces"></g>
+      </svg>
+    </div>
+  </section>
+  <aside class="side">
+    <section class="card">
+      <div class="score-row">
+        <div class="player p1-card active" id="player1"><strong><i class="dot p1dot"></i> Player 1</strong><div class="count" id="count1">9</div><div class="sub" id="left1">9 to place</div></div>
+        <div class="player p2-card" id="player2"><strong id="p2label"><i class="dot p2dot"></i> Player 2</strong><div class="count" id="count2">9</div><div class="sub" id="left2">9 to place</div></div>
+      </div>
+      <div class="status" id="status" aria-live="polite">Player 1: place a goti on an empty point.</div>
+    </section>
+    <section class="card">
+      <h2>Game controls</h2>
+      <div class="controls">
+        <button id="undo" type="button" disabled>↶ Undo</button>
+        <button id="redo" type="button" disabled>↷ Redo</button>
+        <button id="restart" type="button" class="primary">＋ New game</button>
+        <button id="hint" type="button" class="pink-tint">✦ Hint</button>
+      </div>
+    </section>
+    <section class="card">
+      <div class="section-head">
+        <h2>High scores &amp; progress</h2>
+        <button id="resetStats" type="button" class="small-btn">Reset stats</button>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-box"><div class="stat-label">Player 1 wins</div><div class="stat-value" id="statP1Wins">0</div></div>
+        <div class="stat-box"><div class="stat-label">P2 / CPU wins</div><div class="stat-value" id="statP2Wins">0</div></div>
+        <div class="stat-box"><div class="stat-label">Best win (moves)</div><div class="stat-value" id="statBestMoves">—</div></div>
+        <div class="stat-box"><div class="stat-label">P1 win streak</div><div class="stat-value" id="statStreak">0</div></div>
+      </div>
+      <p class="sub" id="statGames" style="margin:10px 0 0">Games completed: 0 · Progress saved automatically</p>
+    </section>
+    <section class="card">
+      <h2>Personalise your board</h2>
+      <div class="settings">
+        <label>Player 1 colour<input id="color1" type="color" value="#ec749b"></label>
+        <label>Player 2 colour<input id="color2" type="color" value="#4aa3e8"></label>
+        <label>Board theme
+          <select id="theme">
+            <option value="pearl">Pearl &amp; Sky</option>
+            <option value="blush">Baby Pink Silk</option>
+            <option value="sky">Serene Sky</option>
+            <option value="champagne">Champagne Cream</option>
+            <option value="mint">Mint Whisper</option>
+          </select>
+        </label>
+        <label>One-time mill lines
+          <select id="millRule">
+            <option value="on" selected>ON · each player, each line once</option>
+            <option value="off">OFF · standard repeat mills</option>
+          </select>
+        </label>
+        <label>Play mode
+          <select id="mode">
+            <option value="local">Two players · same phone</option>
+            <option value="computer">Play vs computer</option>
+          </select>
+        </label>
+        <label>Computer difficulty
+          <select id="difficulty">
+            <option value="easy">Easy</option>
+            <option value="medium">Medium</option>
+            <option value="hard">High</option>
+          </select>
+        </label>
+      </div>
+      <p class="sub" style="margin:10px 0 0">Choose Easy, Medium or High against the computer, or pass-and-play locally.</p>
+    </section>
+    <section class="card">
+      <h2>How to play</h2>
+      <ol class="help">
+        <li>Each player has 9 gotis. Take turns placing them on the 24 points.</li>
+        <li>Make a straight line of 3 to form a <b>mill</b> and capture one opponent goti.</li>
+        <li>After placing all pieces, move one goti along a connected line to an empty point.</li>
+        <li>With exactly 3 gotis, you may fly to any empty point.</li>
+        <li>Win by leaving your opponent with fewer than 3 gotis or no legal move.</li>
+      </ol>
+    </section>
+  </aside>
+</main>
+<footer>Center · Nine Men's Morris · Progress saved locally.</footer>
+<script>
+(() => {
+const coords=[[55,55],[300,55],[545,55],[545,300],[545,545],[300,545],[55,545],[55,300],[137,137],[300,137],[463,137],[463,300],[463,463],[300,463],[137,463],[137,300],[219,219],[300,219],[381,219],[381,300],[381,381],[300,381],[219,381],[219,300]];
+const mills=[[0,1,2],[2,3,4],[4,5,6],[6,7,0],[8,9,10],[10,11,12],[12,13,14],[14,15,8],[16,17,18],[18,19,20],[20,21,22],[22,23,16],[1,9,17],[3,11,19],[5,13,21],[7,15,23]];
+const adj=[[1,7],[0,2,9],[1,3],[2,4,11],[3,5],[4,6,13],[5,7],[6,0,15],[9,15],[8,10,1,17],[9,11],[10,12,3,19],[11,13],[12,14,5,21],[13,15],[14,8,7,23],[17,23],[16,18,9],[17,19],[18,20,11],[19,21],[20,22,13],[21,23],[22,16,15]];
+const $=id=>document.getElementById(id);
+
+const Storage = {
+  hasBridge() {
+    return typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge !== null;
+  },
+  saveProgress(payload) {
+    const json = JSON.stringify(payload);
+    try { localStorage.setItem('center_game_progress', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveGameProgress === 'function') {
+      try { window.AndroidBridge.saveGameProgress(json); } catch (_) {}
+    }
+  },
+  loadProgress() {
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadGameProgress === 'function') {
+      try { raw = window.AndroidBridge.loadGameProgress() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_game_progress') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  },
+  clearProgress() {
+    try { localStorage.removeItem('center_game_progress'); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.clearGameProgress === 'function') {
+      try { window.AndroidBridge.clearGameProgress(); } catch (_) {}
+    }
+  },
+  saveScores(scoresObj) {
+    const json = JSON.stringify(scoresObj);
+    try { localStorage.setItem('center_high_scores', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveHighScores === 'function') {
+      try { window.AndroidBridge.saveHighScores(json); } catch (_) {}
+    }
+  },
+  loadScores() {
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadHighScores === 'function') {
+      try { raw = window.AndroidBridge.loadHighScores() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_high_scores') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  },
+  saveSettings(settingsObj) {
+    const json = JSON.stringify(settingsObj);
+    try { localStorage.setItem('center_settings', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveSettings === 'function') {
+      try { window.AndroidBridge.saveSettings(json); } catch (_) {}
+    }
+  },
+  loadSettings() {
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadSettings === 'function') {
+      try { raw = window.AndroidBridge.loadSettings() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_settings') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
+  }
+};
+
+let state, undoStack = [], redoStack = [], busy = false;
+let highScores = {
+  p1Wins: 0,
+  p2Wins: 0,
+  computerWins: 0,
+  gamesPlayed: 0,
+  bestWinMoves: null,
+  p1Streak: 0,
+  bestStreak: 0
+};
+
+function fresh() {
+  return {
+    b: Array(24).fill(0),
+    placed: [0, 0],
+    usedMills: [[], []],
+    turn: 1,
+    selected: -1,
+    capture: false,
+    winner: 0,
+    moveCount: 0,
+    scored: false,
+    message: "Player 1: place a goti on an empty point."
+  };
+}
+
+function clone(s) { return JSON.parse(JSON.stringify(s)); }
+function count(s, p) { return s.b.filter(x => x === p).length; }
+function inMill(s, i, p) { return mills.some(m => m.includes(i) && m.every(j => s.b[j] === p)); }
+function legalMoves(s, p) {
+  const flying = count(s, p) === 3, moves = [];
+  s.b.forEach((v, i) => {
+    if (v !== p) return;
+    (flying ? s.b.map((x, j) => x === 0 ? j : -1).filter(j => j >= 0) : adj[i].filter(j => s.b[j] === 0))
+      .forEach(j => moves.push([i, j]));
+  });
+  return moves;
+}
+
+function persistProgress() {
+  Storage.saveProgress({
+    state,
+    undoStack: undoStack.slice(-60),
+    redoStack: redoStack.slice(-60)
+  });
+}
+
+function persistSettings() {
+  Storage.saveSettings({
+    schema: 2,
+    color1: $('color1').value,
+    color2: $('color2').value,
+    theme: $('theme').value,
+    millRule: $('millRule').value,
+    mode: $('mode').value,
+    difficulty: $('difficulty').value
+  });
+}
+
+function applyVisualSettings() {
+  document.documentElement.style.setProperty('--p1', $('color1').value);
+  document.documentElement.style.setProperty('--p2', $('color2').value);
+  const themes = {
+    pearl: ['linear-gradient(145deg,#ffffff,#eef6fe)', '#b8d9f4', '#7aa3c7'],
+    blush: ['linear-gradient(145deg,#fff9fb,#fdebf3)', '#f4c0d4', '#bc7291'],
+    sky: ['linear-gradient(145deg,#f6fbff,#e2f1fe)', '#a8d3f6', '#4f86b7'],
+    champagne: ['linear-gradient(145deg,#fffcf6,#f8eee0)', '#e5d3bc', '#9c7e5e'],
+    mint: ['linear-gradient(145deg,#f6fcf9,#e5f6ed)', '#b4dec7', '#4e8a6b']
+  };
+  const [b, rim, l] = themes[$('theme').value] || themes.pearl;
+  document.documentElement.style.setProperty('--board', b);
+  document.documentElement.style.setProperty('--board-rim', rim);
+  document.documentElement.style.setProperty('--line', l);
+  const p2Label = $('mode').value === 'computer' ? 'Computer' : 'Player 2';
+  $('p2label').innerHTML = `<i class="dot p2dot"></i> ${p2Label}`;
+}
+
+function renderStats() {
+  $('statP1Wins').textContent = String(highScores.p1Wins || 0);
+  $('statP2Wins').textContent = String((highScores.p2Wins || 0) + (highScores.computerWins || 0));
+  $('statBestMoves').textContent = highScores.bestWinMoves ? String(highScores.bestWinMoves) : '—';
+  $('statStreak').textContent = String(highScores.p1Streak || 0);
+  $('statGames').textContent = `Games completed: ${highScores.gamesPlayed || 0} · Best streak: ${highScores.bestStreak || 0}`;
+}
+
+function recordWinnerIfNeeded() {
+  if (!state.winner || state.scored) return;
+  state.scored = true;
+  highScores.gamesPlayed = (highScores.gamesPlayed || 0) + 1;
+  if (state.winner === 1) {
+    highScores.p1Wins = (highScores.p1Wins || 0) + 1;
+    highScores.p1Streak = (highScores.p1Streak || 0) + 1;
+    if (highScores.p1Streak > (highScores.bestStreak || 0)) {
+      highScores.bestStreak = highScores.p1Streak;
+    }
+    if (state.moveCount > 0 && (!highScores.bestWinMoves || state.moveCount < highScores.bestWinMoves)) {
+      highScores.bestWinMoves = state.moveCount;
+    }
+  } else {
+    highScores.p1Streak = 0;
+    if ($('mode').value === 'computer') {
+      highScores.computerWins = (highScores.computerWins || 0) + 1;
+    } else {
+      highScores.p2Wins = (highScores.p2Wins || 0) + 1;
+    }
+  }
+  Storage.saveScores(highScores);
+  renderStats();
+}
+
+function save() {
+  undoStack.push(clone(state));
+  if (undoStack.length > 200) undoStack.shift();
+  redoStack = [];
+  updateButtons();
+}
+
+function updateButtons() {
+  $('undo').disabled = !undoStack.length;
+  $('redo').disabled = !redoStack.length;
+}
+
+function playerName(p) {
+  if (p === 2 && $('mode').value === 'computer') return 'Computer';
+  return `Player ${p}`;
+}
+
+function endTurn(next) {
+  state.turn = next;
+  state.selected = -1;
+  const placementComplete = state.placed[0] === 9 && state.placed[1] === 9;
+  if (placementComplete && (count(state, next) < 3 || legalMoves(state, next).length === 0)) {
+    state.winner = next === 1 ? 2 : 1;
+    state.message = `${playerName(state.winner)} wins!`;
+    recordWinnerIfNeeded();
+  } else {
+    state.message = `${playerName(next)}'s turn.`;
+  }
+}
+
+function afterAction(i) {
+  const player = state.turn, used = state.usedMills[player - 1];
+  const completed = mills.map((m, index) => ({ m, index })).filter(({ m }) => m.includes(i) && m.every(j => state.b[j] === player));
+  const freshMills = completed.filter(({ index }) => !used.includes(index));
+  freshMills.forEach(({ index }) => used.push(index));
+  const oneTime = $('millRule').value === 'on';
+  if (oneTime ? freshMills.length > 0 : completed.length > 0) {
+    state.capture = true;
+    state.message = `Mill! ${playerName(player)}, capture an opponent goti.`;
+  } else {
+    endTurn(player === 1 ? 2 : 1);
+  }
+}
+
+function clickPoint(i) {
+  if (state.winner || busy) return;
+  if (state.capture) {
+    const enemy = state.turn === 1 ? 2 : 1;
+    if (state.b[i] !== enemy) return;
+    const enemyMillPieces = state.b.map((v, j) => v === enemy && inMill(state, j, enemy) ? j : -1).filter(j => j >= 0);
+    if (inMill(state, i, enemy) && enemyMillPieces.length < count(state, enemy)) return;
+    save();
+    state.b[i] = 0;
+    state.capture = false;
+    state.moveCount = (state.moveCount || 0) + 1;
+    if (state.placed[0] === 9 && state.placed[1] === 9 && count(state, enemy) < 3) {
+      state.winner = state.turn;
+      state.message = `${playerName(state.turn)} wins!`;
+      recordWinnerIfNeeded();
+    } else {
+      endTurn(enemy);
+    }
+    render();
+    persistProgress();
+    maybeComputer();
+    return;
+  }
+  const p = state.turn;
+  if (state.placed[0] < 9 || state.placed[1] < 9) {
+    if (state.b[i] !== 0) return;
+    save();
+    state.b[i] = p;
+    state.placed[p - 1]++;
+    state.moveCount = (state.moveCount || 0) + 1;
+    afterAction(i);
+    render();
+    persistProgress();
+    maybeComputer();
+    return;
+  }
+  if (state.selected < 0) {
+    if (state.b[i] === p) {
+      state.selected = i;
+      state.message = count(state, p) === 3 ? "3 gotis left: select any empty point to fly." : "Select a connected empty point.";
+    }
+    render();
+    return;
+  }
+  if (state.b[i] === p) {
+    state.selected = i;
+    render();
+    return;
+  }
+  if (state.b[i] !== 0) return;
+  const from = state.selected;
+  if (count(state, p) !== 3 && !adj[from].includes(i)) return;
+  save();
+  state.b[i] = p;
+  state.b[from] = 0;
+  state.selected = -1;
+  state.moveCount = (state.moveCount || 0) + 1;
+  afterAction(i);
+  render();
+  persistProgress();
+  maybeComputer();
+}
+
+function render() {
+  const points = $('points'), pieces = $('pieces');
+  points.innerHTML = '';
+  pieces.innerHTML = '';
+  const selectedTargets = new Set();
+  if (state.selected >= 0 && state.placed[0] === 9 && state.placed[1] === 9 && !state.capture) {
+    const flying = count(state, state.turn) === 3;
+    if (flying) {
+      state.b.forEach((v, idx) => { if (v === 0) selectedTargets.add(idx); });
+    } else {
+      adj[state.selected].forEach(idx => { if (state.b[idx] === 0) selectedTargets.add(idx); });
+    }
+  }
+  coords.forEach(([x, y], i) => {
+    const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    hit.setAttribute('cx', x);
+    hit.setAttribute('cy', y);
+    hit.setAttribute('r', 26);
+    hit.setAttribute('class', 'hit-target');
+    hit.addEventListener('click', () => clickPoint(i));
+    points.appendChild(hit);
+
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', state.selected === i ? 15 : (selectedTargets.has(i) ? 13 : 11));
+    let cls = 'point';
+    if (state.selected === i) cls += ' selected';
+    else if (selectedTargets.has(i)) cls += ' legal';
+    c.setAttribute('class', cls);
+    points.appendChild(c);
+
+    if (state.b[i]) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      p.setAttribute('cx', x);
+      p.setAttribute('cy', y);
+      p.setAttribute('r', 19.5);
+      p.setAttribute('class', 'piece ' + (state.b[i] === 1 ? 'p1' : 'p2'));
+      p.style.fill = state.b[i] === 1 ? $('color1').value : $('color2').value;
+      pieces.appendChild(p);
+
+      const sheen = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      sheen.setAttribute('cx', x - 5);
+      sheen.setAttribute('cy', y - 5);
+      sheen.setAttribute('r', 6);
+      sheen.setAttribute('class', 'piece-sheen');
+      pieces.appendChild(sheen);
+    }
+  });
+  $('count1').textContent = count(state, 1);
+  $('count2').textContent = count(state, 2);
+  $('left1').textContent = `${9 - state.placed[0]} to place`;
+  $('left2').textContent = `${9 - state.placed[1]} to place`;
+  $('player1').classList.toggle('active', state.turn === 1 && !state.winner);
+  $('player2').classList.toggle('active', state.turn === 2 && !state.winner);
+  $('status').textContent = state.message;
+  updateButtons();
+}
+
+function undo() {
+  if (!undoStack.length || busy) return;
+  redoStack.push(clone(state));
+  state = undoStack.pop();
+  render();
+  persistProgress();
+}
+
+function redo() {
+  if (!redoStack.length || busy) return;
+  undoStack.push(clone(state));
+  state = redoStack.pop();
+  render();
+  persistProgress();
+  maybeComputer();
+}
+
+function restart() {
+  busy = false;
+  state = fresh();
+  undoStack = [];
+  redoStack = [];
+  Storage.clearProgress();
+  render();
+  persistProgress();
+}
+
+function hint() {
+  if (state.winner) return;
+  if (state.capture) {
+    $('status').textContent = 'Capture a piece that is not protected by a mill, if possible.';
+    return;
+  }
+  if (state.placed[state.turn - 1] < 9) {
+    const i = state.b.findIndex(x => x === 0);
+    $('status').textContent = `Try placing at point ${i + 1}; look for a line of three.`;
+    return;
+  }
+  const moves = legalMoves(state, state.turn);
+  if (!moves.length) return;
+  const [from, to] = moves.find(([a, b]) => {
+    const test = clone(state);
+    test.b[b] = test.b[a];
+    test.b[a] = 0;
+    return inMill(test, b, state.turn);
+  }) || moves[0];
+  state.selected = from;
+  render();
+  $('status').textContent = `Hint: move goti ${from + 1} to point ${to + 1}.`;
+}
+
+function lineWouldForm(board, i, p) {
+  return mills.some(m => m.includes(i) && m.filter(j => board[j] === p).length === 2 && m.some(j => board[j] === 0));
+}
+
+function millCreated(before, after, from, to, p) {
+  const used = state.usedMills[p - 1], formed = [];
+  mills.forEach((m, index) => {
+    if (m.includes(to) && m.every(j => after[j] === p) && !used.includes(index)) formed.push(index);
+  });
+  return $('millRule').value === 'on' ? formed.length > 0 : inMill({ b: after }, to, p);
+}
+
+function evaluateBoard(board, p) {
+  const enemy = p === 1 ? 2 : 1;
+  let score = (board.filter(x => x === p).length - board.filter(x => x === enemy).length) * 115;
+  for (let i = 0; i < 24; i++) {
+    if (board[i] === p) {
+      if (inMill({ b: board }, i, p)) score += 9;
+      if ([1, 3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23].includes(i)) score += 2;
+    }
+    if (board[i] === enemy && inMill({ b: board }, i, enemy)) score -= 9;
+  }
+  mills.forEach(m => {
+    const own = m.filter(i => board[i] === p).length, opp = m.filter(i => board[i] === enemy).length, empty = m.filter(i => board[i] === 0).length;
+    if (opp === 0) {
+      if (own === 2 && empty === 1) score += 24;
+      else if (own === 1 && empty === 2) score += 4;
+    }
+    if (own === 0) {
+      if (opp === 2 && empty === 1) score -= 29;
+      else if (opp === 1 && empty === 2) score -= 3;
+    }
+  });
+  const myMob = board.reduce((n, v, i) => n + (v === p ? adj[i].filter(j => board[j] === 0).length : 0), 0);
+  const opMob = board.reduce((n, v, i) => n + (v === enemy ? adj[i].filter(j => board[j] === 0).length : 0), 0);
+  score += (myMob - opMob) * 1.5;
+  return score;
+}
+
+function chooseComputerCapture() {
+  const enemy = 1, targets = state.b.map((v, i) => v === enemy ? i : -1).filter(i => i >= 0);
+  const exposed = targets.filter(i => !inMill(state, i, enemy));
+  const choices = exposed.length ? exposed : targets;
+  const target = choices.sort((a, b) => {
+    const threat = i => mills.filter(m => m.includes(i) && m.filter(j => state.b[j] === enemy).length === 2).length;
+    return threat(b) - threat(a);
+  })[0];
+  if (target !== undefined) clickPoint(target);
+}
+
+function chooseComputerMove() {
+  const p = 2, difficulty = $('difficulty').value, placing = state.placed[1] < 9;
+  const moves = placing ? state.b.map((v, i) => v === 0 ? [-1, i] : null).filter(Boolean) : legalMoves(state, p);
+  if (!moves.length) return null;
+  const scored = moves.map(([from, to]) => {
+    const board = state.b.slice();
+    if (from >= 0) board[from] = 0;
+    board[to] = p;
+    let score = evaluateBoard(board, p);
+    const formed = millCreated(state.b, board, from, to, p);
+    if (formed) score += difficulty === 'easy' ? 100 : 180;
+    if (difficulty !== 'easy') {
+      if (lineWouldForm(board, to, p)) score += difficulty === 'hard' ? 18 : 10;
+      if (lineWouldForm(board, to, 1)) score += difficulty === 'hard' ? 26 : 17;
+    }
+    if (difficulty === 'hard') {
+      let worst = 0;
+      const replies = state.placed[0] < 9 ? board.map((v, i) => v === 0 ? [-1, i] : null).filter(Boolean) : legalMoves({ b: board }, 1);
+      replies.forEach(([rf, rt]) => {
+        const next = board.slice();
+        if (rf >= 0) next[rf] = 0;
+        next[rt] = 1;
+        let reply = evaluateBoard(next, p);
+        if (millCreated(board, next, rf, rt, 1)) reply -= 85;
+        if (reply < worst) worst = reply;
+      });
+      score += worst * .55;
+    }
+    if (difficulty === 'easy') score += Math.random() * 30;
+    else score += Math.random() * (difficulty === 'medium' ? 2 : .5);
+    return { from, to, score, formed };
+  });
+  scored.sort((a, b) => b.score - a.score);
+  return scored[0];
+}
+
+function maybeComputer() {
+  const mode = $('mode').value;
+  if (mode !== 'computer' || state.turn !== 2 || state.winner || busy) return;
+  busy = true;
+  setTimeout(() => {
+    if (state.winner || state.turn !== 2) { busy = false; return; }
+    busy = false;
+    if (state.capture) { chooseComputerCapture(); return; }
+    const move = chooseComputerMove();
+    if (!move) return;
+    if (move.from >= 0) { state.selected = move.from; render(); }
+    clickPoint(move.to);
+  }, 450);
+}
+
+function bindEvents() {
+  $('undo').addEventListener('click', undo);
+  $('redo').addEventListener('click', redo);
+  $('restart').addEventListener('click', restart);
+  $('hint').addEventListener('click', hint);
+  $('resetStats').addEventListener('click', () => {
+    highScores = { p1Wins: 0, p2Wins: 0, computerWins: 0, gamesPlayed: 0, bestWinMoves: null, p1Streak: 0, bestStreak: 0 };
+    Storage.saveScores(highScores);
+    renderStats();
+  });
+  $('color1').addEventListener('input', () => { applyVisualSettings(); persistSettings(); render(); });
+  $('color2').addEventListener('input', () => { applyVisualSettings(); persistSettings(); render(); });
+  $('theme').addEventListener('change', () => { applyVisualSettings(); persistSettings(); });
+  $('millRule').addEventListener('change', () => { persistSettings(); });
+  $('difficulty').addEventListener('change', () => { persistSettings(); });
+  $('mode').addEventListener('change', () => { applyVisualSettings(); persistSettings(); restart(); });
+}
+
+function init() {
+  try {
+    bindEvents();
+    const savedSettings = Storage.loadSettings();
+    if (savedSettings && savedSettings.schema === 2) {
+      if (savedSettings.color1) $('color1').value = savedSettings.color1;
+      if (savedSettings.color2) $('color2').value = savedSettings.color2;
+      if (savedSettings.theme) $('theme').value = savedSettings.theme;
+      if (savedSettings.millRule) $('millRule').value = savedSettings.millRule;
+      if (savedSettings.mode) $('mode').value = savedSettings.mode;
+      if (savedSettings.difficulty) $('difficulty').value = savedSettings.difficulty;
+    } else if (savedSettings) {
+      if (savedSettings.millRule) $('millRule').value = savedSettings.millRule;
+      if (savedSettings.mode) $('mode').value = savedSettings.mode;
+      if (savedSettings.difficulty) $('difficulty').value = savedSettings.difficulty;
+      persistSettings();
+    }
+    applyVisualSettings();
+
+    const savedScores = Storage.loadScores();
+    if (savedScores && typeof savedScores === 'object') {
+      highScores = Object.assign(highScores, savedScores);
+    }
+    renderStats();
+
+    const savedProgress = Storage.loadProgress();
+    if (savedProgress && savedProgress.state && Array.isArray(savedProgress.state.b) && savedProgress.state.b.length === 24) {
+      state = savedProgress.state;
+      undoStack = Array.isArray(savedProgress.undoStack) ? savedProgress.undoStack : [];
+      redoStack = Array.isArray(savedProgress.redoStack) ? savedProgress.redoStack : [];
+    } else {
+      state = fresh();
+    }
+    render();
+    maybeComputer();
+  } catch (err) {
+    const statusEl = $('status');
+    if (statusEl) statusEl.textContent = 'Init error: ' + (err && err.message ? err.message : String(err));
+  }
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+})();
+</script>
+</body>
+</html>
