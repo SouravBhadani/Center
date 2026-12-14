@@ -12,9 +12,7 @@
     <string name="status_p1_place">Player 1: place a goti on an empty point.</string>
     <string name="status_turn_place">%1$s: place a goti on an empty point.</string>
     <string name="status_turn_move">%1$s\'s turn — select a goti to move.</string>
-    <string name="status_turn_fly">%1$s\'s turn — 3 gotis left, fly to any empty point.</string>
     <string name="status_select_connected">Select a connected empty point.</string>
-    <string name="status_select_fly">3 gotis left! Select any empty point to fly.</string>
     <string name="status_mill_capture">Mill! %1$s, capture an opponent goti.</string>
     <string name="status_winner">%1$s wins!</string>
     <string name="status_computer_thinking">Computer is thinking…</string>
@@ -56,7 +54,6 @@
     <string name="rules_step_1">Each player has 9 gotis. Take turns placing them on the 24 points.</string>
     <string name="rules_step_2">Make a straight line of 3 to form a mill and capture one opponent goti.</string>
     <string name="rules_step_3">After placing all pieces, move one goti along a connected line to an empty point.</string>
-    <string name="rules_step_4">With exactly 3 gotis, you may fly to any empty point.</string>
     <string name="rules_step_5">Win by leaving your opponent with fewer than 3 gotis or no legal move.</string>
 
     <string name="cd_board">Nine Men\'s Morris game board</string>

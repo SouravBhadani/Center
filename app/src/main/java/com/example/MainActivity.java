@@ -2,17 +2,20 @@ package com.example;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
+import android.os.Build;
 import android.os.Bundle;
+import android.util.DisplayMetrics;
 import android.view.View;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdSize;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
+import android.view.ViewGroup;
+import android.view.ViewParent;
+import android.view.WindowMetrics;
+import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import androidx.activity.ComponentActivity;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -20,6 +23,12 @@ import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class MainActivity extends ComponentActivity {
 
@@ -28,9 +37,9 @@ public class MainActivity extends ComponentActivity {
   private static final int PEARL_BG_COLOR = Color.parseColor("#F4F8FD");
 
   private WebView gameWebView;
+  private FrameLayout adContainer;
   private AdView adView;
-  private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741";
-  private static final String CENTER_BANNER_AD_UNIT_ID = "ca-app-pub-8111639853717428/6063097344";
+  private ExecutorService adsInitExecutor;
 
   @SuppressLint("SetJavaScriptEnabled")
   @Override
@@ -44,13 +53,7 @@ public class MainActivity extends ComponentActivity {
 
     View rootContainer = findViewById(R.id.root_container);
     gameWebView = findViewById(R.id.game_webview);
-    adView = findViewById(R.id.ad_view);
-
-    MobileAds.initialize(this, initializationStatus -> {});
-    int adWidth = (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density);
-    adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth));
-    adView.setAdUnitId(BuildConfig.DEBUG ? TEST_BANNER_AD_UNIT_ID : CENTER_BANNER_AD_UNIT_ID);
-    adView.loadAd(new AdRequest.Builder().build());
+    adContainer = findViewById(R.id.ad_container);
 
     ViewCompat.setOnApplyWindowInsetsListener(
         rootContainer,
@@ -61,6 +64,7 @@ public class MainActivity extends ComponentActivity {
         });
 
     configureWebView(gameWebView);
+    initializeBannerAds();
 
     if (savedInstanceState != null) {
       gameWebView.restoreState(savedInstanceState);
@@ -95,7 +99,6 @@ public class MainActivity extends ComponentActivity {
     WebSettings settings = webView.getSettings();
     settings.setJavaScriptEnabled(true);
     settings.setDomStorageEnabled(true);
-    settings.setDatabaseEnabled(true);
     settings.setAllowFileAccess(false);
     settings.setAllowFileAccessFromFileURLs(false);
     settings.setAllowUniversalAccessFromFileURLs(false);
@@ -104,6 +107,9 @@ public class MainActivity extends ComponentActivity {
     settings.setBuiltInZoomControls(false);
     settings.setDisplayZoomControls(false);
     settings.setCacheMode(WebSettings.LOAD_DEFAULT);
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+      settings.setSafeBrowsingEnabled(false);
+    }
 
     webView.addJavascriptInterface(new GameStorageBridge(this), BRIDGE_NAME);
 
@@ -116,12 +122,83 @@ public class MainActivity extends ComponentActivity {
             return !GAME_ASSET_URL.equals(url);
           }
 
-          @SuppressWarnings("deprecation")
           @Override
-          public boolean shouldOverrideUrlLoading(WebView view, String url) {
-            return !GAME_ASSET_URL.equals(url);
+          public boolean onRenderProcessGone(WebView view, RenderProcessGoneDetail detail) {
+            if (view != gameWebView) {
+              return false;
+            }
+            ViewParent parent = view.getParent();
+            if (parent instanceof ViewGroup) {
+              ((ViewGroup) parent).removeView(view);
+            }
+            view.destroy();
+            gameWebView = null;
+            if (!isFinishing() && !isDestroyed()) {
+              recreate();
+            }
+            return true;
           }
         });
+  }
+
+  private void initializeBannerAds() {
+    if (adContainer == null) {
+      return;
+    }
+    String adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID;
+    if (adUnitId == null || adUnitId.trim().isEmpty()) {
+      adContainer.setVisibility(View.GONE);
+      return;
+    }
+
+    adContainer.setVisibility(View.VISIBLE);
+    adsInitExecutor = Executors.newSingleThreadExecutor();
+    adsInitExecutor.execute(
+        () ->
+            MobileAds.initialize(
+                getApplicationContext(),
+                initializationStatus ->
+                    runOnUiThread(
+                        () -> {
+                          if (!isFinishing() && !isDestroyed() && adContainer != null) {
+                            adContainer.post(this::loadAdaptiveBanner);
+                          }
+                        })));
+  }
+
+  private void loadAdaptiveBanner() {
+    if (isFinishing() || isDestroyed() || adContainer == null || adView != null) {
+      return;
+    }
+    String adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID;
+    if (adUnitId == null || adUnitId.trim().isEmpty()) {
+      adContainer.setVisibility(View.GONE);
+      return;
+    }
+
+    adView = new AdView(this);
+    adView.setAdUnitId(adUnitId.trim());
+    adView.setAdSize(getAdaptiveBannerAdSize());
+
+    adContainer.removeAllViews();
+    adContainer.addView(adView);
+    adView.loadAd(new AdRequest.Builder().build());
+  }
+
+  private AdSize getAdaptiveBannerAdSize() {
+    int adWidthPixels = adContainer != null ? adContainer.getWidth() : 0;
+    if (adWidthPixels <= 0) {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+        WindowMetrics windowMetrics = getWindowManager().getCurrentWindowMetrics();
+        adWidthPixels = windowMetrics.getBounds().width();
+      } else {
+        DisplayMetrics outMetrics = getResources().getDisplayMetrics();
+        adWidthPixels = outMetrics.widthPixels;
+      }
+    }
+    float density = getResources().getDisplayMetrics().density;
+    int adWidthDp = Math.max(1, (int) (adWidthPixels / (density > 0f ? density : 1f)));
+    return AdSize.getLargeAnchoredAdaptiveBannerAdSize(this, adWidthDp);
   }
 
   @Override
@@ -156,13 +233,25 @@ public class MainActivity extends ComponentActivity {
 
   @Override
   protected void onDestroy() {
+    if (adsInitExecutor != null) {
+      adsInitExecutor.shutdownNow();
+      adsInitExecutor = null;
+    }
     if (adView != null) {
       adView.destroy();
       adView = null;
     }
+    if (adContainer != null) {
+      adContainer.removeAllViews();
+      adContainer = null;
+    }
     if (gameWebView != null) {
       gameWebView.removeJavascriptInterface(BRIDGE_NAME);
       gameWebView.stopLoading();
+      ViewParent parent = gameWebView.getParent();
+      if (parent instanceof ViewGroup) {
+        ((ViewGroup) parent).removeView(gameWebView);
+      }
       gameWebView.destroy();
       gameWebView = null;
     }

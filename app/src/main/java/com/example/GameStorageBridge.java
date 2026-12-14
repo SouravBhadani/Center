@@ -2,12 +2,16 @@ package com.example;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.os.Build;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.os.VibratorManager;
 import android.webkit.JavascriptInterface;
 import java.util.regex.Pattern;
 
 /**
  * JavaScript bridge exposing persistent local storage via Android SharedPreferences
- * for the Center (Nine Men's Morris) HTML5 game.
+ * and gentle haptic feedback for the Center (Nine Men's Morris) HTML5 game.
  */
 public class GameStorageBridge {
 
@@ -19,11 +23,12 @@ public class GameStorageBridge {
   private static final int MAX_PAYLOAD_LENGTH = 512 * 1024;
   private static final Pattern SAFE_KEY_PATTERN = Pattern.compile("^[a-zA-Z0-9_.-]{1,64}$");
 
+  private final Context appContext;
   private final SharedPreferences prefs;
 
   public GameStorageBridge(Context context) {
-    this.prefs = context.getApplicationContext()
-        .getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
+    this.appContext = context.getApplicationContext();
+    this.prefs = appContext.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE);
   }
 
   @JavascriptInterface
@@ -96,6 +101,33 @@ public class GameStorageBridge {
       return;
     }
     prefs.edit().remove(CUSTOM_KEY_PREFIX + key).apply();
+  }
+
+  @JavascriptInterface
+  @SuppressWarnings("deprecation")
+  public void vibrate(int durationMs) {
+    long safeDuration = Math.max(10L, Math.min(120L, durationMs));
+    try {
+      Vibrator vibrator;
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+        VibratorManager manager =
+            (VibratorManager) appContext.getSystemService(Context.VIBRATOR_MANAGER_SERVICE);
+        vibrator = manager != null ? manager.getDefaultVibrator() : null;
+      } else {
+        vibrator = (Vibrator) appContext.getSystemService(Context.VIBRATOR_SERVICE);
+      }
+      if (vibrator == null || !vibrator.hasVibrator()) {
+        return;
+      }
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+        vibrator.vibrate(
+            VibrationEffect.createOneShot(safeDuration, VibrationEffect.DEFAULT_AMPLITUDE));
+      } else {
+        vibrator.vibrate(safeDuration);
+      }
+    } catch (RuntimeException ignored) {
+      // Ignore if vibration hardware or permission is unavailable on emulator/device.
+    }
   }
 
   private boolean isSafeKey(String key) {

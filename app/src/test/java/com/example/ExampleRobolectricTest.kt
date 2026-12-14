@@ -1,7 +1,11 @@
 package com.example
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
+import android.view.View
 import android.webkit.WebView
+import android.widget.FrameLayout
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -49,6 +53,7 @@ class ExampleRobolectricTest {
 
     assertFalse(bridge.saveItem("../bad/key", "value"))
     assertFalse(bridge.saveGameProgress(null))
+    bridge.vibrate(25)
 
     bridge.clearGameProgress()
     assertEquals("", bridge.loadGameProgress())
@@ -64,12 +69,41 @@ class ExampleRobolectricTest {
     assertTrue(webView.isVerticalScrollBarEnabled)
     assertTrue(webView.settings.javaScriptEnabled)
     assertTrue(webView.settings.domStorageEnabled)
-    assertTrue(webView.settings.databaseEnabled)
     assertFalse(webView.settings.allowFileAccess)
     assertFalse(webView.settings.allowFileAccessFromFileURLs)
     assertFalse(webView.settings.allowUniversalAccessFromFileURLs)
 
     val shadowWebView = Shadows.shadowOf(webView)
     assertEquals("file:///android_asset/center.html", shadowWebView.lastLoadedUrl)
+
+    val adContainer = activity.findViewById<FrameLayout>(R.id.ad_container)
+    assertNotNull(adContainer)
+    assertEquals(View.VISIBLE, adContainer.visibility)
+  }
+
+  @Test
+  fun `debug build configures internet permission, admob app id, and test banner id`() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val packageInfo =
+      context.packageManager.getPackageInfo(
+        context.packageName,
+        PackageManager.GET_PERMISSIONS or PackageManager.GET_META_DATA
+      )
+    val permissions = packageInfo.requestedPermissions?.toList().orEmpty()
+    assertTrue(permissions.contains(Manifest.permission.INTERNET))
+
+    val appInfo =
+      context.packageManager.getApplicationInfo(
+        context.packageName,
+        PackageManager.GET_META_DATA
+      )
+    assertEquals(
+      "ca-app-pub-8111639853717428~4418988975",
+      appInfo.metaData?.getString("com.google.android.gms.ads.APPLICATION_ID")
+    )
+    assertEquals(
+      "ca-app-pub-3940256099942544/9214589741",
+      BuildConfig.ADMOB_BANNER_AD_UNIT_ID
+    )
   }
 }

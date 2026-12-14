@@ -3,8 +3,8 @@
     android:id="@+id/root_container"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/pearl_bg">
+    android:background="@color/pearl_bg"
+    android:orientation="vertical">
 
     <WebView
         android:id="@+id/game_webview"
@@ -14,9 +14,11 @@
         android:overScrollMode="ifContentScrolls"
         android:scrollbars="vertical" />
 
-    <com.google.android.gms.ads.AdView
-        android:id="@+id/ad_view"
+    <FrameLayout
+        android:id="@+id/ad_container"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content" />
+        android:layout_height="wrap_content"
+        android:background="@color/pearl_bg"
+        android:visibility="gone" />
 
 </LinearLayout>
