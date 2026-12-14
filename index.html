@@ -8,7 +8,6 @@
 <meta name="description" content="Play Center, a browser-based Nine Men's Morris and the 12-piece Corner Cross variant. Play locally or against the computer, explore variants, and learn the rules.">
 <link rel="canonical" href="https://center.games.skyr.space/">
 <title>Center — Nine Men's Morris &amp; 12-Goti Corner Cross</title>
-<script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
 <style>
 :root{
   --bg-top:#eaf4ff;
@@ -35,10 +34,9 @@ html,body{
   margin:0;
   padding:0;
   width:100%;
-  min-height:100%;
 }
 body{
-  padding-bottom:36px;
+  padding-bottom:32px;
   background:
     radial-gradient(circle at 12% 8%, rgba(155,209,250,0.42), transparent 44%),
     radial-gradient(circle at 88% 14%, rgba(246,182,206,0.42), transparent 46%),
@@ -48,7 +46,7 @@ body{
 }
 header{
   text-align:center;
-  padding:16px 16px 8px;
+  padding:14px 16px 6px;
 }
 header .eyebrow{
   display:inline-block;
@@ -65,7 +63,7 @@ header .eyebrow{
 h1{
   margin:6px 0 2px;
   font-family:Georgia,"Times New Roman",serif;
-  font-size:clamp(28px,5vw,44px);
+  font-size:clamp(26px,6vw,42px);
   font-weight:700;
   letter-spacing:.03em;
   background:linear-gradient(120deg,#24476e 0%,#4079b3 48%,#c4517d 100%);
@@ -76,49 +74,74 @@ h1{
 header p{
   margin:0;
   color:var(--muted);
-  font-size:13px;
+  font-size:12.5px;
   font-weight:500;
 }
 .shell{
-  width:min(1160px,94vw);
+  width:min(1080px,94vw);
   margin:10px auto 20px;
   display:flex;
   flex-direction:column;
-  gap:16px;
-}
-.page{
-  display:flex;
-  flex-direction:column;
-  gap:16px;
-}
-.page.hidden{
-  display:none;
-}
-.setup-layout{
-  display:grid;
-  grid-template-columns:1.05fr 0.95fr;
-  gap:16px;
-  align-items:start;
+  gap:14px;
 }
 .app{
   display:grid;
-  grid-template-columns:minmax(320px,1.08fr) minmax(300px,0.92fr);
-  gap:16px;
+  grid-template-columns:minmax(280px,1.15fr) minmax(270px,.85fr);
+  gap:14px;
   align-items:start;
 }
 .card{
   background:var(--card);
   border:1px solid var(--card-border);
   border-radius:22px;
-  padding:16px;
+  padding:15px;
   box-shadow:0 14px 34px rgba(74,106,144,0.09),0 3px 10px rgba(226,134,168,0.07);
-  backdrop-filter:blur(8px);
+}
+.page{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+}
+.page.hidden{
+  display:none;
+}
+.page-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  padding:5px;
+  background:var(--card);
+  border:1px solid var(--card-border);
+  border-radius:18px;
+  box-shadow:0 8px 22px rgba(74,106,144,0.07);
+}
+.page-tabs.hidden{display:none}
+.page-tab{
+  min-height:44px;
+  border:none;
+  background:transparent;
+  box-shadow:none;
+  border-radius:13px;
+  color:var(--muted);
+  font-size:13.5px;
+  font-weight:700;
+}
+.page-tab.active{
+  background:linear-gradient(135deg,#56acf0 0%,#eb7da4 100%);
+  color:#ffffff;
+  box-shadow:0 6px 16px rgba(96,154,218,0.26);
+}
+.personalize-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:14px;
 }
 .setup-card{
-  padding:18px 16px;
+  padding:16px 15px;
 }
 .setup-hero{
-  margin-bottom:13px;
+  margin-bottom:12px;
 }
 .setup-hero h2{
   margin:0 0 3px;
@@ -132,7 +155,7 @@ header p{
   display:flex;
   flex-direction:column;
   gap:8px;
-  margin-top:15px;
+  margin-top:14px;
 }
 .start-btn{
   width:100%;
@@ -149,7 +172,7 @@ header p{
   align-items:center;
   justify-content:space-between;
   gap:10px;
-  margin-bottom:12px;
+  margin-bottom:10px;
 }
 .segmented{
   display:inline-flex;
@@ -187,7 +210,7 @@ header p{
   color:var(--muted);
 }
 .variant-section{
-  margin-bottom:12px;
+  margin-bottom:11px;
 }
 .variant-heading{
   font-size:12px;
@@ -211,8 +234,7 @@ header p{
   background:#f8fbff;
   border:1.5px solid #d7e7f7;
   box-shadow:none;
-  min-height:64px;
-  min-width:0;
+  min-height:62px;
 }
 .variant-card.active{
   background:linear-gradient(135deg,#e9f4ff 0%,#fde9f2 100%);
@@ -233,7 +255,9 @@ header p{
   height:100%;
   display:block;
 }
-.variant-info{min-width:0}
+.variant-info{
+  min-width:0;
+}
 .variant-title{
   display:block;
   font-size:13px;
@@ -273,45 +297,24 @@ header p{
   min-height:30px;
   outline:none;
 }
-.name-field input:disabled{color:var(--muted)}
+.name-field input:disabled{
+  color:var(--muted);
+}
 .board-card{
-  padding:14px;
-  position:sticky;
-  top:16px;
-}
-.board-toolbar{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:8px;
-  margin-bottom:8px;
-}
-.board-hover-pill{
-  font-size:11.5px;
-  font-weight:600;
-  color:#345678;
-  background:#f2f8ff;
-  border:1px solid #d9eaf9;
-  border-radius:999px;
-  padding:4px 10px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-  max-width:65%;
+  padding:13px;
 }
 .board-wrap{
   background:var(--board);
   border-radius:18px;
-  padding:clamp(8px,2vw,16px);
+  padding:clamp(8px,2.2vw,16px);
   border:1.5px solid var(--board-rim);
   box-shadow:inset 0 2px 10px rgba(255,255,255,0.85),inset 0 -8px 20px rgba(124,162,199,0.16),0 8px 22px rgba(96,133,173,0.12);
 }
-#board{
+svg{
   display:block;
   width:100%;
   height:auto;
   touch-action:manipulation;
-  user-select:none;
 }
 .board-lines{
   stroke:var(--line);
@@ -331,8 +334,90 @@ header p{
   fill:none;
   stroke-width:5.5;
   stroke-linecap:round;
-  opacity:0.9;
+  opacity:0.88;
   pointer-events:none;
+}
+.used-mill-band{
+  fill:none;
+  stroke-width:11;
+  stroke-linecap:round;
+  stroke-dasharray:9 7;
+  opacity:0.22;
+  pointer-events:none;
+}
+.used-mill-dash{
+  fill:none;
+  stroke-width:3.6;
+  stroke-linecap:round;
+  stroke-dasharray:7 6;
+  opacity:0.86;
+  pointer-events:none;
+}
+.used-mill-dot{
+  stroke:#ffffff;
+  stroke-width:1.8;
+  opacity:0.94;
+  pointer-events:none;
+}
+.last-move-trail{
+  fill:none;
+  stroke-width:3.5;
+  stroke-linecap:round;
+  stroke-dasharray:6 5;
+  opacity:0.82;
+  pointer-events:none;
+}
+.last-move-origin{
+  fill:rgba(255,255,255,0.72);
+  stroke-width:2.6;
+  stroke-dasharray:4 3;
+  opacity:0.92;
+  pointer-events:none;
+}
+.last-move-halo{
+  fill:none;
+  stroke-width:3.4;
+  opacity:0.92;
+  pointer-events:none;
+}
+.last-move-capture{
+  fill:rgba(239,68,68,0.12);
+  stroke:#ef4444;
+  stroke-width:2.4;
+  stroke-dasharray:4 3;
+  pointer-events:none;
+}
+.last-move-capture-x{
+  stroke:#ef4444;
+  stroke-width:2.4;
+  stroke-linecap:round;
+  pointer-events:none;
+}
+.board-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:8px;
+}
+.board-hover-pill{
+  font-size:11.5px;
+  font-weight:600;
+  color:#345678;
+  background:#f2f8ff;
+  border:1px solid #d9eaf9;
+  border-radius:999px;
+  padding:4px 10px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+button.small-btn.active{
+  background:linear-gradient(135deg,#56acf0 0%,#eb7da4 100%);
+  border-color:transparent;
+  color:#ffffff;
 }
 .hit-target{
   fill:transparent;
@@ -347,7 +432,7 @@ header p{
   pointer-events:none;
 }
 .point.selected{
-  stroke:var(--pink);
+  stroke:#ec749b;
   stroke-width:4.5;
   fill:#fff5f9;
   filter:drop-shadow(0 0 6px rgba(236,116,155,0.65));
@@ -358,17 +443,19 @@ header p{
   fill:#eef7ff;
   filter:drop-shadow(0 0 4px rgba(74,163,232,0.5));
 }
-.point.hovered{
-  stroke:#2b6da3;
-  stroke-width:3;
+@keyframes gotiSpringDrop{
+  0%{opacity:0;transform:translateY(-28px) scale(0.32)}
+  48%{opacity:1;transform:translateY(3px) scale(1.16)}
+  72%{opacity:1;transform:translateY(-1.5px) scale(0.94)}
+  88%{opacity:1;transform:translateY(0.6px) scale(1.03)}
+  100%{opacity:1;transform:translateY(0) scale(1)}
 }
-.point-label{
-  font-size:10px;
-  font-weight:700;
-  fill:#4e6985;
-  text-anchor:middle;
-  dominant-baseline:central;
-  pointer-events:none;
+.goti-spring{
+  transform-box:fill-box;
+  transform-origin:center center;
+}
+.goti-spring.goti-drop-in{
+  animation:gotiSpringDrop 520ms cubic-bezier(0.22,1.4,0.36,1) both;
 }
 .piece{
   stroke:#ffffff;
@@ -376,6 +463,8 @@ header p{
   filter:drop-shadow(0 3px 4px rgba(42,67,98,0.28));
   pointer-events:none;
 }
+.piece.p1{fill:var(--p1)}
+.piece.p2{fill:var(--p2)}
 .piece-sheen{
   fill:rgba(255,255,255,0.36);
   pointer-events:none;
@@ -455,6 +544,40 @@ header p{
   font-weight:700;
   margin-top:3px;
   color:var(--ink);
+  display:inline-block;
+  transform-origin:center center;
+  transition:color .2s ease;
+}
+@keyframes countPulseScale{
+  0%{transform:scale(1);}
+  30%{transform:scale(1.28);filter:drop-shadow(0 2px 8px rgba(74,163,232,0.4));}
+  65%{transform:scale(0.96);}
+  100%{transform:scale(1);filter:none;}
+}
+@keyframes headerPulseScale{
+  0%{transform:scale(1);}
+  35%{transform:scale(1.06);}
+  70%{transform:scale(0.99);}
+  100%{transform:scale(1);}
+}
+.count-pulse{
+  animation:countPulseScale .38s cubic-bezier(0.34,1.56,0.64,1);
+  display:inline-block;
+  transform-origin:center center;
+  will-change:transform;
+}
+.header-pulse{
+  animation:headerPulseScale .38s cubic-bezier(0.34,1.56,0.64,1);
+  transform-origin:center center;
+  will-change:transform;
+}
+.shortcut-bar{
+  text-align:center;
+  font-size:11.5px;
+  color:var(--muted);
+  margin-top:10px;
+  padding:4px 0;
+  letter-spacing:.02em;
 }
 .sub{
   font-size:12px;
@@ -485,7 +608,6 @@ header p{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  flex-wrap:wrap;
   gap:8px;
   margin-top:10px;
 }
@@ -501,6 +623,35 @@ header p{
   font-weight:700;
   color:#2b4c70;
 }
+.meta-pill.hidden{display:none}
+.meta-pill.warn{
+  background:#fff7e8;
+  border-color:#f6cf86;
+  color:#945200;
+}
+.meta-pill.urgent{
+  background:#fff0f4;
+  border-color:#f5a7be;
+  color:#9b1c41;
+}
+.turn-timer-track{
+  height:5px;
+  width:100%;
+  border-radius:999px;
+  background:#e6f0fa;
+  overflow:hidden;
+  margin:-4px 0 10px;
+}
+.turn-timer-track.hidden{display:none}
+.turn-timer-fill{
+  height:100%;
+  width:100%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#56acf0,#ec749b);
+  transition:width .25s linear,background .2s ease;
+}
+.turn-timer-fill.warn{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.turn-timer-fill.urgent{background:linear-gradient(90deg,#ef4444,#db2777)}
 .status{
   margin-top:10px;
   background:linear-gradient(90deg,#f2f8ff 0%,#fff4f8 100%);
@@ -513,10 +664,6 @@ header p{
   font-weight:500;
   color:var(--ink);
   min-height:48px;
-}
-.board-status{
-  margin-top:0;
-  margin-bottom:8px;
 }
 h2{
   font-family:Georgia,"Times New Roman",serif;
@@ -544,11 +691,9 @@ h2{
   gap:8px;
   margin-top:8px;
 }
-.shortcut-bar{
-  margin-top:8px;
-  text-align:center;
-  font-size:11px;
-  color:var(--muted);
+.board-status{
+  margin-top:0;
+  margin-bottom:10px;
 }
 button,select,input{
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
@@ -565,12 +710,6 @@ button{
   cursor:pointer;
   box-shadow:0 4px 12px rgba(72,113,157,0.08);
   transition:transform .12s,box-shadow .15s,background .15s;
-}
-@media(hover:hover){
-  button:hover:not(:disabled){
-    box-shadow:0 6px 16px rgba(72,113,157,0.16);
-    transform:translateY(-1px);
-  }
 }
 button:active:not(:disabled){transform:scale(0.97)}
 button:disabled{opacity:.42;cursor:not-allowed;box-shadow:none}
@@ -619,7 +758,12 @@ button.small-btn{
   color:#2c669e;
   margin-top:3px;
 }
-.stat-box:nth-child(even) .stat-value{color:#c24d7a}
+.stat-box:nth-child(even) .stat-value{
+  color:#c24d7a;
+}
+.controls .full-span{
+  grid-column:1 / -1;
+}
 .ai-stats-wrap{
   margin-top:12px;
   padding-top:11px;
@@ -632,20 +776,53 @@ button.small-btn{
   margin:0 0 8px;
   letter-spacing:.03em;
 }
-#aiD3Chart{
-  display:block;
-  width:100%;
-  height:auto;
+.ai-row{
   background:#f8fbff;
   border:1px solid #e2edf8;
-  border-radius:14px;
+  border-radius:12px;
+  padding:8px 10px;
+  margin-bottom:7px;
+}
+.ai-row:last-child{margin-bottom:0}
+.ai-row-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:12.5px;
+  font-weight:600;
+  color:var(--ink);
+}
+.ai-ratio{
+  font-size:12px;
+  font-weight:700;
+  color:#2c669e;
+}
+.ai-bar-track{
+  margin-top:6px;
+  height:6px;
+  border-radius:999px;
+  background:#fce4ee;
+  overflow:hidden;
+}
+.ai-bar-fill{
+  height:100%;
+  width:0%;
+  border-radius:999px;
+  background:linear-gradient(90deg,#56acf0,#ec749b);
+  transition:width .25s ease;
+}
+.setup-card.highlight-pulse{
+  box-shadow:0 0 0 3px rgba(74,163,232,0.45),0 14px 34px rgba(74,106,144,0.14);
 }
 .settings{
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
-.settings .full-span{grid-column:1 / -1}
+.settings .full-span{
+  grid-column:1 / -1;
+}
 label{
   display:flex;
   flex-direction:column;
@@ -663,7 +840,90 @@ select,input[type=color]{
   padding:8px 10px;
   min-height:44px;
 }
-input[type=color]{padding:4px;background:#ffffff}
+input[type=color]{
+  padding:4px;
+  background:#ffffff;
+}
+.audio-panel{
+  margin-top:12px;
+  padding:12px;
+  border-radius:16px;
+  background:#f8fbff;
+  border:1.5px solid #d7e7f7;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+.audio-panel.muted{opacity:.64}
+.audio-panel-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.audio-panel-title{
+  font-size:12.5px;
+  font-weight:700;
+  color:#345678;
+  letter-spacing:.03em;
+}
+.vol-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.vol-control{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+}
+.vol-top{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:700;
+  color:var(--muted);
+}
+.vol-val{
+  color:#2c669e;
+  font-variant-numeric:tabular-nums;
+}
+input[type=range]{
+  width:100%;
+  accent-color:#4aa3e8;
+  cursor:pointer;
+  min-height:30px;
+  margin:0;
+}
+.sfx-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+.sfx-select-wrap{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.sfx-select-wrap select{
+  flex:1;
+  min-width:0;
+}
+button.icon-preview-btn{
+  min-width:44px;
+  min-height:44px;
+  padding:0 11px;
+  border-radius:12px;
+  font-size:13px;
+  background:#fff4f8;
+  border-color:#f3bfd2;
+  color:#8a3556;
+  flex-shrink:0;
+}
+@media(max-width:760px){
+  .vol-grid,.sfx-row{grid-template-columns:1fr}
+}
 .swatches{
   display:flex;
   align-items:center;
@@ -718,12 +978,7 @@ footer{
   text-align:center;
   color:var(--muted);
   font-size:12px;
-  padding:8px 12px 20px;
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  justify-content:center;
-  gap:10px;
+  padding:4px 12px 20px;
 }
 
 /* Celebration overlay */
@@ -741,7 +996,10 @@ footer{
   pointer-events:none;
   transition:opacity .25s ease;
 }
-.celebration-overlay.open{opacity:1;pointer-events:auto}
+.celebration-overlay.open{
+  opacity:1;
+  pointer-events:auto;
+}
 #confettiCanvas{
   position:absolute;
   inset:0;
@@ -762,7 +1020,9 @@ footer{
   transform:scale(0.92);
   transition:transform .28s cubic-bezier(.2,1.25,.4,1);
 }
-.celebration-overlay.open .celebration-card{transform:scale(1)}
+.celebration-overlay.open .celebration-card{
+  transform:scale(1);
+}
 .trophy-badge{
   width:64px;
   height:64px;
@@ -818,202 +1078,361 @@ footer{
   grid-template-columns:1fr 1fr;
   gap:10px;
 }
-
-/* Built-in test suite panel */
-.test-panel{
-  width:min(1160px,94vw);
-  margin:0 auto 20px;
+.turn-stats-card{
+  width:min(480px,94vw);
+  text-align:left;
 }
-.test-panel.hidden{display:none}
-.test-list{
-  list-style:none;
-  margin:10px 0 0;
-  padding:0;
+.turn-stats-head{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:6px;
+}
+.turn-stats-head .celebration-title{
+  font-size:22px;
+  margin:0;
+}
+.turn-stats-grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
-  gap:8px;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:12px 0;
 }
-.test-list li{
-  padding:8px 10px;
-  border-radius:10px;
-  font-size:12.5px;
-  border:1px solid #dceaf8;
-  background:#f8fbff;
+.turn-stat-card{
+  background:#ffffff;
+  border:1.5px solid #dceaf8;
+  border-radius:16px;
+  padding:12px;
 }
-.test-list li.pass{
-  border-color:#9dd6b8;
-  background:#effbf4;
-  color:#1f5b3a;
+.turn-stat-card.p1{border-color:var(--pink-border);background:linear-gradient(155deg,#ffffff,#fff6fa)}
+.turn-stat-card.p2{border-color:var(--sky-border);background:linear-gradient(155deg,#ffffff,#f4faff)}
+.turn-stat-player{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:13.5px;
+  font-weight:700;
+  color:var(--ink);
+  margin-bottom:8px;
 }
-.test-list li.fail{
-  border-color:#f2a8b8;
-  background:#fff1f4;
-  color:#8f2138;
+.turn-stat-metric{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:6px;
+  padding:5px 0;
+  border-top:1px solid #edf3fa;
+}
+.turn-stat-metric span{
+  font-size:11.5px;
+  color:var(--muted);
+  font-weight:600;
+}
+.turn-stat-metric strong{
+  font-family:Georgia,"Times New Roman",serif;
+  font-size:16px;
+  color:var(--ink);
+}
+.turn-stat-meta{
+  margin-top:6px;
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+}
+.turn-compare-wrap{
+  background:#ffffff;
+  border:1px solid #e1ecf8;
+  border-radius:14px;
+  padding:10px 12px;
+  margin-bottom:14px;
+}
+.turn-compare-row{margin-bottom:8px}
+.turn-compare-row:last-child{margin-bottom:0}
+.turn-compare-top{
+  display:flex;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:700;
+  color:#345678;
+  margin-bottom:4px;
+}
+.turn-compare-bar{
+  display:flex;
+  height:8px;
+  border-radius:999px;
+  background:#eef4fb;
+  overflow:hidden;
+  gap:2px;
+}
+.turn-compare-fill.p1{background:var(--p1);border-radius:999px 0 0 999px;transition:width .25s ease}
+.turn-compare-fill.p2{background:var(--p2);border-radius:0 999px 999px 0;transition:width .25s ease}
+@media(max-width:520px){
+  .turn-stats-grid,.personalize-actions{grid-template-columns:1fr}
 }
 
-@media(max-width:959px){
-  .setup-layout,.app{grid-template-columns:1fr}
-  .board-card{position:static;order:1}
-  .side{order:2}
-  .shortcut-bar{display:none}
-}
 @media(max-width:760px){
+  .app{grid-template-columns:1fr}
+  .board-card{order:1}
+  .side{order:2}
   .card{padding:12px;border-radius:18px}
   header{padding:10px 12px 4px}
-  .board-wrap{max-width:410px;margin:0 auto}
+  .board-wrap{max-width:390px;margin:0 auto}
   .controls button,.controls-secondary button{min-height:42px;padding:8px 8px;font-size:13px}
 }
+
+.test-panel{
+  margin-top:20px;
+}
+.test-list{
+  list-style:none;
+  padding:0;
+  margin:10px 0 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:6px;
+}
+.test-list li{
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:12px;
+  font-family:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+.test-list li.pass{background:#e8f7ee;color:#1e6a38;border:1px solid #bce6ca;}
+.test-list li.fail{background:#fdeeee;color:#9b1c1c;border:1px solid #f6c4c4;}
+
 </style>
-  <meta name="google-adsense-account" content="ca-pub-8111639853717428">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8111639853717428" crossorigin="anonymous"></script>
 </head>
 <body>
 <header>
-  <div class="eyebrow">Traditional Indian Strategy · D3.js Edition</div>
+  <div class="eyebrow">Traditional Indian Strategy</div>
   <h1>Center</h1>
-  <p>Nine Men's Morris &amp; 12-Goti Corner Cross · Silk &amp; Sky Edition</p>
+  <p>Nine Men's Morris · Silk &amp; Sky Edition</p>
 </header>
 
-<div id="d3FallbackNotice" style="display:none;width:min(1160px,94vw);margin:8px auto;padding:12px 14px;border-radius:14px;background:#fff1f4;border:1px solid #f5b4ca;color:#8a2445;font-size:13px;text-align:center;">
-  D3.js could not be loaded from CDN. Connect to the internet and reload for D3 rendering.
-</div>
-
 <div class="shell">
-  <!-- Page 1: Match Setup & Personalisation -->
-  <section id="setupPage" class="page">
-    <div class="setup-layout">
-      <section class="card setup-card">
-        <div class="setup-hero">
-          <h2>New Match Setup</h2>
-          <p>Choose mode, AI level, board variant, player names &amp; sound, then tap Start.</p>
-        </div>
-        <div class="setup-top">
-          <div class="segmented" role="group" aria-label="Game mode">
-            <button id="modeHumanBtn" type="button" class="active">1v1 Human</button>
-            <button id="modeCpuBtn" type="button">vs Computer</button>
-          </div>
-          <div id="diffRow" class="diff-row hidden">
-            <span class="diff-label">Level:</span>
-            <div class="segmented" role="group" aria-label="Computer difficulty">
-              <button id="diffLowBtn" type="button" class="active">Low</button>
-              <button id="diffMedBtn" type="button">Medium</button>
-              <button id="diffHighBtn" type="button">High</button>
-            </div>
-          </div>
-          <button id="soundToggleBtn" type="button" class="small-btn">🔊 Sound ON</button>
-        </div>
-        <div class="variant-section">
-          <div class="variant-heading">Board Variant</div>
-          <div class="variant-grid" role="group" aria-label="Board variant">
-            <button id="variantClassicBtn" type="button" class="variant-card active" data-variant="classic">
-              <span class="variant-preview" aria-hidden="true">
-                <svg viewBox="0 0 40 40">
-                  <g stroke="#5b8db8" stroke-width="2" fill="none">
-                    <rect x="4" y="4" width="32" height="32" rx="1"/>
-                    <rect x="10" y="10" width="20" height="20" rx="1"/>
-                    <rect x="16" y="16" width="8" height="8" rx="1"/>
-                    <path d="M20 4V16 M36 20H24 M20 36V24 M4 20H16"/>
-                  </g>
-                </svg>
-              </span>
-              <span class="variant-info">
-                <span class="variant-title">Classic Center</span>
-                <span class="variant-desc">Center lines · 9 gotis · 16 mills</span>
-              </span>
-            </button>
-            <button id="variantCornerBtn" type="button" class="variant-card" data-variant="corner_cross">
-              <span class="variant-preview" aria-hidden="true">
-                <svg viewBox="0 0 40 40">
-                  <g stroke="#5b8db8" stroke-width="2" fill="none">
-                    <rect x="4" y="4" width="32" height="32" rx="1"/>
-                    <rect x="10" y="10" width="20" height="20" rx="1"/>
-                    <rect x="16" y="16" width="8" height="8" rx="1"/>
-                    <path d="M20 4V16 M36 20H24 M20 36V24 M4 20H16"/>
-                  </g>
-                  <path d="M4 4L16 16 M36 4L24 16 M36 36L24 24 M4 36L16 24" stroke="#ec749b" stroke-width="2.1" fill="none"/>
-                </svg>
-              </span>
-              <span class="variant-info">
-                <span class="variant-title">Corner Cross</span>
-                <span class="variant-desc">Corners + center · 12 gotis · 20 mills</span>
-              </span>
-            </button>
-          </div>
-        </div>
-        <div class="names-row">
-          <div class="name-field">
-            <i class="dot p1dot"></i>
-            <input id="p1NameInput" type="text" maxlength="18" placeholder="Player 1 name" value="Player 1" aria-label="Player 1 name">
-          </div>
-          <div class="name-field">
-            <i class="dot p2dot"></i>
-            <input id="p2NameInput" type="text" maxlength="18" placeholder="Player 2 name" value="Player 2" aria-label="Player 2 name">
-          </div>
-        </div>
-        <div class="setup-actions">
-          <button id="startGameBtn" type="button" class="primary start-btn">▶ Start Game</button>
-          <button id="resumeGameBtn" type="button" class="pink-tint resume-btn" style="display:none">↩ Resume Current Match</button>
-        </div>
-      </section>
+  <nav id="lobbyTabs" class="page-tabs" aria-label="Lobby sections">
+    <button id="tabSetupBtn" type="button" class="page-tab active">⚙ Match Setup</button>
+    <button id="tabPersonalizeBtn" type="button" class="page-tab">🎨 Personalise</button>
+  </nav>
 
-      <section class="card">
-        <h2>Personalise colours &amp; rules</h2>
-        <div class="settings">
-          <div>
-            <label>Player 1 goti colour<input id="color1" type="color" value="#ec749b"></label>
-            <div class="swatches" data-target="color1">
-              <button type="button" class="swatch" data-color="#ec749b" style="background:#ec749b" aria-label="Baby Pink"></button>
-              <button type="button" class="swatch" data-color="#e56b55" style="background:#e56b55" aria-label="Coral"></button>
-              <button type="button" class="swatch" data-color="#9b72cf" style="background:#9b72cf" aria-label="Lavender"></button>
-              <button type="button" class="swatch" data-color="#e59a3b" style="background:#e59a3b" aria-label="Amber"></button>
-            </div>
+  <!-- Page 1: Match Setup & Rules -->
+  <section id="setupPage" class="page">
+    <section class="card setup-card">
+      <div class="setup-hero">
+        <h2>New Match Setup</h2>
+        <p>Choose mode, AI level, player names &amp; board variant, then tap Start.</p>
+      </div>
+      <div class="setup-top">
+        <div class="segmented" role="group" aria-label="Game mode">
+          <button id="modeHumanBtn" type="button" class="active">2 Players</button>
+          <button id="modeCpuBtn" type="button">Play vs AI</button>
+        </div>
+        <div id="diffRow" class="diff-row hidden">
+          <span class="diff-label">Level:</span>
+          <div class="segmented" role="group" aria-label="AI difficulty">
+            <button id="diffLowBtn" type="button" class="active">Low</button>
+            <button id="diffMedBtn" type="button">Medium</button>
+            <button id="diffHighBtn" type="button">High</button>
           </div>
-          <div>
-            <label>Player 2 goti colour<input id="color2" type="color" value="#4aa3e8"></label>
-            <div class="swatches" data-target="color2">
-              <button type="button" class="swatch" data-color="#4aa3e8" style="background:#4aa3e8" aria-label="Sky Blue"></button>
-              <button type="button" class="swatch" data-color="#3eb489" style="background:#3eb489" aria-label="Mint"></button>
-              <button type="button" class="swatch" data-color="#7b3f8d" style="background:#7b3f8d" aria-label="Royal Plum"></button>
-              <button type="button" class="swatch" data-color="#2c3e50" style="background:#2c3e50" aria-label="Midnight"></button>
-            </div>
+        </div>
+        <button id="soundToggleBtn" type="button" class="small-btn">🔊 Sound ON</button>
+      </div>
+      <div class="variant-section">
+        <div class="variant-heading">Board Variant</div>
+        <div class="variant-grid" role="group" aria-label="Board variant">
+          <button id="variantClassicBtn" type="button" class="variant-card active" data-variant="classic">
+            <span class="variant-preview" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
+                <g stroke="#5b8db8" stroke-width="2" fill="none">
+                  <rect x="4" y="4" width="32" height="32" rx="1"/>
+                  <rect x="10" y="10" width="20" height="20" rx="1"/>
+                  <rect x="16" y="16" width="8" height="8" rx="1"/>
+                  <path d="M20 4V16 M36 20H24 M20 36V24 M4 20H16"/>
+                </g>
+              </svg>
+            </span>
+            <span class="variant-info">
+              <span class="variant-title">Classic Center</span>
+              <span class="variant-desc">Center lines · 9 gotis · 16 mills</span>
+            </span>
+          </button>
+          <button id="variantCornerBtn" type="button" class="variant-card" data-variant="corner_cross">
+            <span class="variant-preview" aria-hidden="true">
+              <svg viewBox="0 0 40 40">
+                <g stroke="#5b8db8" stroke-width="2" fill="none">
+                  <rect x="4" y="4" width="32" height="32" rx="1"/>
+                  <rect x="10" y="10" width="20" height="20" rx="1"/>
+                  <rect x="16" y="16" width="8" height="8" rx="1"/>
+                  <path d="M20 4V16 M36 20H24 M20 36V24 M4 20H16"/>
+                </g>
+                <path d="M4 4L16 16 M36 4L24 16 M36 36L24 24 M4 36L16 24" stroke="#ec749b" stroke-width="2.1" fill="none"/>
+              </svg>
+            </span>
+            <span class="variant-info">
+              <span class="variant-title">Corner Cross</span>
+              <span class="variant-desc">Corners + center · 12 gotis · 20 mills</span>
+            </span>
+          </button>
+        </div>
+      </div>
+      <div class="names-row">
+        <div class="name-field">
+          <i class="dot p1dot"></i>
+          <input id="p1NameInput" type="text" maxlength="18" placeholder="Player 1 name" value="Player 1" aria-label="Player 1 name">
+        </div>
+        <div class="name-field">
+          <i class="dot p2dot"></i>
+          <input id="p2NameInput" type="text" maxlength="18" placeholder="Player 2 name" value="Player 2" aria-label="Player 2 name">
+        </div>
+      </div>
+      <div class="setup-actions">
+        <button id="startGameBtn" type="button" class="primary start-btn">▶ Start Game</button>
+        <button id="resumeGameBtn" type="button" class="pink-tint resume-btn" style="display:none">↩ Resume Current Match</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Match Rules &amp; Timer</h2>
+        <button id="openPersonalizeBtn" type="button" class="small-btn">🎨 Personalise</button>
+      </div>
+      <div class="settings">
+        <label>One-Time Mill Lines
+          <select id="millRule">
+            <option value="on" selected>ON · Each Player, Each Line Once</option>
+            <option value="off">OFF · Standard Repeat Mills</option>
+          </select>
+        </label>
+        <label>Vibration Feedback
+          <select id="hapticsRule">
+            <option value="on" selected>ON · Gentle Tap Vibration</option>
+            <option value="off">OFF · Silent Touch</option>
+          </select>
+        </label>
+        <label>Turn Countdown Timer
+          <select id="turnTimerLimit">
+            <option value="0" selected>Off · Unlimited Time</option>
+            <option value="10">10s · Blitz</option>
+            <option value="15">15s · Fast</option>
+            <option value="30">30s · Standard</option>
+            <option value="60">60s · Tactical</option>
+          </select>
+        </label>
+        <label>When Turn Time Expires
+          <select id="turnTimeoutAction">
+            <option value="auto_move" selected>Auto-Play Legal Move</option>
+            <option value="forfeit">Forfeit Match</option>
+          </select>
+        </label>
+        <label class="full-span">Highlight Used Mills
+          <select id="usedMillsRule">
+            <option value="off" selected>OFF · Clean Board</option>
+            <option value="on">ON · Mark Used Mill Lines</option>
+          </select>
+        </label>
+      </div>
+    </section>
+  </section>
+
+  <!-- Separate Section: Theme, Colours & Audio Personalisation -->
+  <section id="personalizePage" class="page hidden">
+    <section class="card">
+      <div class="setup-hero">
+        <h2>Personalise Appearance &amp; Audio</h2>
+        <p>Customise goti colours, background gradients, board surface &amp; sound effects.</p>
+      </div>
+      <div class="settings">
+        <div>
+          <label>Player 1 goti colour<input id="color1" type="color" value="#ec749b"></label>
+          <div class="swatches" data-target="color1">
+            <button type="button" class="swatch" data-color="#ec749b" style="background:#ec749b" aria-label="Baby Pink"></button>
+            <button type="button" class="swatch" data-color="#e56b55" style="background:#e56b55" aria-label="Coral"></button>
+            <button type="button" class="swatch" data-color="#9b72cf" style="background:#9b72cf" aria-label="Lavender"></button>
+            <button type="button" class="swatch" data-color="#e59a3b" style="background:#e59a3b" aria-label="Amber"></button>
           </div>
-          <label>Background style
-            <select id="bgTheme">
-              <option value="silk_sky">Silk &amp; Sky (Pink + Blue)</option>
-              <option value="baby_pink">Baby Pink Blush</option>
-              <option value="sky_mist">Sky Serenity</option>
-              <option value="lavender">Lavender Pearl</option>
-              <option value="champagne">Champagne Ivory</option>
-              <option value="custom">Custom Background Colour</option>
-            </select>
+        </div>
+        <div>
+          <label>Player 2 goti colour<input id="color2" type="color" value="#4aa3e8"></label>
+          <div class="swatches" data-target="color2">
+            <button type="button" class="swatch" data-color="#4aa3e8" style="background:#4aa3e8" aria-label="Sky Blue"></button>
+            <button type="button" class="swatch" data-color="#3eb489" style="background:#3eb489" aria-label="Mint"></button>
+            <button type="button" class="swatch" data-color="#7b3f8d" style="background:#7b3f8d" aria-label="Royal Plum"></button>
+            <button type="button" class="swatch" data-color="#2c3e50" style="background:#2c3e50" aria-label="Midnight"></button>
+          </div>
+        </div>
+        <label>Background style
+          <select id="bgTheme">
+            <option value="silk_sky">Silk &amp; Sky (Pink + Blue)</option>
+            <option value="baby_pink">Baby Pink Blush</option>
+            <option value="sky_mist">Sky Serenity</option>
+            <option value="lavender">Lavender Pearl</option>
+            <option value="champagne">Champagne Ivory</option>
+            <option value="custom">Custom Background Colour</option>
+          </select>
+        </label>
+        <label>Custom bg colour
+          <input id="bgCustomColor" type="color" value="#f3f8fe">
+        </label>
+        <label class="full-span">Board surface
+          <select id="theme">
+            <option value="pearl">Pearl &amp; Sky</option>
+            <option value="blush">Baby Pink Silk</option>
+            <option value="sky">Serene Sky</option>
+            <option value="champagne">Champagne Cream</option>
+            <option value="mint">Mint Whisper</option>
+          </select>
+        </label>
+      </div>
+      <div id="audioPanel" class="audio-panel">
+        <div class="audio-panel-head">
+          <span class="audio-panel-title">Audio Mixer &amp; Custom Sound Effects</span>
+          <span class="sub" id="audioStatusLabel">80% master</span>
+        </div>
+        <div class="vol-grid">
+          <div class="vol-control">
+            <div class="vol-top"><span>Master Volume</span><span class="vol-val" id="masterVolumeVal">80%</span></div>
+            <input id="masterVolumeRange" type="range" min="0" max="100" step="5" value="80" aria-label="Master volume">
+          </div>
+          <div class="vol-control">
+            <div class="vol-top"><span>Effects Volume</span><span class="vol-val" id="sfxVolumeVal">85%</span></div>
+            <input id="sfxVolumeRange" type="range" min="0" max="100" step="5" value="85" aria-label="Effects volume">
+          </div>
+          <div class="vol-control">
+            <div class="vol-top"><span>Win Fanfare</span><span class="vol-val" id="winVolumeVal">95%</span></div>
+            <input id="winVolumeRange" type="range" min="0" max="100" step="5" value="95" aria-label="Win fanfare volume">
+          </div>
+        </div>
+        <div class="sfx-row">
+          <label>Capture sound effect
+            <div class="sfx-select-wrap">
+              <select id="captureSoundStyle">
+                <option value="classic" selected>Crisp Strike</option>
+                <option value="snap">Crystal Snap</option>
+                <option value="gong">Royal Gong</option>
+                <option value="zapper">Neon Sweep</option>
+              </select>
+              <button id="previewCaptureSoundBtn" type="button" class="icon-preview-btn" aria-label="Preview capture sound">▶</button>
+            </div>
           </label>
-          <label>Custom bg colour
-            <input id="bgCustomColor" type="color" value="#f3f8fe">
-          </label>
-          <label>Board surface
-            <select id="theme">
-              <option value="pearl">Pearl &amp; Sky</option>
-              <option value="blush">Baby Pink Silk</option>
-              <option value="sky">Serene Sky</option>
-              <option value="champagne">Champagne Cream</option>
-              <option value="mint">Mint Whisper</option>
-            </select>
-          </label>
-          <label>One-time mill lines
-            <select id="millRule">
-              <option value="on" selected>ON · each player, each line once</option>
-              <option value="off">OFF · standard repeat mills</option>
-            </select>
-          </label>
-          <label class="full-span">Vibration feedback
-            <select id="hapticsRule">
-              <option value="on" selected>ON · gentle tap vibration</option>
-              <option value="off">OFF · silent touch</option>
-            </select>
+          <label>Win celebration sound
+            <div class="sfx-select-wrap">
+              <select id="winSoundStyle">
+                <option value="fanfare" selected>Silk Fanfare</option>
+                <option value="royal">Royal Brass</option>
+                <option value="chimes">Crystal Chimes</option>
+                <option value="arcade">Victory Rush</option>
+              </select>
+              <button id="previewWinSoundBtn" type="button" class="icon-preview-btn" aria-label="Preview win sound">▶</button>
+            </div>
           </label>
         </div>
-      </section>
-    </div>
+      </div>
+      <div class="personalize-actions">
+        <button id="backToSetupBtn" type="button">← Back to Setup</button>
+        <button id="personalizeStartBtn" type="button" class="primary">▶ Start Game</button>
+      </div>
+    </section>
   </section>
 
   <!-- Page 2: Playing Board & Match Details -->
@@ -1021,17 +1440,27 @@ footer{
     <main class="app">
       <section class="card board-card">
         <div class="status board-status" id="status" aria-live="polite">Player 1: place a goti on an empty point.</div>
+        <div id="turnTimerTrack" class="turn-timer-track hidden" aria-hidden="true">
+          <div id="turnTimerFill" class="turn-timer-fill"></div>
+        </div>
         <div class="board-toolbar">
-          <span class="board-hover-pill" id="boardHoverInfo">Tap or hover a point</span>
-          <button id="toggleNumbersBtn" type="button" class="small-btn"># Numbers OFF</button>
+          <span class="board-hover-pill" id="lastMovePill">Opponent last move: —</span>
+          <button id="toggleUsedMillsBtn" type="button" class="small-btn">✦ Used Mills OFF</button>
         </div>
         <div class="board-wrap">
-          <svg id="board" viewBox="0 0 600 600" role="img" aria-label="Morris game board rendered with D3.js">
-            <g id="boardLines" class="board-lines"></g>
+          <svg id="board" viewBox="0 0 600 600" role="img" aria-label="Nine Men's Morris board">
+            <g class="board-lines">
+              <rect x="55" y="55" width="490" height="490" rx="8"/>
+              <rect x="137" y="137" width="326" height="326" rx="6"/>
+              <rect x="219" y="219" width="162" height="162" rx="4"/>
+              <path d="M300 55V219 M545 300H381 M300 545V381 M55 300H219"/>
+              <path id="cornerLines" style="display:none" d="M55 55L219 219 M545 55L381 219 M545 545L381 381 M55 545L219 381"/>
+            </g>
+            <g id="usedMillLines"></g>
             <g id="millLines"></g>
+            <g id="lastMoveLayer"></g>
             <g id="points"></g>
             <g id="pieces"></g>
-            <g id="pointLabels"></g>
           </svg>
         </div>
         <div class="controls">
@@ -1043,7 +1472,7 @@ footer{
           <button id="redo" type="button" disabled>↷ Redo</button>
           <button id="hint" type="button" class="pink-tint">✦ Hint</button>
         </div>
-        <div class="shortcut-bar">Shortcuts: <b>Z</b> Undo · <b>Y</b> Redo · <b>H</b> Hint · <b>R</b> Restart · <b>N</b> New Game</div>
+        <div class="shortcut-bar">Shortcuts: <b>Z</b> Undo · <b>Y</b> Redo · <b>H</b> Hint · <b>M</b> Mute · <b>R</b> Restart · <b>N</b> New Game</div>
       </section>
 
       <aside class="side">
@@ -1071,14 +1500,17 @@ footer{
           <div class="meta-strip">
             <span class="meta-pill" id="variantBadge">Classic Center</span>
             <span class="meta-pill" id="timerBadge">⏱ 00:00</span>
+            <span class="meta-pill hidden" id="turnTimerBadge">⏳ 15s</span>
             <span class="meta-pill" id="movesBadge">Moves: 0</span>
+            <button id="openTurnStatsBtn" type="button" class="small-btn" style="min-height:28px;padding:4px 10px;font-size:11.5px">📊 Turn Stats</button>
+            <button id="quickSoundBtn" type="button" class="small-btn" style="min-height:28px;padding:4px 10px;font-size:11.5px" aria-label="Toggle sound">🔊 80%</button>
           </div>
         </section>
 
         <section class="card">
           <div class="section-head">
             <h2>Recent moves</h2>
-            <span class="sub" id="logCount">0 entries</span>
+            <span class="sub" id="logCount">0 moves</span>
           </div>
           <ul class="move-log" id="moveLog">
             <li class="empty-log">No moves yet — tap a point to start!</li>
@@ -1099,10 +1531,21 @@ footer{
             <div class="stat-box"><div class="stat-label">P1 win streak</div><div class="stat-value" id="statStreak">0</div></div>
           </div>
           <div class="ai-stats-wrap">
-            <div class="ai-stats-title">vs Computer Win / Loss Ratio (D3.js)</div>
-            <svg id="aiD3Chart" viewBox="0 0 360 132" role="img" aria-label="D3 chart of AI win and loss statistics"></svg>
+            <div class="ai-stats-title">Play vs AI Win / Loss Ratio</div>
+            <div class="ai-row">
+              <div class="ai-row-top"><span>Low Level</span><span class="ai-ratio" id="aiRatioEasy">—</span></div>
+              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarEasy"></div></div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-top"><span>Medium Level</span><span class="ai-ratio" id="aiRatioMedium">—</span></div>
+              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarMedium"></div></div>
+            </div>
+            <div class="ai-row">
+              <div class="ai-row-top"><span>High Level</span><span class="ai-ratio" id="aiRatioHard">—</span></div>
+              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarHard"></div></div>
+            </div>
           </div>
-          <p class="sub" id="statGames" style="margin:10px 0 0">Best streak: 0 · Progress saved locally</p>
+          <p class="sub" id="statGames" style="margin:10px 0 0">Best streak: 0 · Progress saved automatically</p>
         </section>
 
         <section class="card">
@@ -1118,7 +1561,6 @@ footer{
     </main>
   </section>
 </div>
-
 <footer>
   <span>Center · Nine Men's Morris &amp; 12-Goti Corner Cross · Progress saved locally.</span>
   <button id="runSelfTestsBtn" type="button" class="small-btn">Run Browser Tests</button>
@@ -1146,18 +1588,81 @@ footer{
     <div class="celebration-actions">
       <button id="celInspectBtn" type="button">Inspect Board</button>
       <button id="celPlayAgainBtn" type="button" class="primary">Play Again</button>
-      <button id="celNewGameBtn" type="button" class="pink-tint" style="grid-column:1 / -1">＋ New Game</button>
+      <button id="celTurnStatsBtn" type="button">📊 Turn Stats</button>
+      <button id="celNewGameBtn" type="button" class="pink-tint">＋ New Game</button>
     </div>
   </div>
 </div>
 
+<div id="turnStatsModal" class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="turnStatsTitle">
+  <div class="celebration-card turn-stats-card">
+    <div class="turn-stats-head">
+      <h2 id="turnStatsTitle" class="celebration-title">Turn Statistics</h2>
+      <button id="closeTurnStatsBtn" type="button" class="small-btn">Close</button>
+    </div>
+    <p class="celebration-sub" id="turnStatsSub" style="margin-bottom:8px">Average move time &amp; capture efficiency in this match</p>
+    <div class="turn-stats-grid">
+      <div class="turn-stat-card p1">
+        <div class="turn-stat-player"><i class="dot p1dot"></i><span id="tsP1Name">Player 1</span></div>
+        <div class="turn-stat-metric"><span>Avg move time</span><strong id="tsP1AvgTime">—</strong></div>
+        <div class="turn-stat-metric"><span>Capture rate</span><strong id="tsP1CapRate">0%</strong></div>
+        <div class="turn-stat-meta" id="tsP1Meta">0 captures · 0 mills · 0 turns</div>
+      </div>
+      <div class="turn-stat-card p2">
+        <div class="turn-stat-player"><i class="dot p2dot"></i><span id="tsP2Name">Player 2</span></div>
+        <div class="turn-stat-metric"><span>Avg move time</span><strong id="tsP2AvgTime">—</strong></div>
+        <div class="turn-stat-metric"><span>Capture rate</span><strong id="tsP2CapRate">0%</strong></div>
+        <div class="turn-stat-meta" id="tsP2Meta">0 captures · 0 mills · 0 turns</div>
+      </div>
+    </div>
+    <div class="turn-compare-wrap">
+      <div class="turn-compare-row">
+        <div class="turn-compare-top"><span>Pace Share (Avg Move Speed)</span><span id="tsPaceSummary">—</span></div>
+        <div class="turn-compare-bar"><div id="tsBarP1Time" class="turn-compare-fill p1" style="width:50%"></div><div id="tsBarP2Time" class="turn-compare-fill p2" style="width:50%"></div></div>
+      </div>
+      <div class="turn-compare-row">
+        <div class="turn-compare-top"><span>Capture Rate Share</span><span id="tsCapSummary">—</span></div>
+        <div class="turn-compare-bar"><div id="tsBarP1Cap" class="turn-compare-fill p1" style="width:50%"></div><div id="tsBarP2Cap" class="turn-compare-fill p2" style="width:50%"></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer aria-label="Site information" style="max-width:960px;margin:24px auto 0;padding:18px 16px 28px;text-align:center;font:14px/1.8 system-ui,-apple-system,Segoe UI,sans-serif;color:#64748b;border-top:1px solid #dbe3ea"><a href="https://games.skyr.space/" style="margin:0 8px">Game Center</a><a href="https://games.skyr.space/about.html" style="margin:0 8px">About</a><a href="https://games.skyr.space/guides.html" style="margin:0 8px">Game guides</a><a href="https://games.skyr.space/privacy-policy.html" style="margin:0 8px">Privacy</a><a href="https://games.skyr.space/terms.html" style="margin:0 8px">Terms</a><a href="https://games.skyr.space/contact.html" style="margin:0 8px">Contact</a><p style="margin:8px 0 0">© 2026 SKYR Game Center. Original game code and design reserved.</p></footer>
+<section id="game-guide" aria-labelledby="game-guide-title" style="max-width:960px;margin:40px auto 0;padding:32px 20px 48px;color:#263445;font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif">
+  <div style="max-width:760px;margin:0 auto">
+    <p style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#367b5a;margin:0 0 8px">How to play · Rules · Strategy</p>
+    <h2 id="game-guide-title" style="font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 14px">How to Play Center: Nine Men's Morris and 12-Goti Corner Cross</h2>
+    <p>Center is a two-player abstract strategy game about building connected lines, creating mills and managing movement. Choose the classic Nine Men's Morris board for a familiar 24-point match, or try Corner Cross, which gives each player 12 gotis and adds diagonal connections at the corners. The selected board determines which lines are valid for placement, movement and mills.</p>
+    <h3 style="font-size:21px;margin:26px 0 8px">The three stages of a match</h3>
+    <ol style="padding-left:22px">
+      <li><strong>Place your gotis.</strong> Players take turns putting one piece on an empty point. Classic Center uses nine pieces per player; Corner Cross uses twelve.</li>
+      <li><strong>Make a mill.</strong> A mill is a straight line of three of your pieces connected along a line recognised by the chosen board. Completing a mill creates a capture opportunity.</li>
+      <li><strong>Move and defend.</strong> After placement, move one piece to an adjacent empty point along a drawn connection. Plan moves that create future mills while keeping enough routes open to avoid being blocked.</li>
+    </ol>
+    <h3 style="font-size:21px;margin:26px 0 8px">Captures and winning</h3>
+    <p>When you complete a mill, select an opposing piece to capture. The game applies its mill-protection rule: while the opponent has pieces outside mills, a protected piece inside a mill cannot be selected. A player wins by reducing the opponent below three pieces or leaving them with no legal move. The game can also end in a draw when the board is full without a mill in the Corner Cross placement phase.</p>
+    <h3 style="font-size:21px;margin:26px 0 8px">Practical strategy</h3>
+    <ul style="padding-left:22px">
+      <li>Build two threats that share an empty point, so one move can create a mill.</li>
+      <li>Keep pieces mobile; a crowded position can leave you with too few useful destinations.</li>
+      <li>Watch for an opponent who can open and close the same line to create repeated threats.</li>
+      <li>Before completing a mill, check whether your move gives the other player an immediate capture.</li>
+      <li>Use undo, redo and hints to study positions and understand the consequences of a move.</li>
+    </ul>
+    <h3 style="font-size:21px;margin:26px 0 8px">Frequently asked questions</h3>
+    <h4 style="font-size:17px;margin:14px 0 4px">Can a piece move anywhere on the board?</h4>
+    <p>No. During the movement phase, a piece can move only to an adjacent empty point connected by a line drawn on the selected board. The game does not allow a free move to a distant point.</p>
+    <h4 style="font-size:17px;margin:14px 0 4px">What is different about Corner Cross?</h4>
+    <p>Corner Cross uses 12 gotis per player and includes corner-diagonal connections. Those connections change which positions are adjacent and which straight connected groups count as mills.</p>
+    <h4 style="font-size:17px;margin:14px 0 4px">Where can I read the complete rules?</h4>
+    <p>Visit the <a href="https://games.skyr.space/center-strategy-guide.html" style="color:#276b4b;text-decoration:underline">Center rules and strategy guide</a> for a longer explanation, or return to the <a href="https://games.skyr.space/" style="color:#276b4b;text-decoration:underline">SKYR Game Center</a> to explore the other game.</p>
+    <p style="font-size:13px;color:#64748b;border-top:1px solid #dbe3ea;padding-top:14px;margin-top:26px">Center is an independently developed browser game. These explanations describe the rules implemented in this version; use the in-game settings and instructions for the options available in your match.</p>
+  </div>
+</section>
+
 <script>
 (() => {
-if (typeof window.d3 === 'undefined') {
-  const notice = document.getElementById('d3FallbackNotice');
-  if (notice) notice.style.display = 'block';
-}
-
 const coords=[[55,55],[300,55],[545,55],[545,300],[545,545],[300,545],[55,545],[55,300],[137,137],[300,137],[463,137],[463,300],[463,463],[300,463],[137,463],[137,300],[219,219],[300,219],[381,219],[381,300],[381,381],[300,381],[219,381],[219,300]];
 const BASE_MILLS=[[0,1,2],[2,3,4],[4,5,6],[6,7,0],[8,9,10],[10,11,12],[12,13,14],[14,15,8],[16,17,18],[18,19,20],[20,21,22],[22,23,16],[1,9,17],[3,11,19],[5,13,21],[7,15,23]];
 const CORNER_MILLS=[...BASE_MILLS,[0,8,16],[2,10,18],[4,12,20],[6,14,22]];
@@ -1170,38 +1675,74 @@ const CORNER_ADJ=[
 const $=id=>document.getElementById(id);
 
 const Storage = {
+  hasBridge() {
+    return typeof window.AndroidBridge !== 'undefined' && window.AndroidBridge !== null;
+  },
   saveProgress(payload) {
-    try { localStorage.setItem('center_web_progress', JSON.stringify(payload)); } catch (_) {}
+    const json = JSON.stringify(payload);
+    try { localStorage.setItem('center_game_progress', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveGameProgress === 'function') {
+      try { window.AndroidBridge.saveGameProgress(json); } catch (_) {}
+    }
   },
   loadProgress() {
-    try {
-      const raw = localStorage.getItem('center_web_progress');
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadGameProgress === 'function') {
+      try { raw = window.AndroidBridge.loadGameProgress() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_game_progress') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
   },
   clearProgress() {
-    try { localStorage.removeItem('center_web_progress'); } catch (_) {}
+    try { localStorage.removeItem('center_game_progress'); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.clearGameProgress === 'function') {
+      try { window.AndroidBridge.clearGameProgress(); } catch (_) {}
+    }
   },
   saveScores(scoresObj) {
-    try { localStorage.setItem('center_web_scores', JSON.stringify(scoresObj)); } catch (_) {}
+    const json = JSON.stringify(scoresObj);
+    try { localStorage.setItem('center_high_scores', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveHighScores === 'function') {
+      try { window.AndroidBridge.saveHighScores(json); } catch (_) {}
+    }
   },
   loadScores() {
-    try {
-      const raw = localStorage.getItem('center_web_scores');
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadHighScores === 'function') {
+      try { raw = window.AndroidBridge.loadHighScores() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_high_scores') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
   },
   saveSettings(settingsObj) {
-    try { localStorage.setItem('center_web_settings', JSON.stringify(settingsObj)); } catch (_) {}
+    const json = JSON.stringify(settingsObj);
+    try { localStorage.setItem('center_settings', json); } catch (_) {}
+    if (this.hasBridge() && typeof window.AndroidBridge.saveSettings === 'function') {
+      try { window.AndroidBridge.saveSettings(json); } catch (_) {}
+    }
   },
   loadSettings() {
-    try {
-      const raw = localStorage.getItem('center_web_settings');
-      return raw ? JSON.parse(raw) : null;
-    } catch (_) { return null; }
+    let raw = '';
+    if (this.hasBridge() && typeof window.AndroidBridge.loadSettings === 'function') {
+      try { raw = window.AndroidBridge.loadSettings() || ''; } catch (_) {}
+    }
+    if (!raw) {
+      try { raw = localStorage.getItem('center_settings') || ''; } catch (_) {}
+    }
+    if (!raw) return null;
+    try { return JSON.parse(raw); } catch (_) { return null; }
   },
   vibrate(ms) {
     if (appSettings.haptics !== 'on') return;
+    if (this.hasBridge() && typeof window.AndroidBridge.vibrate === 'function') {
+      try { window.AndroidBridge.vibrate(ms); return; } catch (_) {}
+    }
     if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
       try { navigator.vibrate(ms); } catch (_) {}
     }
@@ -1210,8 +1751,22 @@ const Storage = {
 
 const Sound = {
   ctx: null,
+  clampVol(v, fallback = 85) {
+    const n = Number(v);
+    if (!Number.isFinite(n)) return fallback / 100;
+    return Math.min(100, Math.max(0, n)) / 100;
+  },
+  effectiveVol(channel, base = 0.22) {
+    if (appSettings.sound !== 'on') return 0;
+    const master = this.clampVol(appSettings.masterVolume, 80);
+    const ch = channel === 'win'
+      ? this.clampVol(appSettings.winVolume, 95)
+      : this.clampVol(appSettings.effectsVolume, 85);
+    return Math.min(0.85, base * master * ch);
+  },
   getCtx() {
     if (appSettings.sound !== 'on') return null;
+    if (this.clampVol(appSettings.masterVolume, 80) <= 0) return null;
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return null;
     if (!this.ctx) {
@@ -1222,7 +1777,9 @@ const Sound = {
     }
     return this.ctx;
   },
-  tone(freq, dur, type, vol, delay = 0) {
+  tone(freq, dur, type, baseVol, delay = 0, endFreq = null, channel = 'sfx') {
+    const vol = this.effectiveVol(channel, baseVol || 0.16);
+    if (vol <= 0.0005) return;
     const ctx = this.getCtx();
     if (!ctx) return;
     try {
@@ -1230,31 +1787,102 @@ const Sound = {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = type || 'sine';
-      osc.frequency.setValueAtTime(freq, now);
-      gain.gain.setValueAtTime(0.001, now);
-      gain.gain.exponentialRampToValueAtTime(vol || 0.12, now + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + dur);
+      osc.frequency.setValueAtTime(Math.max(40, freq), now);
+      if (endFreq && endFreq > 0) {
+        osc.frequency.exponentialRampToValueAtTime(Math.max(40, endFreq), now + dur);
+      }
+      gain.gain.setValueAtTime(0.0005, now);
+      gain.gain.exponentialRampToValueAtTime(vol, now + Math.min(0.018, dur * 0.35));
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
       osc.start(now);
-      osc.stop(now + dur + 0.02);
+      osc.stop(now + dur + 0.025);
     } catch (_) {}
   },
-  playPlace() { this.tone(520, 0.09, 'triangle', 0.12); },
-  playMill() {
-    this.tone(587.33, 0.14, 'sine', 0.14, 0);
-    this.tone(783.99, 0.22, 'sine', 0.16, 0.09);
+  noiseBurst(dur, filterFreq, baseVol, delay = 0, channel = 'sfx') {
+    const vol = this.effectiveVol(channel, baseVol || 0.16);
+    if (vol <= 0.0005) return;
+    const ctx = this.getCtx();
+    if (!ctx || typeof ctx.createBuffer !== 'function') return;
+    try {
+      const len = Math.max(1, Math.floor(ctx.sampleRate * dur));
+      const buffer = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buffer.getChannelData(0);
+      for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.value = filterFreq || 1200;
+      filter.Q.value = 1.6;
+      const gain = ctx.createGain();
+      const now = ctx.currentTime + delay;
+      gain.gain.setValueAtTime(vol, now);
+      gain.gain.exponentialRampToValueAtTime(0.0005, now + dur);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(now);
+      src.stop(now + dur + 0.01);
+    } catch (_) {}
   },
-  playCapture() { this.tone(240, 0.14, 'sine', 0.15); },
-  playWin() {
-    [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
-      this.tone(f, 0.26, 'triangle', 0.15, idx * 0.11);
-    });
+  playPlace() {
+    this.tone(520, 0.09, 'triangle', 0.16, 0, 440, 'sfx');
+  },
+  playTick(urgent = false) {
+    this.tone(urgent ? 1174.66 : 880, 0.055, 'sine', urgent ? 0.16 : 0.11, 0, null, 'sfx');
+  },
+  playMill() {
+    this.tone(587.33, 0.14, 'sine', 0.18, 0, null, 'sfx');
+    this.tone(783.99, 0.22, 'sine', 0.2, 0.09, null, 'sfx');
+  },
+  playCapture(styleOverride) {
+    const style = styleOverride || appSettings.captureSoundStyle || 'classic';
+    if (style === 'snap') {
+      this.noiseBurst(0.08, 1750, 0.24, 0, 'sfx');
+      this.tone(660, 0.09, 'triangle', 0.17, 0.01, 280, 'sfx');
+    } else if (style === 'gong') {
+      this.tone(174.61, 0.34, 'sine', 0.24, 0, 116.54, 'sfx');
+      this.tone(261.63, 0.28, 'triangle', 0.14, 0.02, 196, 'sfx');
+    } else if (style === 'zapper') {
+      this.tone(760, 0.15, 'sawtooth', 0.14, 0, 170, 'sfx');
+      this.tone(420, 0.11, 'square', 0.08, 0.05, 140, 'sfx');
+    } else {
+      this.tone(310, 0.14, 'triangle', 0.2, 0, 145, 'sfx');
+      this.tone(190, 0.11, 'sine', 0.18, 0.04, 110, 'sfx');
+    }
+  },
+  playDraw() {
+    this.tone(440, 0.16, 'sine', 0.15, 0, null, 'win');
+    this.tone(554.37, 0.24, 'sine', 0.15, 0.12, null, 'win');
+  },
+  playWin(styleOverride) {
+    const style = styleOverride || appSettings.winSoundStyle || 'fanfare';
+    if (style === 'royal') {
+      [[392, 0, 0.14], [523.25, 0.11, 0.14], [659.25, 0.22, 0.16], [783.99, 0.35, 0.36]].forEach(([f, d, dur]) => {
+        this.tone(f, dur, 'sawtooth', 0.14, d, null, 'win');
+        this.tone(f * 0.5, dur, 'triangle', 0.12, d, null, 'win');
+      });
+    } else if (style === 'chimes') {
+      [523.25, 659.25, 783.99, 987.77, 1318.51].forEach((f, idx) => {
+        this.tone(f, 0.36, 'sine', 0.17, idx * 0.09, null, 'win');
+      });
+    } else if (style === 'arcade') {
+      [523.25, 587.33, 659.25, 783.99, 1046.5, 1318.51].forEach((f, idx) => {
+        this.tone(f, 0.14, 'square', 0.11, idx * 0.075, null, 'win');
+      });
+    } else {
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, idx) => {
+        this.tone(f, 0.28, 'triangle', 0.2, idx * 0.11, null, 'win');
+      });
+      this.tone(1046.5, 0.38, 'sine', 0.14, 0.33, null, 'win');
+    }
   }
 };
 
 let appSettings = {
-  schema: 4,
+  schema: 5,
   mode: 'local',
   difficulty: 'easy',
   variant: 'classic',
@@ -1267,16 +1895,25 @@ let appSettings = {
   bgCustomColor: '#f3f8fe',
   millRule: 'on',
   sound: 'on',
-  haptics: 'on',
-  showNumbers: false
+  masterVolume: 80,
+  effectsVolume: 85,
+  winVolume: 95,
+  captureSoundStyle: 'classic',
+  winSoundStyle: 'fanfare',
+  turnTimerSec: 0,
+  turnTimeoutAction: 'auto_move',
+  highlightUsedMills: false,
+  haptics: 'on'
 };
 
 let state, undoStack = [], redoStack = [], busy = false;
 let timerInterval = null;
 let confettiFrame = null;
-let hoveredIndex = -1;
-let currentPage = 'setup';
-
+let turnClockStartMs = Date.now();
+let turnClockElapsedBase = 0;
+let placedDropIndex = -1;
+let placedDropMoveCount = -1;
+let prevPieceCounts = { c1: -1, c2: -1, placed1: -1, placed2: -1, cap1: -1, cap2: -1, moveCount: -1 };
 let highScores = {
   p1Wins: 0,
   p2Wins: 0,
@@ -1293,8 +1930,41 @@ let highScores = {
   }
 };
 
+function getTurnTimerLimit(s) {
+  const raw = s && Number.isFinite(Number(s.turnLimitSec)) ? Number(s.turnLimitSec) : Number(appSettings.turnTimerSec || 0);
+  return raw > 0 ? Math.floor(raw) : 0;
+}
+
+function resetTurnClock() {
+  turnClockStartMs = Date.now();
+  turnClockElapsedBase = state && Number.isFinite(Number(state.elapsedSec)) ? Number(state.elapsedSec) : 0;
+}
+
+function emptyTurnStats() {
+  return {
+    1: { turns: 0, totalTurnMs: 0, captures: 0, mills: 0 },
+    2: { turns: 0, totalTurnMs: 0, captures: 0, mills: 0 }
+  };
+}
+
+function ensureTurnStats(s) {
+  if (!s) return emptyTurnStats();
+  if (!s.turnStats || typeof s.turnStats !== 'object') s.turnStats = emptyTurnStats();
+  [1, 2].forEach(p => {
+    if (!s.turnStats[p] || typeof s.turnStats[p] !== 'object') {
+      s.turnStats[p] = { turns: 0, totalTurnMs: 0, captures: 0, mills: 0 };
+    }
+  });
+  return s.turnStats;
+}
+
 function fresh() {
   const p1 = getPlayerName(1);
+  const turnLimit = Number(appSettings.turnTimerSec || 0) > 0 ? Math.floor(Number(appSettings.turnTimerSec)) : 0;
+  turnClockStartMs = Date.now();
+  turnClockElapsedBase = 0;
+  placedDropIndex = -1;
+  placedDropMoveCount = -1;
   return {
     b: Array(24).fill(0),
     placed: [0, 0],
@@ -1306,6 +1976,11 @@ function fresh() {
     winReason: '',
     moveCount: 0,
     elapsedSec: 0,
+    turnLimitSec: turnLimit,
+    turnRemainingSec: turnLimit,
+    lastMoves: { 1: null, 2: null },
+    lastMove: null,
+    turnStats: emptyTurnStats(),
     moveLog: [],
     scored: false,
     variant: appSettings.variant || 'classic',
@@ -1428,7 +2103,28 @@ function applyVisualSettings() {
   $('variantClassicBtn').classList.toggle('active', appSettings.variant !== 'corner_cross');
   $('variantCornerBtn').classList.toggle('active', appSettings.variant === 'corner_cross');
   $('soundToggleBtn').textContent = appSettings.sound === 'on' ? '🔊 Sound ON' : '🔇 Sound OFF';
-  $('toggleNumbersBtn').textContent = appSettings.showNumbers ? '# Numbers ON' : '# Numbers OFF';
+  const mVol = Math.round(Sound.clampVol(appSettings.masterVolume, 80) * 100);
+  const sVol = Math.round(Sound.clampVol(appSettings.effectsVolume, 85) * 100);
+  const wVol = Math.round(Sound.clampVol(appSettings.winVolume, 95) * 100);
+  appSettings.masterVolume = mVol;
+  appSettings.effectsVolume = sVol;
+  appSettings.winVolume = wVol;
+
+  if ($('masterVolumeRange')) $('masterVolumeRange').value = String(mVol);
+  if ($('sfxVolumeRange')) $('sfxVolumeRange').value = String(sVol);
+  if ($('winVolumeRange')) $('winVolumeRange').value = String(wVol);
+  if ($('masterVolumeVal')) $('masterVolumeVal').textContent = `${mVol}%`;
+  if ($('sfxVolumeVal')) $('sfxVolumeVal').textContent = `${sVol}%`;
+  if ($('winVolumeVal')) $('winVolumeVal').textContent = `${wVol}%`;
+  if ($('audioStatusLabel')) $('audioStatusLabel').textContent = appSettings.sound === 'on' ? `${mVol}% master` : 'Muted';
+  if ($('audioPanel')) $('audioPanel').classList.toggle('muted', appSettings.sound !== 'on' || mVol === 0);
+  if ($('quickSoundBtn')) $('quickSoundBtn').textContent = appSettings.sound === 'on' && mVol > 0 ? `🔊 ${mVol}%` : '🔇 Muted';
+  if ($('captureSoundStyle')) $('captureSoundStyle').value = appSettings.captureSoundStyle || 'classic';
+  if ($('winSoundStyle')) $('winSoundStyle').value = appSettings.winSoundStyle || 'fanfare';
+  if ($('turnTimerLimit')) $('turnTimerLimit').value = String(appSettings.turnTimerSec || 0);
+  if ($('turnTimeoutAction')) $('turnTimeoutAction').value = appSettings.turnTimeoutAction || 'auto_move';
+  if ($('usedMillsRule')) $('usedMillsRule').value = appSettings.highlightUsedMills ? 'on' : 'off';
+  updateUsedMillsButton();
 
   $('p1NameInput').value = appSettings.p1Name || 'Player 1';
   if (appSettings.mode === 'computer') {
@@ -1462,84 +2158,20 @@ function ensureAiStats() {
   });
 }
 
-function renderStatsD3Chart() {
-  if (typeof window.d3 === 'undefined') return;
-  const svg = d3.select('#aiD3Chart');
-  const levels = [
-    { key: 'easy', label: 'Low AI' },
-    { key: 'medium', label: 'Medium AI' },
-    { key: 'hard', label: 'High AI' }
-  ];
-  const data = levels.map(item => {
-    const rec = highScores.aiStats[item.key] || { wins: 0, losses: 0 };
-    const w = rec.wins || 0;
-    const l = rec.losses || 0;
-    const total = w + l;
-    const pct = total ? Math.round((w / total) * 100) : 0;
-    const ratio = total === 0 ? '0W · 0L' : `${w}W · ${l}L (${pct}%)`;
-    return { key: item.key, label: item.label, wins: w, losses: l, total, pct, ratio };
-  });
-
-  const W = 360, H = 132;
-  const margin = { top: 10, right: 14, bottom: 10, left: 78 };
-  const barW = W - margin.left - margin.right;
-
-  const y = d3.scaleBand()
-    .domain(data.map(d => d.label))
-    .range([margin.top, H - margin.bottom])
-    .padding(0.32);
-
-  const x = d3.scaleLinear().domain([0, 100]).range([0, barW]);
-
-  const rows = svg.selectAll('g.ai-chart-row')
-    .data(data, d => d.key)
-    .join(enter => {
-      const g = enter.append('g').attr('class', 'ai-chart-row');
-      g.append('text').attr('class', 'row-name');
-      g.append('rect').attr('class', 'row-track');
-      g.append('rect').attr('class', 'row-fill');
-      g.append('text').attr('class', 'row-val');
-      return g;
-    });
-
-  rows.attr('transform', d => `translate(0, ${y(d.label)})`);
-
-  rows.select('.row-name')
-    .attr('x', 12)
-    .attr('y', y.bandwidth() / 2)
-    .attr('dy', '0.35em')
-    .attr('font-size', '11.5px')
-    .attr('font-weight', '700')
-    .attr('fill', '#233754')
-    .text(d => d.label);
-
-  rows.select('.row-track')
-    .attr('x', margin.left)
-    .attr('y', 2)
-    .attr('width', barW)
-    .attr('height', Math.max(10, y.bandwidth() - 4))
-    .attr('rx', 6)
-    .attr('fill', d => d.total > 0 ? '#fce3ee' : '#e8f1fb');
-
-  rows.select('.row-fill')
-    .attr('x', margin.left)
-    .attr('y', 2)
-    .attr('height', Math.max(10, y.bandwidth() - 4))
-    .attr('rx', 6)
-    .attr('fill', '#4aa3e8')
-    .transition()
-    .duration(260)
-    .attr('width', d => d.total > 0 ? x(d.pct) : 0);
-
-  rows.select('.row-val')
-    .attr('x', margin.left + barW - 6)
-    .attr('y', y.bandwidth() / 2)
-    .attr('dy', '0.35em')
-    .attr('text-anchor', 'end')
-    .attr('font-size', '10.5px')
-    .attr('font-weight', '700')
-    .attr('fill', '#1f4973')
-    .text(d => d.ratio);
+function renderAiLevelStat(lvl, ratioId, barId) {
+  const rec = highScores.aiStats[lvl] || { wins: 0, losses: 0 };
+  const w = rec.wins || 0;
+  const l = rec.losses || 0;
+  const total = w + l;
+  if (total === 0) {
+    $(ratioId).textContent = '0W · 0L (—)';
+    $(barId).style.width = '0%';
+    return;
+  }
+  const pct = Math.round((w / total) * 100);
+  const ratioText = l === 0 ? `${w}:0 (${pct}%)` : `${(w / l).toFixed(2)} (${pct}%)`;
+  $(ratioId).textContent = `${w}W · ${l}L · ${ratioText}`;
+  $(barId).style.width = `${pct}%`;
 }
 
 function renderStats() {
@@ -1553,7 +2185,9 @@ function renderStats() {
   $('statBestMoves').textContent = highScores.bestWinMoves ? String(highScores.bestWinMoves) : '—';
   $('statStreak').textContent = String(highScores.p1Streak || 0);
   $('statGames').textContent = `Best streak: ${highScores.bestStreak || 0} · Total play time: ${formatTime(totalSec)}`;
-  renderStatsD3Chart();
+  renderAiLevelStat('easy', 'aiRatioEasy', 'aiBarEasy');
+  renderAiLevelStat('medium', 'aiRatioMedium', 'aiBarMedium');
+  renderAiLevelStat('hard', 'aiRatioHard', 'aiBarHard');
 }
 
 function recordWinnerIfNeeded() {
@@ -1617,12 +2251,77 @@ function updateButtons() {
   $('redo').disabled = !redoStack.length;
 }
 
+function recordTurnCompletion(player, capturedCount = 0) {
+  const ts = ensureTurnStats(state)[player];
+  const wallDelta = Math.max(0, Date.now() - turnClockStartMs);
+  const secDelta = Math.max(0, (state.elapsedSec || 0) - turnClockElapsedBase) * 1000;
+  const elapsedMs = Math.max(wallDelta, secDelta);
+  ts.turns = (ts.turns || 0) + 1;
+  ts.totalTurnMs = (ts.totalTurnMs || 0) + elapsedMs;
+  if (capturedCount > 0) ts.captures = (ts.captures || 0) + capturedCount;
+}
+
+function getPlayerTurnMetrics(player, s = state) {
+  const ts = ensureTurnStats(s)[player];
+  const turns = ts.turns || 0;
+  const totalTurnMs = ts.totalTurnMs || 0;
+  const captures = ts.captures || 0;
+  const mills = ts.mills || 0;
+  const avgTurnMs = turns > 0 ? totalTurnMs / turns : 0;
+  const captureRatePct = turns > 0 ? Math.round((captures / turns) * 100) : 0;
+  return { turns, totalTurnMs, avgTurnMs, captures, mills, captureRatePct };
+}
+
+function formatMoveDuration(ms, turns) {
+  if (!turns) return '—';
+  if (ms < 1000) return `${Math.max(1, Math.round(ms))}ms`;
+  return `${(ms / 1000).toFixed(1)}s`;
+}
+
+function renderTurnStatsModal() {
+  if (!$('turnStatsModal')) return;
+  const m1 = getPlayerTurnMetrics(1, state);
+  const m2 = getPlayerTurnMetrics(2, state);
+  const n1 = getPlayerName(1);
+  const n2 = getPlayerName(2);
+  $('tsP1Name').textContent = n1;
+  $('tsP2Name').textContent = n2;
+  $('tsP1AvgTime').textContent = formatMoveDuration(m1.avgTurnMs, m1.turns);
+  $('tsP2AvgTime').textContent = formatMoveDuration(m2.avgTurnMs, m2.turns);
+  $('tsP1CapRate').textContent = `${m1.captureRatePct}%`;
+  $('tsP2CapRate').textContent = `${m2.captureRatePct}%`;
+  $('tsP1Meta').textContent = `${m1.captures} ${m1.captures === 1 ? 'capture' : 'captures'} · ${m1.mills} ${m1.mills === 1 ? 'mill' : 'mills'} · ${m1.turns} ${m1.turns === 1 ? 'turn' : 'turns'}`;
+  $('tsP2Meta').textContent = `${m2.captures} ${m2.captures === 1 ? 'capture' : 'captures'} · ${m2.mills} ${m2.mills === 1 ? 'mill' : 'mills'} · ${m2.turns} ${m2.turns === 1 ? 'turn' : 'turns'}`;
+
+  const tTotal = (m1.avgTurnMs || 0) + (m2.avgTurnMs || 0);
+  const p1TimePct = tTotal > 0 ? Math.round((m1.avgTurnMs / tTotal) * 100) : 50;
+  $('tsBarP1Time').style.width = `${p1TimePct}%`;
+  $('tsBarP2Time').style.width = `${100 - p1TimePct}%`;
+  $('tsPaceSummary').textContent = tTotal > 0 ? `${formatMoveDuration(m1.avgTurnMs, m1.turns)} vs ${formatMoveDuration(m2.avgTurnMs, m2.turns)}` : 'No turns yet';
+
+  const cTotal = m1.captureRatePct + m2.captureRatePct;
+  const p1CapPct = cTotal > 0 ? Math.round((m1.captureRatePct / cTotal) * 100) : 50;
+  $('tsBarP1Cap').style.width = `${p1CapPct}%`;
+  $('tsBarP2Cap').style.width = `${100 - p1CapPct}%`;
+  $('tsCapSummary').textContent = `${m1.captureRatePct}% vs ${m2.captureRatePct}%`;
+}
+
+function openTurnStatsModal() {
+  renderTurnStatsModal();
+  if ($('turnStatsModal')) $('turnStatsModal').classList.add('open');
+}
+
+function closeTurnStatsModal() {
+  if ($('turnStatsModal')) $('turnStatsModal').classList.remove('open');
+}
+
 function triggerWinCelebration(winner, reason) {
   state.winner = winner;
   state.winReason = reason;
   state.message = winner === 3 ? '🤝 Match Drawn!' : `🏆 ${getPlayerName(winner)} wins!`;
   recordWinnerIfNeeded();
-  Sound.playWin();
+  if (winner === 3) Sound.playDraw();
+  else Sound.playWin();
   Storage.vibrate(90);
   showCelebrationModal();
 }
@@ -1630,6 +2329,9 @@ function triggerWinCelebration(winner, reason) {
 function endTurn(next) {
   state.turn = next;
   state.selected = -1;
+  resetTurnClock();
+  const limit = getTurnTimerLimit(state);
+  if (limit > 0) state.turnRemainingSec = limit;
   const totalGotis = getPiecesPerPlayer(state);
   const placementComplete = state.placed[0] === totalGotis && state.placed[1] === totalGotis;
   if (placementComplete && state.b.every(x => x !== 0)) {
@@ -1655,11 +2357,20 @@ function afterAction(i, actionSummary) {
   const formedMill = oneTime ? freshMills.length > 0 : completed.length > 0;
   if (formedMill) {
     state.capture = true;
+    const ts = ensureTurnStats(state)[player];
+    ts.mills = (ts.mills || 0) + Math.max(1, oneTime ? freshMills.length : completed.length);
+    if (state.lastMoves && state.lastMoves[player]) state.lastMoves[player].mill = true;
+    if (state.lastMove && state.lastMove.player === player) state.lastMove.mill = true;
+    const limit = getTurnTimerLimit(state);
+    if (limit > 0) {
+      state.turnRemainingSec = Math.max(state.turnRemainingSec || 0, Math.min(limit, 8));
+    }
     state.message = `Mill! ${getPlayerName(player)}, capture an opponent goti.`;
     pushLog(player, `${actionSummary} · Mill!`);
     Sound.playMill();
     Storage.vibrate(55);
   } else {
+    recordTurnCompletion(player, 0);
     pushLog(player, actionSummary);
     Sound.playPlace();
     Storage.vibrate(22);
@@ -1667,10 +2378,17 @@ function afterAction(i, actionSummary) {
   }
 }
 
+function recordPlayerLastMove(player, rec) {
+  if (!state.lastMoves || typeof state.lastMoves !== 'object') state.lastMoves = { 1: null, 2: null };
+  state.lastMoves[player] = rec;
+  state.lastMove = rec;
+}
+
 function clickPoint(i) {
   if (state.winner || busy) return;
   if (state.capture) {
-    const enemy = state.turn === 1 ? 2 : 1;
+    const capturer = state.turn;
+    const enemy = capturer === 1 ? 2 : 1;
     if (state.b[i] !== enemy) return;
     const enemyMillPieces = state.b.map((v, j) => v === enemy && inMill(state, j, enemy) ? j : -1).filter(j => j >= 0);
     if (inMill(state, i, enemy) && enemyMillPieces.length < count(state, enemy)) return;
@@ -1678,12 +2396,19 @@ function clickPoint(i) {
     state.b[i] = 0;
     state.capture = false;
     state.moveCount = (state.moveCount || 0) + 1;
-    pushLog(state.turn, `${getPlayerName(state.turn)} captured point ${i + 1}`);
+    recordTurnCompletion(capturer, 1);
+    if (state.lastMoves && state.lastMoves[capturer]) {
+      const updated = Object.assign({}, state.lastMoves[capturer], { captured: i });
+      recordPlayerLastMove(capturer, updated);
+    } else {
+      recordPlayerLastMove(capturer, { player: capturer, type: 'capture', from: -1, to: i, captured: i, mill: true });
+    }
+    pushLog(capturer, `${getPlayerName(capturer)} captured point ${i + 1}`);
     Sound.playCapture();
     Storage.vibrate(38);
     const totalGotis = getPiecesPerPlayer(state);
     if (state.placed[0] === totalGotis && state.placed[1] === totalGotis && count(state, enemy) < 3) {
-      triggerWinCelebration(state.turn, `${getPlayerName(enemy)} has fewer than 3 gotis left`);
+      triggerWinCelebration(capturer, `${getPlayerName(enemy)} has fewer than 3 gotis left`);
     } else {
       endTurn(enemy);
     }
@@ -1700,6 +2425,9 @@ function clickPoint(i) {
     state.b[i] = p;
     state.placed[p - 1]++;
     state.moveCount = (state.moveCount || 0) + 1;
+    placedDropIndex = i;
+    placedDropMoveCount = state.moveCount;
+    recordPlayerLastMove(p, { player: p, type: 'place', from: -1, to: i, captured: -1, mill: false });
     afterAction(i, `${getPlayerName(p)} placed at ${i + 1}`);
     render();
     persistProgress();
@@ -1729,6 +2457,7 @@ function clickPoint(i) {
   state.b[from] = 0;
   state.selected = -1;
   state.moveCount = (state.moveCount || 0) + 1;
+  recordPlayerLastMove(p, { player: p, type: 'move', from, to: i, captured: -1, mill: false });
   afterAction(i, `${getPlayerName(p)} moved ${from + 1} → ${i + 1}`);
   render();
   persistProgress();
@@ -1774,232 +2503,268 @@ function renderMoveLog() {
   });
 }
 
-function initD3BoardBase() {
-  if (typeof window.d3 === 'undefined') return;
-  const linesGroup = d3.select('#boardLines');
-  linesGroup.selectAll('*').remove();
-
-  const squares = [
-    { x: 55, y: 55, s: 490, rx: 8 },
-    { x: 137, y: 137, s: 326, rx: 6 },
-    { x: 219, y: 219, s: 162, rx: 4 }
-  ];
-  linesGroup.selectAll('rect.square-line')
-    .data(squares)
-    .join('rect')
-    .attr('class', 'square-line')
-    .attr('x', d => d.x)
-    .attr('y', d => d.y)
-    .attr('width', d => d.s)
-    .attr('height', d => d.s)
-    .attr('rx', d => d.rx);
-
-  const centerLinks = [
-    [300, 55, 300, 219],
-    [545, 300, 381, 300],
-    [300, 545, 300, 381],
-    [55, 300, 219, 300]
-  ];
-  linesGroup.selectAll('line.center-link')
-    .data(centerLinks)
-    .join('line')
-    .attr('class', 'center-link')
-    .attr('x1', d => d[0])
-    .attr('y1', d => d[1])
-    .attr('x2', d => d[2])
-    .attr('y2', d => d[3]);
-
-  const cornerLinks = [
-    [55, 55, 219, 219],
-    [545, 55, 381, 219],
-    [545, 545, 381, 381],
-    [55, 545, 219, 381]
-  ];
-  linesGroup.append('g')
-    .attr('id', 'cornerLines')
-    .style('display', 'none')
-    .selectAll('line.corner-link')
-    .data(cornerLinks)
-    .join('line')
-    .attr('class', 'corner-link')
-    .attr('x1', d => d[0])
-    .attr('y1', d => d[1])
-    .attr('x2', d => d[2])
-    .attr('y2', d => d[3]);
-}
-
-function getHoverLabel(i, selectedTargets) {
-  if (i < 0) return 'Tap or hover a point';
-  const v = state.b[i];
-  const pt = `Point ${i + 1}`;
-  if (state.winner) return `${pt} · Match ended`;
-  if (state.capture) {
-    const enemy = state.turn === 1 ? 2 : 1;
-    if (v === enemy) return `${pt} · Tap to capture`;
-    return `${pt} · Capture opponent goti`;
-  }
-  const totalGotis = getPiecesPerPlayer(state);
-  if (state.placed[0] < totalGotis || state.placed[1] < totalGotis) {
-    return v === 0 ? `${pt} · Tap to place` : `${pt} · Occupied`;
-  }
-  if (state.selected >= 0) {
-    if (selectedTargets.has(i)) return `${pt} · Move here`;
-    if (v === state.turn) return `${pt} · Select goti`;
-  } else if (v === state.turn) {
-    return `${pt} · Select goti`;
-  }
-  return v === 0 ? `${pt} · Empty` : `${pt} · Occupied`;
-}
-
-function renderD3Board() {
-  if (typeof window.d3 === 'undefined') return;
-  const isCornerVariant = getActiveVariant(state) === 'corner_cross';
-  d3.select('#cornerLines').style('display', isCornerVariant ? '' : 'none');
-
-  const millData = [];
-  getMills(state).forEach((m, idx) => {
-    const owner = state.b[m[0]];
-    if (owner && state.b[m[1]] === owner && state.b[m[2]] === owner) {
-      millData.push({
-        id: `${idx}-${owner}`,
-        x1: coords[m[0]][0],
-        y1: coords[m[0]][1],
-        x2: coords[m[2]][0],
-        y2: coords[m[2]][1],
+function getUsedMillLinesData() {
+  if (!state || !Array.isArray(state.usedMills)) return [];
+  const activeMills = getMills(state);
+  const p1Set = new Set(Array.isArray(state.usedMills[0]) ? state.usedMills[0] : []);
+  const p2Set = new Set(Array.isArray(state.usedMills[1]) ? state.usedMills[1] : []);
+  const items = [];
+  activeMills.forEach((m, idx) => {
+    const p1 = p1Set.has(idx);
+    const p2 = p2Set.has(idx);
+    if (!p1 && !p2) return;
+    const [ax, ay] = coords[m[0]];
+    const [bx, by] = coords[m[2]];
+    const dx = bx - ax, dy = by - ay;
+    const len = Math.hypot(dx, dy) || 1;
+    const nx = -dy / len, ny = dx / len;
+    const both = p1 && p2;
+    [1, 2].forEach(owner => {
+      if ((owner === 1 && !p1) || (owner === 2 && !p2)) return;
+      const shift = both ? (owner === 1 ? -4.5 : 4.5) : 0;
+      const x1 = ax + nx * shift, y1 = ay + ny * shift;
+      const x2 = bx + nx * shift, y2 = by + ny * shift;
+      items.push({
+        key: `${idx}-${owner}`,
+        idx,
+        owner,
+        x1, y1, x2, y2,
+        mx: (x1 + x2) / 2,
+        my: (y1 + y2) / 2,
         color: owner === 1 ? appSettings.color1 : appSettings.color2
       });
+    });
+  });
+  return items;
+}
+
+function updateUsedMillsButton() {
+  const btn = $('toggleUsedMillsBtn');
+  if (!btn) return;
+  const totalUsed = state && Array.isArray(state.usedMills)
+    ? new Set([...(state.usedMills[0] || []), ...(state.usedMills[1] || [])]).size
+    : 0;
+  const on = Boolean(appSettings.highlightUsedMills);
+  btn.classList.toggle('active', on);
+  btn.textContent = on ? `✦ Used Mills ON (${totalUsed})` : `✦ Used Mills OFF`;
+}
+
+function renderUsedMillHighlights() {
+  const group = $('usedMillLines');
+  if (!group) return;
+  group.innerHTML = '';
+  if (!appSettings.highlightUsedMills) return;
+  getUsedMillLinesData().forEach(d => {
+    const band = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    band.setAttribute('x1', d.x1);
+    band.setAttribute('y1', d.y1);
+    band.setAttribute('x2', d.x2);
+    band.setAttribute('y2', d.y2);
+    band.setAttribute('class', 'used-mill-band');
+    band.style.stroke = d.color;
+    group.appendChild(band);
+
+    const dash = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    dash.setAttribute('x1', d.x1);
+    dash.setAttribute('y1', d.y1);
+    dash.setAttribute('x2', d.x2);
+    dash.setAttribute('y2', d.y2);
+    dash.setAttribute('class', 'used-mill-dash');
+    dash.style.stroke = d.color;
+    group.appendChild(dash);
+
+    const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    dot.setAttribute('cx', d.mx);
+    dot.setAttribute('cy', d.my);
+    dot.setAttribute('r', 6.5);
+    dot.setAttribute('class', 'used-mill-dot');
+    dot.style.fill = d.color;
+    group.appendChild(dot);
+  });
+}
+
+function getOpponentLastMove(s) {
+  if (!s || !s.lastMoves) return null;
+  if (s.winner && s.lastMove) return s.lastMove;
+  const opp = s.turn === 1 ? 2 : 1;
+  return s.lastMoves[opp] || null;
+}
+
+function formatOpponentLastMove(lm) {
+  if (!lm) return 'Opponent last move: —';
+  const name = getPlayerName(lm.player);
+  const capText = lm.captured >= 0 ? ` · took ${lm.captured + 1}` : '';
+  if (lm.type === 'move' && lm.from >= 0) {
+    return `${name}: ${lm.from + 1} → ${lm.to + 1}${capText}`;
+  }
+  if (lm.type === 'place') {
+    return `${name}: placed ${lm.to + 1}${capText}`;
+  }
+  if (lm.captured >= 0) {
+    return `${name}: captured ${lm.captured + 1}`;
+  }
+  return 'Opponent last move: —';
+}
+
+function renderLastMoveOverlay() {
+  const layer = $('lastMoveLayer');
+  const pill = $('lastMovePill');
+  const lm = getOpponentLastMove(state);
+  if (pill) pill.textContent = formatOpponentLastMove(lm);
+  if (!layer) return;
+  layer.innerHTML = '';
+  if (!lm) return;
+  const color = lm.player === 1 ? appSettings.color1 : appSettings.color2;
+
+  if (lm.type === 'move' && lm.from >= 0 && coords[lm.from] && coords[lm.to]) {
+    const [fx, fy] = coords[lm.from];
+    const [tx, ty] = coords[lm.to];
+    const trail = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    trail.setAttribute('x1', fx);
+    trail.setAttribute('y1', fy);
+    trail.setAttribute('x2', tx);
+    trail.setAttribute('y2', ty);
+    trail.setAttribute('class', 'last-move-trail');
+    trail.style.stroke = color;
+    layer.appendChild(trail);
+
+    const origin = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    origin.setAttribute('cx', fx);
+    origin.setAttribute('cy', fy);
+    origin.setAttribute('r', 14);
+    origin.setAttribute('class', 'last-move-origin');
+    origin.style.stroke = color;
+    layer.appendChild(origin);
+  }
+
+  if (lm.to >= 0 && coords[lm.to]) {
+    const [tx, ty] = coords[lm.to];
+    const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    halo.setAttribute('cx', tx);
+    halo.setAttribute('cy', ty);
+    halo.setAttribute('r', 24.5);
+    halo.setAttribute('class', 'last-move-halo');
+    halo.style.stroke = color;
+    layer.appendChild(halo);
+  }
+
+  if (lm.captured >= 0 && coords[lm.captured]) {
+    const [cx, cy] = coords[lm.captured];
+    const capRing = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    capRing.setAttribute('cx', cx);
+    capRing.setAttribute('cy', cy);
+    capRing.setAttribute('r', 16.5);
+    capRing.setAttribute('class', 'last-move-capture');
+    layer.appendChild(capRing);
+
+    [[cx - 5.5, cy - 5.5, cx + 5.5, cy + 5.5], [cx + 5.5, cy - 5.5, cx - 5.5, cy + 5.5]].forEach(([x1, y1, x2, y2]) => {
+      const xLine = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      xLine.setAttribute('x1', x1);
+      xLine.setAttribute('y1', y1);
+      xLine.setAttribute('x2', x2);
+      xLine.setAttribute('y2', y2);
+      xLine.setAttribute('class', 'last-move-capture-x');
+      layer.appendChild(xLine);
+    });
+  }
+}
+
+function renderMillHighlights() {
+  const millGroup = $('millLines');
+  millGroup.innerHTML = '';
+  getMills(state).forEach(m => {
+    const owner = state.b[m[0]];
+    if (owner && state.b[m[1]] === owner && state.b[m[2]] === owner) {
+      const [x1, y1] = coords[m[0]];
+      const [x2, y2] = coords[m[2]];
+      const color = owner === 1 ? appSettings.color1 : appSettings.color2;
+
+      const glow = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      glow.setAttribute('x1', x1);
+      glow.setAttribute('y1', y1);
+      glow.setAttribute('x2', x2);
+      glow.setAttribute('y2', y2);
+      glow.setAttribute('class', 'mill-glow');
+      glow.style.stroke = color;
+      millGroup.appendChild(glow);
+
+      const core = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+      core.setAttribute('x1', x1);
+      core.setAttribute('y1', y1);
+      core.setAttribute('x2', x2);
+      core.setAttribute('y2', y2);
+      core.setAttribute('class', 'mill-core');
+      core.style.stroke = color;
+      millGroup.appendChild(core);
     }
   });
+}
 
-  const millGroup = d3.select('#millLines');
-  millGroup.selectAll('g.mill-pair')
-    .data(millData, d => d.id)
-    .join(enter => {
-      const g = enter.append('g').attr('class', 'mill-pair').style('opacity', 0);
-      g.append('line').attr('class', 'mill-glow');
-      g.append('line').attr('class', 'mill-core');
-      g.transition().duration(220).style('opacity', 1);
-      return g;
-    })
-    .each(function (d) {
-      const g = d3.select(this);
-      g.select('.mill-glow')
-        .attr('x1', d.x1).attr('y1', d.y1).attr('x2', d.x2).attr('y2', d.y2)
-        .style('stroke', d.color);
-      g.select('.mill-core')
-        .attr('x1', d.x1).attr('y1', d.y1).attr('x2', d.x2).attr('y2', d.y2)
-        .style('stroke', d.color);
-    });
-
+function render() {
+  const isCornerVariant = getActiveVariant(state) === 'corner_cross';
+  const cornerEl = $('cornerLines');
+  if (cornerEl) cornerEl.style.display = isCornerVariant ? '' : 'none';
+  if ($('variantBadge')) $('variantBadge').textContent = isCornerVariant ? 'Corner Cross' : 'Classic Center';
+  renderUsedMillHighlights();
+  renderMillHighlights();
+  renderLastMoveOverlay();
+  updateUsedMillsButton();
+  const points = $('points'), pieces = $('pieces');
+  points.innerHTML = '';
+  pieces.innerHTML = '';
   const selectedTargets = new Set();
   const totalGotis = getPiecesPerPlayer(state);
   if (state.selected >= 0 && state.placed[0] === totalGotis && state.placed[1] === totalGotis && !state.capture) {
     getAdj(state)[state.selected].forEach(idx => { if (state.b[idx] === 0) selectedTargets.add(idx); });
   }
+  coords.forEach(([x, y], i) => {
+    const hit = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    hit.setAttribute('cx', x);
+    hit.setAttribute('cy', y);
+    hit.setAttribute('r', 26);
+    hit.setAttribute('class', 'hit-target');
+    hit.addEventListener('click', () => clickPoint(i));
+    points.appendChild(hit);
 
-  const pointData = coords.map(([x, y], i) => ({
-    i, x, y,
-    selected: state.selected === i,
-    legal: selectedTargets.has(i),
-    hovered: hoveredIndex === i
-  }));
+    const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    c.setAttribute('cx', x);
+    c.setAttribute('cy', y);
+    c.setAttribute('r', state.selected === i ? 15 : (selectedTargets.has(i) ? 13 : 11));
+    let cls = 'point';
+    if (state.selected === i) cls += ' selected';
+    else if (selectedTargets.has(i)) cls += ' legal';
+    c.setAttribute('class', cls);
+    points.appendChild(c);
 
-  const pointsGroup = d3.select('#points');
-  const nodeGroups = pointsGroup.selectAll('g.board-node')
-    .data(pointData, d => d.i)
-    .join(enter => {
-      const g = enter.append('g').attr('class', 'board-node');
-      g.append('circle')
-        .attr('class', 'hit-target')
-        .attr('cx', d => d.x)
-        .attr('cy', d => d.y)
-        .attr('r', 26)
-        .attr('data-index', d => d.i);
-      g.append('circle')
-        .attr('class', 'point')
-        .attr('cx', d => d.x)
-        .attr('cy', d => d.y);
-      return g;
-    });
+    if (state.b[i]) {
+      const justPlaced = placedDropIndex === i && placedDropMoveCount === state.moveCount;
+      const gOuter = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      gOuter.setAttribute('transform', `translate(${x}, ${y})`);
+      const gSpring = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+      gSpring.setAttribute('class', justPlaced ? 'goti-spring goti-drop-in' : 'goti-spring');
 
-  nodeGroups.select('.hit-target')
-    .on('click', (_, d) => clickPoint(d.i))
-    .on('mouseenter', (_, d) => {
-      hoveredIndex = d.i;
-      $('boardHoverInfo').textContent = getHoverLabel(d.i, selectedTargets);
-      d3.select('#points').selectAll('.point')
-        .classed('hovered', p => p.i === hoveredIndex);
-    })
-    .on('mouseleave', () => {
-      hoveredIndex = -1;
-      $('boardHoverInfo').textContent = 'Tap or hover a point';
-      d3.select('#points').selectAll('.point').classed('hovered', false);
-    });
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      p.setAttribute('cx', 0);
+      p.setAttribute('cy', 0);
+      p.setAttribute('r', 19.5);
+      p.setAttribute('class', 'piece ' + (state.b[i] === 1 ? 'p1' : 'p2'));
+      p.style.fill = state.b[i] === 1 ? appSettings.color1 : appSettings.color2;
+      gSpring.appendChild(p);
 
-  nodeGroups.select('.point')
-    .attr('r', d => d.selected ? 15 : (d.legal ? 13 : 11))
-    .attr('class', d => {
-      let cls = 'point';
-      if (d.selected) cls += ' selected';
-      else if (d.legal) cls += ' legal';
-      if (d.hovered) cls += ' hovered';
-      return cls;
-    });
+      const sheen = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      sheen.setAttribute('cx', -5);
+      sheen.setAttribute('cy', -5);
+      sheen.setAttribute('r', 6);
+      sheen.setAttribute('class', 'piece-sheen');
+      gSpring.appendChild(sheen);
 
-  const pieceData = [];
-  state.b.forEach((owner, i) => {
-    if (owner) {
-      pieceData.push({
-        key: `${i}-${owner}`,
-        i,
-        owner,
-        x: coords[i][0],
-        y: coords[i][1],
-        color: owner === 1 ? appSettings.color1 : appSettings.color2,
-        r: state.selected === i ? 21.5 : 19.5
-      });
+      gOuter.appendChild(gSpring);
+      pieces.appendChild(gOuter);
     }
   });
+  placedDropIndex = -1;
+  placedDropMoveCount = -1;
 
-  const piecesGroup = d3.select('#pieces');
-  const pieceGroups = piecesGroup.selectAll('g.goti-group')
-    .data(pieceData, d => d.key)
-    .join(
-      enter => {
-        const g = enter.append('g')
-          .attr('class', 'goti-group')
-          .attr('transform', d => `translate(${d.x},${d.y}) scale(0.45)`)
-          .style('opacity', 0.2);
-        g.append('circle').attr('class', 'piece').attr('cx', 0).attr('cy', 0);
-        g.append('circle').attr('class', 'piece-sheen').attr('cx', -5).attr('cy', -5).attr('r', 6);
-        g.transition().duration(180).attr('transform', d => `translate(${d.x},${d.y}) scale(1)`).style('opacity', 1);
-        return g;
-      },
-      update => update.attr('transform', d => `translate(${d.x},${d.y}) scale(1)`),
-      exit => exit.transition().duration(130).style('opacity', 0).remove()
-    );
-
-  pieceGroups.select('.piece')
-    .attr('r', d => d.r)
-    .style('fill', d => d.color);
-
-  const labelGroup = d3.select('#pointLabels');
-  const labelData = appSettings.showNumbers ? pointData : [];
-  labelGroup.selectAll('text.point-label')
-    .data(labelData, d => d.i)
-    .join('text')
-    .attr('class', 'point-label')
-    .attr('x', d => d.x)
-    .attr('y', d => d.y - 23)
-    .text(d => d.i + 1);
-}
-
-function render() {
-  const isCornerVariant = getActiveVariant(state) === 'corner_cross';
-  if ($('variantBadge')) $('variantBadge').textContent = isCornerVariant ? 'Corner Cross' : 'Classic Center';
-  renderD3Board();
-
-  const totalGotis = getPiecesPerPlayer(state);
   const c1 = count(state, 1);
   const c2 = count(state, 2);
   $('count1').textContent = c1;
@@ -2012,22 +2777,162 @@ function render() {
   renderCapturedTray('tray1', p1Captured, appSettings.color2);
   renderCapturedTray('tray2', p2Captured, appSettings.color1);
 
+  if (state.moveCount === 0) {
+    if ($('count1')) $('count1').classList.remove('count-pulse');
+    if ($('count2')) $('count2').classList.remove('count-pulse');
+  } else if (prevPieceCounts.moveCount >= 0) {
+    const p1PlacedChanged = state.placed[0] !== prevPieceCounts.placed1;
+    const p2PlacedChanged = state.placed[1] !== prevPieceCounts.placed2;
+    const p1CountChanged = c1 !== prevPieceCounts.c1;
+    const p2CountChanged = c2 !== prevPieceCounts.c2;
+    const p1CapChanged = p1Captured !== prevPieceCounts.cap1;
+    const p2CapChanged = p2Captured !== prevPieceCounts.cap2;
+
+    if (p1PlacedChanged || p1CountChanged || p1CapChanged) {
+      animatePulseCount(1);
+    }
+    if (p2PlacedChanged || p2CountChanged || p2CapChanged) {
+      animatePulseCount(2);
+    }
+  }
+
+  prevPieceCounts = {
+    c1,
+    c2,
+    placed1: state.placed[0],
+    placed2: state.placed[1],
+    cap1: p1Captured,
+    cap2: p2Captured,
+    moveCount: state.moveCount || 0
+  };
+
   $('player1').classList.toggle('active', state.turn === 1 && !state.winner);
   $('player2').classList.toggle('active', state.turn === 2 && !state.winner);
   $('timerBadge').textContent = `⏱ ${formatTime(state.elapsedSec)}`;
   $('movesBadge').textContent = `Moves: ${state.moveCount || 0}`;
   $('status').textContent = state.message;
+  renderTurnTimerUI();
   renderMoveLog();
+  if ($('turnStatsModal') && $('turnStatsModal').classList.contains('open')) {
+    renderTurnStatsModal();
+  }
   updateButtons();
+}
+
+function renderTurnTimerUI() {
+  const badge = $('turnTimerBadge');
+  const track = $('turnTimerTrack');
+  const fill = $('turnTimerFill');
+  if (!badge || !track || !fill) return;
+  const limit = getTurnTimerLimit(state);
+  if (!state || limit <= 0 || state.winner) {
+    badge.classList.add('hidden');
+    badge.classList.remove('warn', 'urgent');
+    track.classList.add('hidden');
+    return;
+  }
+  const rem = Math.max(0, Math.min(limit, Number.isFinite(Number(state.turnRemainingSec)) ? Number(state.turnRemainingSec) : limit));
+  const isCpuTurn = appSettings.mode === 'computer' && state.turn === 2;
+  badge.classList.remove('hidden', 'warn', 'urgent');
+  track.classList.remove('hidden');
+  fill.classList.remove('warn', 'urgent');
+
+  if (isCpuTurn) {
+    badge.textContent = '⏳ CPU';
+    fill.style.width = '100%';
+    return;
+  }
+  badge.textContent = `⏳ ${rem}s`;
+  const pct = Math.max(0, Math.min(100, Math.round((rem / limit) * 100)));
+  fill.style.width = `${pct}%`;
+  if (rem <= 3) {
+    badge.classList.add('urgent');
+    fill.classList.add('urgent');
+  } else if (rem <= Math.max(5, Math.floor(limit * 0.35))) {
+    badge.classList.add('warn');
+    fill.classList.add('warn');
+  }
+}
+
+function handleTurnTimeout() {
+  if (!state || state.winner || busy) return;
+  if (getTurnTimerLimit(state) <= 0) return;
+  if (appSettings.mode === 'computer' && state.turn === 2) return;
+
+  const timedOutName = getPlayerName(state.turn);
+  if (appSettings.turnTimeoutAction === 'forfeit') {
+    const winner = state.turn === 1 ? 2 : 1;
+    triggerWinCelebration(winner, `${timedOutName} ran out of turn time`);
+    render();
+    persistProgress();
+    return;
+  }
+
+  if (state.capture) {
+    const enemy = state.turn === 1 ? 2 : 1;
+    const allEnemy = state.b.map((v, j) => v === enemy ? j : -1).filter(j => j >= 0);
+    const exposed = allEnemy.filter(j => !inMill(state, j, enemy));
+    const pool = exposed.length ? exposed : allEnemy;
+    if (pool.length) {
+      const target = pool[Math.floor(Math.random() * pool.length)];
+      clickPoint(target);
+      if (!state.winner) {
+        state.message = `⏱ Time's up for ${timedOutName}! Auto-captured point ${target + 1}. ${state.message}`;
+        render();
+        persistProgress();
+      }
+      return;
+    }
+  }
+
+  const totalGotis = getPiecesPerPlayer(state);
+  if (state.placed[0] < totalGotis || state.placed[1] < totalGotis) {
+    const empties = state.b.map((v, idx) => v === 0 ? idx : -1).filter(idx => idx >= 0);
+    if (empties.length) {
+      const idx = empties[Math.floor(Math.random() * empties.length)];
+      clickPoint(idx);
+      if (!state.winner) {
+        state.message = `⏱ Time's up for ${timedOutName}! Auto-placed at ${idx + 1}. ${state.message}`;
+        render();
+        persistProgress();
+      }
+      return;
+    }
+  }
+
+  const moves = legalMoves(state, state.turn);
+  if (moves.length) {
+    const [from, to] = moves[Math.floor(Math.random() * moves.length)];
+    state.selected = from;
+    clickPoint(to);
+    if (!state.winner) {
+      state.message = `⏱ Time's up for ${timedOutName}! Auto-moved ${from + 1} → ${to + 1}. ${state.message}`;
+      render();
+      persistProgress();
+    }
+  }
 }
 
 function startTimerLoop() {
   if (timerInterval) clearInterval(timerInterval);
   timerInterval = setInterval(() => {
-    if (state && !state.winner && state.moveCount > 0) {
+    if (currentPage !== 'play' || !state || state.winner) return;
+    if (state.moveCount > 0) {
       state.elapsedSec = (state.elapsedSec || 0) + 1;
       $('timerBadge').textContent = `⏱ ${formatTime(state.elapsedSec)}`;
       if (state.elapsedSec % 5 === 0) persistProgress();
+    }
+    const limit = getTurnTimerLimit(state);
+    if (limit > 0 && !busy && !(appSettings.mode === 'computer' && state.turn === 2)) {
+      const cur = Number.isFinite(Number(state.turnRemainingSec)) ? Number(state.turnRemainingSec) : limit;
+      const next = Math.max(0, cur - 1);
+      state.turnRemainingSec = next;
+      renderTurnTimerUI();
+      if (next > 0 && next <= 3) {
+        Sound.playTick(next === 1);
+      } else if (next <= 0) {
+        handleTurnTimeout();
+      }
     }
   }, 1000);
 }
@@ -2103,24 +3008,38 @@ function launchConfetti() {
 function undo() {
   if (!undoStack.length || busy) return;
   hideCelebrationModal();
+  closeTurnStatsModal();
+  placedDropIndex = -1;
+  placedDropMoveCount = -1;
   if (appSettings.mode === 'computer') {
+    let popped = null;
     while (undoStack.length) {
       redoStack.push(clone(state));
-      state = undoStack.pop();
+      popped = undoStack.pop();
+      state = popped;
       if (state.turn === 1 || undoStack.length === 0) break;
     }
   } else {
     redoStack.push(clone(state));
     state = undoStack.pop();
   }
+  resetTurnClock();
+  const limit = getTurnTimerLimit(state);
+  if (limit > 0) state.turnRemainingSec = limit;
   render();
   persistProgress();
 }
 
 function redo() {
   if (!redoStack.length || busy) return;
-  undoStack.push(clone(state));
+  closeTurnStatsModal();
+  placedDropIndex = -1;
+  placedDropMoveCount = -1;
+  redoStack.length && undoStack.push(clone(state));
   state = redoStack.pop();
+  resetTurnClock();
+  const limit = getTurnTimerLimit(state);
+  if (limit > 0) state.turnRemainingSec = limit;
   render();
   persistProgress();
   maybeComputer();
@@ -2129,18 +3048,26 @@ function redo() {
 function restartMatch() {
   busy = false;
   hideCelebrationModal();
+  closeTurnStatsModal();
   state = fresh();
   undoStack = [];
   redoStack = [];
+  prevPieceCounts = { c1: -1, c2: -1, placed1: -1, placed2: -1, cap1: -1, cap2: -1, moveCount: -1 };
   Storage.clearProgress();
   render();
   persistProgress();
 }
 
+let currentPage = 'setup';
+
 function showPage(page) {
-  currentPage = page === 'play' ? 'play' : 'setup';
+  currentPage = (page === 'play' || page === 'personalize') ? page : 'setup';
   $('setupPage').classList.toggle('hidden', currentPage !== 'setup');
+  if ($('personalizePage')) $('personalizePage').classList.toggle('hidden', currentPage !== 'personalize');
   $('playPage').classList.toggle('hidden', currentPage !== 'play');
+  if ($('lobbyTabs')) $('lobbyTabs').classList.toggle('hidden', currentPage === 'play');
+  if ($('tabSetupBtn')) $('tabSetupBtn').classList.toggle('active', currentPage === 'setup');
+  if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').classList.toggle('active', currentPage === 'personalize');
   const canResume = Boolean(state && state.moveCount > 0 && !state.winner);
   $('resumeGameBtn').style.display = canResume ? 'block' : 'none';
   if (typeof window.scrollTo === 'function') {
@@ -2155,6 +3082,7 @@ function startNewConfiguredGame() {
 }
 
 function resumeExistingGame() {
+  resetTurnClock();
   showPage('play');
   maybeComputer();
 }
@@ -2162,6 +3090,8 @@ function resumeExistingGame() {
 function newGame() {
   busy = false;
   hideCelebrationModal();
+  closeTurnStatsModal();
+  prevPieceCounts = { c1: -1, c2: -1, placed1: -1, placed2: -1, cap1: -1, cap2: -1, moveCount: -1 };
   applyVisualSettings();
   showPage('setup');
 }
@@ -2196,7 +3126,8 @@ function lineWouldForm(board, i, p) {
 
 function millCreated(before, after, from, to, p) {
   const used = state.usedMills[p - 1], formed = [];
-  getMills(state).forEach((m, index) => {
+  const activeMills = getMills(state);
+  activeMills.forEach((m, index) => {
     if (m.includes(to) && m.every(j => after[j] === p) && !used.includes(index)) formed.push(index);
   });
   return appSettings.millRule === 'on' ? formed.length > 0 : inMill({ b: after, variant: getActiveVariant(state) }, to, p);
@@ -2316,9 +3247,29 @@ function setVariant(newVariant) {
   persistSettings();
 }
 
+function toggleMute() {
+  appSettings.sound = appSettings.sound === 'on' ? 'off' : 'on';
+  applyVisualSettings();
+  persistSettings();
+  if (appSettings.sound === 'on') Sound.playPlace();
+}
+
 function bindEvents() {
   $('startGameBtn').addEventListener('click', startNewConfiguredGame);
   $('resumeGameBtn').addEventListener('click', resumeExistingGame);
+  if ($('tabSetupBtn')) $('tabSetupBtn').addEventListener('click', () => showPage('setup'));
+  if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
+  if ($('openPersonalizeBtn')) $('openPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
+  if ($('backToSetupBtn')) $('backToSetupBtn').addEventListener('click', () => showPage('setup'));
+  if ($('personalizeStartBtn')) $('personalizeStartBtn').addEventListener('click', startNewConfiguredGame);
+  if ($('openTurnStatsBtn')) $('openTurnStatsBtn').addEventListener('click', openTurnStatsModal);
+  if ($('celTurnStatsBtn')) $('celTurnStatsBtn').addEventListener('click', openTurnStatsModal);
+  if ($('closeTurnStatsBtn')) $('closeTurnStatsBtn').addEventListener('click', closeTurnStatsModal);
+  if ($('turnStatsModal')) {
+    $('turnStatsModal').addEventListener('click', e => {
+      if (e.target === $('turnStatsModal')) closeTurnStatsModal();
+    });
+  }
   $('undo').addEventListener('click', undo);
   $('redo').addEventListener('click', redo);
   $('restartMatch').addEventListener('click', restartMatch);
@@ -2336,19 +3287,94 @@ function bindEvents() {
   $('variantClassicBtn').addEventListener('click', () => setVariant('classic'));
   $('variantCornerBtn').addEventListener('click', () => setVariant('corner_cross'));
 
-  $('soundToggleBtn').addEventListener('click', () => {
-    appSettings.sound = appSettings.sound === 'on' ? 'off' : 'on';
-    applyVisualSettings();
-    persistSettings();
-    if (appSettings.sound === 'on') Sound.playPlace();
-  });
+  $('soundToggleBtn').addEventListener('click', toggleMute);
+  if ($('quickSoundBtn')) $('quickSoundBtn').addEventListener('click', toggleMute);
 
-  $('toggleNumbersBtn').addEventListener('click', () => {
-    appSettings.showNumbers = !appSettings.showNumbers;
-    applyVisualSettings();
-    persistSettings();
-    render();
-  });
+  if ($('masterVolumeRange')) {
+    $('masterVolumeRange').addEventListener('input', () => {
+      appSettings.masterVolume = Number($('masterVolumeRange').value);
+      if (appSettings.masterVolume > 0 && appSettings.sound !== 'on') appSettings.sound = 'on';
+      applyVisualSettings();
+      persistSettings();
+    });
+    $('masterVolumeRange').addEventListener('change', () => Sound.playPlace());
+  }
+  if ($('sfxVolumeRange')) {
+    $('sfxVolumeRange').addEventListener('input', () => {
+      appSettings.effectsVolume = Number($('sfxVolumeRange').value);
+      applyVisualSettings();
+      persistSettings();
+    });
+    $('sfxVolumeRange').addEventListener('change', () => Sound.playCapture());
+  }
+  if ($('winVolumeRange')) {
+    $('winVolumeRange').addEventListener('input', () => {
+      appSettings.winVolume = Number($('winVolumeRange').value);
+      applyVisualSettings();
+      persistSettings();
+    });
+    $('winVolumeRange').addEventListener('change', () => Sound.playWin());
+  }
+  if ($('captureSoundStyle')) {
+    $('captureSoundStyle').addEventListener('change', () => {
+      appSettings.captureSoundStyle = $('captureSoundStyle').value || 'classic';
+      persistSettings();
+      Sound.playCapture();
+    });
+  }
+  if ($('winSoundStyle')) {
+    $('winSoundStyle').addEventListener('change', () => {
+      appSettings.winSoundStyle = $('winSoundStyle').value || 'fanfare';
+      persistSettings();
+      Sound.playWin();
+    });
+  }
+  if ($('previewCaptureSoundBtn')) {
+    $('previewCaptureSoundBtn').addEventListener('click', () => {
+      if (appSettings.sound !== 'on') { appSettings.sound = 'on'; applyVisualSettings(); persistSettings(); }
+      Sound.playCapture();
+    });
+  }
+  if ($('previewWinSoundBtn')) {
+    $('previewWinSoundBtn').addEventListener('click', () => {
+      if (appSettings.sound !== 'on') { appSettings.sound = 'on'; applyVisualSettings(); persistSettings(); }
+      Sound.playWin();
+    });
+  }
+  if ($('turnTimerLimit')) {
+    $('turnTimerLimit').addEventListener('change', () => {
+      const sec = Math.max(0, parseInt($('turnTimerLimit').value, 10) || 0);
+      appSettings.turnTimerSec = sec;
+      if (state && state.moveCount === 0 && !state.winner) {
+        state.turnLimitSec = sec;
+        state.turnRemainingSec = sec;
+        renderTurnTimerUI();
+      }
+      persistSettings();
+    });
+  }
+  if ($('turnTimeoutAction')) {
+    $('turnTimeoutAction').addEventListener('change', () => {
+      appSettings.turnTimeoutAction = $('turnTimeoutAction').value === 'forfeit' ? 'forfeit' : 'auto_move';
+      persistSettings();
+    });
+  }
+  if ($('usedMillsRule')) {
+    $('usedMillsRule').addEventListener('change', () => {
+      appSettings.highlightUsedMills = $('usedMillsRule').value === 'on';
+      applyVisualSettings();
+      persistSettings();
+      render();
+    });
+  }
+  if ($('toggleUsedMillsBtn')) {
+    $('toggleUsedMillsBtn').addEventListener('click', () => {
+      appSettings.highlightUsedMills = !appSettings.highlightUsedMills;
+      applyVisualSettings();
+      persistSettings();
+      render();
+    });
+  }
 
   $('p1NameInput').addEventListener('input', () => {
     appSettings.p1Name = $('p1NameInput').value;
@@ -2448,27 +3474,56 @@ function bindEvents() {
     else if (k === 'h') { e.preventDefault(); hint(); }
     else if (k === 'r') { e.preventDefault(); restartMatch(); }
     else if (k === 'n') { e.preventDefault(); newGame(); }
+    else if (k === 'm') { e.preventDefault(); toggleMute(); }
   });
 
-  $('runSelfTestsBtn').addEventListener('click', () => {
-    const results = runBuiltInTests();
-    const panel = $('testPanel');
-    const list = $('testResultsList');
-    const passed = results.filter(r => r.pass).length;
-    $('testSummaryTitle').textContent = `Automated Test Suite: ${passed}/${results.length} Passed`;
-    list.innerHTML = '';
-    results.forEach(r => {
-      const li = document.createElement('li');
-      li.className = r.pass ? 'pass' : 'fail';
-      li.textContent = `${r.pass ? '✓' : '✕'} ${r.name}${r.error ? ' — ' + r.error : ''}`;
-      list.appendChild(li);
+  if ($('runSelfTestsBtn')) {
+    $('runSelfTestsBtn').addEventListener('click', () => {
+      const results = runBuiltInTests();
+      const panel = $('testPanel');
+      const list = $('testResultsList');
+      const passed = results.filter(r => r.pass).length;
+      $('testSummaryTitle').textContent = `Automated Test Suite: ${passed}/${results.length} Passed`;
+      list.innerHTML = '';
+      results.forEach(r => {
+        const li = document.createElement('li');
+        li.className = r.pass ? 'pass' : 'fail';
+        li.textContent = `${r.pass ? '✓' : '✕'} ${r.name}${r.error ? ' — ' + r.error : ''}`;
+        list.appendChild(li);
+      });
+      panel.classList.remove('hidden');
+      if (typeof panel.scrollIntoView === 'function') {
+        panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     });
-    panel.classList.remove('hidden');
-    if (typeof panel.scrollIntoView === 'function') {
-      panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  if ($('closeTestPanelBtn')) {
+    $('closeTestPanelBtn').addEventListener('click', () => $('testPanel').classList.add('hidden'));
+  }
+
+}
+
+function animatePulseCount(player) {
+  const countEl = $(player === 1 ? 'count1' : 'count2');
+  const cardEl = $(player === 1 ? 'player1' : 'player2');
+  if (countEl && countEl.classList) {
+    countEl.classList.remove('count-pulse');
+    if (typeof countEl.offsetWidth === 'number') void countEl.offsetWidth;
+    countEl.classList.add('count-pulse');
+  }
+  if (cardEl) {
+    let head = null;
+    if (typeof cardEl.querySelector === 'function') {
+      head = cardEl.querySelector('.player-head');
+    } else if (Array.isArray(cardEl.children)) {
+      head = cardEl.children.find(c => c.classList && c.classList.contains('player-head')) || null;
     }
-  });
-  $('closeTestPanelBtn').addEventListener('click', () => $('testPanel').classList.add('hidden'));
+    if (head && head.classList) {
+      head.classList.remove('header-pulse');
+      if (typeof head.offsetWidth === 'number') void head.offsetWidth;
+      head.classList.add('header-pulse');
+    }
+  }
 }
 
 function runBuiltInTests() {
@@ -2494,10 +3549,9 @@ function runBuiltInTests() {
   }
 
   try {
-    test('D3.js library loaded and renders 24 board nodes', () => {
-      assert(typeof window.d3 !== 'undefined', 'd3 missing');
-      assert(document.querySelectorAll('#points .hit-target').length === 24, 'Expected 24 D3 hit targets');
-      assert(document.querySelectorAll('#aiD3Chart .ai-chart-row').length === 3, 'Expected 3 D3 AI stat rows');
+    test('renders 24 board points and hit targets on SVG board', () => {
+      assert(document.querySelectorAll('#points .hit-target').length === 24, 'Expected 24 hit targets');
+      assert(document.querySelectorAll('#points .point').length === 24, 'Expected 24 board points');
     });
 
     test('2-page flow switches between setupPage and playPage', () => {
@@ -2613,6 +3667,149 @@ function runBuiltInTests() {
       clickPoint(3); clickPoint(2); // re-form same mill [0,1,2]
       assert(state.capture === false, 'One-time mill rule must not trigger second capture on same line');
     });
+
+    test('Audio mixer scales channel volumes and respects mute', () => {
+      appSettings.sound = 'on';
+      appSettings.masterVolume = 50;
+      appSettings.effectsVolume = 80;
+      appSettings.winVolume = 100;
+      applyVisualSettings();
+      const sfxGain = Sound.effectiveVol('sfx', 0.2);
+      const winGain = Sound.effectiveVol('win', 0.2);
+      assert(Math.abs(sfxGain - 0.08) < 0.001, `Expected 0.08 sfx gain, got ${sfxGain}`);
+      assert(Math.abs(winGain - 0.1) < 0.001, `Expected 0.10 win gain, got ${winGain}`);
+      appSettings.masterVolume = 0;
+      assert(Sound.effectiveVol('win', 0.2) === 0 && Sound.getCtx() === null, 'Master 0% should mute audio');
+    });
+
+    test('Turn countdown timer resets on turn switch, auto-plays, and forfeits on expiry', () => {
+      setMode('local');
+      setVariant('classic');
+      appSettings.turnTimerSec = 15;
+      appSettings.turnTimeoutAction = 'auto_move';
+      startNewConfiguredGame();
+      assert(getTurnTimerLimit(state) === 15 && state.turnRemainingSec === 15, 'Match should start with 15s turn timer');
+      assert(!$('turnTimerBadge').classList.contains('hidden') && $('turnTimerBadge').textContent === '⏳ 15s', 'Turn timer badge should show 15s');
+      state.turnRemainingSec = 4;
+      clickPoint(0); // ends turn -> P2 gets fresh 15s
+      assert(state.turn === 2 && state.turnRemainingSec === 15, 'End turn should reset countdown to 15s');
+      handleTurnTimeout(); // P2 auto-plays a legal placement -> returns to P1 with 15s
+      assert(state.moveCount === 2 && state.turn === 1 && state.turnRemainingSec === 15, 'Timeout auto_move should place piece and switch turn');
+      appSettings.turnTimeoutAction = 'forfeit';
+      handleTurnTimeout();
+      assert(state.winner === 2, 'Timeout forfeit should award victory to opponent');
+      hideCelebrationModal();
+    });
+
+    test('Opponent last move overlay tracks placement, movement, capture, and undo', () => {
+      setMode('local');
+      setVariant('classic');
+      startNewConfiguredGame();
+      assert($('lastMovePill').textContent === 'Opponent last move: —', 'Should start with empty last move');
+      clickPoint(0); // P1 places at 1 -> now P2's turn, opponent last move is P1 placed 1
+      assert(state.turn === 2 && $('lastMovePill').textContent.includes('placed 1'), `Expected placed 1, got ${$('lastMovePill').textContent}`);
+      assert(document.querySelectorAll('#lastMoveLayer .last-move-halo').length === 1, 'Expected last-move halo');
+      state = fresh();
+      state.placed = [9, 9];
+      state.b = [1,1,0,1,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,2,2,2,2,0];
+      state.turn = 1;
+      render();
+      clickPoint(3); clickPoint(2); // P1 moves 4 -> 3 forming mill [0,1,2]
+      assert(state.capture === true, 'Mill should trigger capture');
+      clickPoint(19); // P1 captures 20 -> P2 turn, should show 4 -> 3 and took 20
+      const txt = $('lastMovePill').textContent;
+      assert(txt.includes('4 → 3') && txt.includes('took 20'), `Expected 4 -> 3 · took 20, got ${txt}`);
+      assert(document.querySelectorAll('#lastMoveLayer .last-move-trail').length === 1, 'Expected movement trail');
+      assert(document.querySelectorAll('#lastMoveLayer .last-move-capture').length === 1, 'Expected capture ring');
+      undo();
+      assert(state.capture === true && state.turn === 1, 'Undo capture should restore pending capture');
+    });
+
+    test('Highlight used mills toggle displays used mill lines for P1 and P2', () => {
+      setMode('local');
+      setVariant('classic');
+      appSettings.millRule = 'on';
+      appSettings.highlightUsedMills = false;
+      state = fresh();
+      state.placed = [9, 9];
+      state.b = [1,1,0,1,0,0,0,0, 0,0,0,0,0,0,0,0, 0,0,0,2,2,2,2,0];
+      state.turn = 1;
+      render();
+      clickPoint(3); clickPoint(2); // P1 uses mill 0
+      clickPoint(19); // capture
+      assert(document.querySelectorAll('#usedMillLines .used-mill-dash').length === 0, 'Used mills must stay hidden when OFF');
+      $('toggleUsedMillsBtn').click();
+      assert(appSettings.highlightUsedMills === true, 'Toggle button should enable used mills highlight');
+      assert(document.querySelectorAll('#usedMillLines .used-mill-dash').length === 1, 'Expected 1 highlighted used mill line');
+      assert($('toggleUsedMillsBtn').textContent.includes('ON (1)'), `Expected ON (1), got ${$('toggleUsedMillsBtn').textContent}`);
+    });
+
+    test('Personalisation controls live in dedicated separate #personalizePage section', () => {
+      newGame();
+      assert(!$('setupPage').classList.contains('hidden'), 'setupPage should start visible');
+      assert($('personalizePage').classList.contains('hidden'), 'personalizePage should start hidden');
+      $('tabPersonalizeBtn').click();
+      assert($('setupPage').classList.contains('hidden'), 'setupPage should hide when Personalise tab active');
+      assert(!$('personalizePage').classList.contains('hidden'), 'personalizePage should show when selected');
+      $('backToSetupBtn').click();
+      assert(!$('setupPage').classList.contains('hidden'), 'Back to Setup should return to setupPage');
+      assert($('personalizePage').classList.contains('hidden'), 'personalizePage should hide on Back');
+    });
+
+    test('Spring drop-in animation class applies to newly placed gotis', () => {
+      setMode('local');
+      setVariant('classic');
+      startNewConfiguredGame();
+      clickPoint(0);
+      const springs = document.querySelectorAll('#pieces .goti-spring.goti-drop-in');
+      assert(springs.length === 1, `Expected 1 newly placed goti with goti-drop-in, found ${springs.length}`);
+      clickPoint(1); // place second piece; only newly placed point gets goti-drop-in on render
+      assert(document.querySelectorAll('#pieces .goti-spring').length === 2, 'Expected 2 rendered pieces');
+    });
+
+    test('Turn statistics modal tracks average move time and capture rate per player', () => {
+      setMode('local');
+      setVariant('classic');
+      startNewConfiguredGame();
+      clickPoint(0); clickPoint(5);
+      clickPoint(1); clickPoint(6);
+      state.elapsedSec = 6;
+      clickPoint(2); // P1 forms mill [0,1,2]
+      clickPoint(5); // P1 captures P2 at point 5 -> P1 has 3 turns, 1 capture (33%)
+      const m1 = getPlayerTurnMetrics(1, state);
+      const m2 = getPlayerTurnMetrics(2, state);
+      assert(m1.turns === 3 && m1.captures === 1 && m1.captureRatePct === 33, `Unexpected P1 turn metrics: ${JSON.stringify(m1)}`);
+      assert(m2.turns === 2 && m2.captures === 0 && m2.captureRatePct === 0, `Unexpected P2 turn metrics: ${JSON.stringify(m2)}`);
+      $('openTurnStatsBtn').click();
+      assert($('turnStatsModal').classList.contains('open'), 'Turn Stats modal should open');
+      assert($('tsP1CapRate').textContent === '33%', `Expected 33%, got ${$('tsP1CapRate').textContent}`);
+      assert($('tsP2CapRate').textContent === '0%', `Expected 0%, got ${$('tsP2CapRate').textContent}`);
+      $('closeTurnStatsBtn').click();
+      assert(!$('turnStatsModal').classList.contains('open'), 'Turn Stats modal should close');
+    });
+
+    test('Match Rules options are capitalised, M shortcut toggles audio, and count-pulse triggers on moves', () => {
+      const millSel = $('millRule');
+      if (millSel && millSel.options && millSel.options.length) {
+        assert(millSel.options[0].textContent.includes('ON · Each Player, Each Line Once'), 'Expected capitalised mill option');
+      }
+      const timeActSel = $('turnTimeoutAction');
+      if (timeActSel && timeActSel.options && timeActSel.options.length) {
+        assert(timeActSel.options[0].textContent.includes('Auto-Play Legal Move'), 'Expected capitalised timeout action');
+      }
+
+      const initialSound = appSettings.sound;
+      toggleMute();
+      assert(appSettings.sound !== initialSound, 'toggleMute should flip sound setting');
+      toggleMute();
+      assert(appSettings.sound === initialSound, 'toggleMute should restore sound setting');
+
+      setMode('local');
+      setVariant('classic');
+      startNewConfiguredGame();
+      clickPoint(0); // P1 places at point 0
+      assert($('count1').classList.contains('count-pulse'), 'P1 piece count header should have count-pulse class on placement');
+    });
   } finally {
     appSettings = snapshot.settings;
     state = snapshot.state;
@@ -2634,6 +3831,13 @@ window.CenterGame = {
   getState: () => state,
   getSettings: () => appSettings,
   getHighScores: () => highScores,
+  getPlayerTurnMetrics,
+  openTurnStatsModal,
+  closeTurnStatsModal,
+  showPage,
+  Sound,
+  getTurnTimerLimit,
+  handleTurnTimeout,
   setMode,
   setDifficulty,
   setVariant,
@@ -2644,16 +3848,25 @@ window.CenterGame = {
   startNewConfiguredGame,
   newGame,
   hint,
+  toggleMute,
+  animatePulseCount,
   runBuiltInTests
 };
 
 function init() {
   try {
-    initD3BoardBase();
     bindEvents();
     const savedSettings = Storage.loadSettings();
     if (savedSettings && typeof savedSettings === 'object') {
-      appSettings = Object.assign(appSettings, savedSettings, { schema: 4 });
+      if (savedSettings.schema >= 2) {
+        appSettings = Object.assign(appSettings, savedSettings, { schema: 5 });
+      } else {
+        if (savedSettings.millRule) appSettings.millRule = savedSettings.millRule;
+        if (savedSettings.mode) appSettings.mode = savedSettings.mode;
+        if (savedSettings.difficulty) appSettings.difficulty = savedSettings.difficulty;
+        if (savedSettings.variant) appSettings.variant = savedSettings.variant;
+        persistSettings();
+      }
     }
     applyVisualSettings();
 
@@ -2680,8 +3893,8 @@ function init() {
     } else {
       showPage('setup');
     }
-    if (window.location && window.location.search && window.location.search.includes('test=1')) {
-      $('runSelfTestsBtn').click();
+    if (typeof window !== 'undefined' && window.location && window.location.search && window.location.search.includes('test=1')) {
+      if ($('runSelfTestsBtn')) $('runSelfTestsBtn').click();
     }
   } catch (err) {
     const statusEl = $('status');
@@ -2696,37 +3909,5 @@ if (document.readyState === 'loading') {
 }
 })();
 </script>
-<footer aria-label="Site information" style="max-width:960px;margin:24px auto 0;padding:18px 16px 28px;text-align:center;font:14px/1.8 system-ui,-apple-system,Segoe UI,sans-serif;color:#64748b;border-top:1px solid #dbe3ea"><a href="https://games.skyr.space/" style="margin:0 8px">Game Center</a><a href="https://games.skyr.space/about.html" style="margin:0 8px">About</a><a href="https://games.skyr.space/guides.html" style="margin:0 8px">Game guides</a><a href="https://games.skyr.space/privacy-policy.html" style="margin:0 8px">Privacy</a><a href="https://games.skyr.space/terms.html" style="margin:0 8px">Terms</a><a href="https://games.skyr.space/contact.html" style="margin:0 8px">Contact</a><p style="margin:8px 0 0">© 2026 SKYR Game Center. Original game code and design reserved.</p></footer>
-<section id="game-guide" aria-labelledby="game-guide-title" style="max-width:960px;margin:40px auto 0;padding:32px 20px 48px;color:#263445;font:16px/1.75 system-ui,-apple-system,Segoe UI,sans-serif">
-  <div style="max-width:760px;margin:0 auto">
-    <p style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#367b5a;margin:0 0 8px">How to play · Rules · Strategy</p>
-    <h2 id="game-guide-title" style="font-size:clamp(26px,4vw,36px);line-height:1.2;margin:0 0 14px">How to Play Center: Nine Men's Morris and 12-Goti Corner Cross</h2>
-    <p>Center is a two-player abstract strategy game about building connected lines, creating mills and managing movement. Choose the classic Nine Men's Morris board for a familiar 24-point match, or try Corner Cross, which gives each player 12 gotis and adds diagonal connections at the corners. The selected board determines which lines are valid for placement, movement and mills.</p>
-    <h3 style="font-size:21px;margin:26px 0 8px">The three stages of a match</h3>
-    <ol style="padding-left:22px">
-      <li><strong>Place your gotis.</strong> Players take turns putting one piece on an empty point. Classic Center uses nine pieces per player; Corner Cross uses twelve.</li>
-      <li><strong>Make a mill.</strong> A mill is a straight line of three of your pieces connected along a line recognised by the chosen board. Completing a mill creates a capture opportunity.</li>
-      <li><strong>Move and defend.</strong> After placement, move one piece to an adjacent empty point along a drawn connection. Plan moves that create future mills while keeping enough routes open to avoid being blocked.</li>
-    </ol>
-    <h3 style="font-size:21px;margin:26px 0 8px">Captures and winning</h3>
-    <p>When you complete a mill, select an opposing piece to capture. The game applies its mill-protection rule: while the opponent has pieces outside mills, a protected piece inside a mill cannot be selected. A player wins by reducing the opponent below three pieces or leaving them with no legal move. The game can also end in a draw when the board is full without a mill in the Corner Cross placement phase.</p>
-    <h3 style="font-size:21px;margin:26px 0 8px">Practical strategy</h3>
-    <ul style="padding-left:22px">
-      <li>Build two threats that share an empty point, so one move can create a mill.</li>
-      <li>Keep pieces mobile; a crowded position can leave you with too few useful destinations.</li>
-      <li>Watch for an opponent who can open and close the same line to create repeated threats.</li>
-      <li>Before completing a mill, check whether your move gives the other player an immediate capture.</li>
-      <li>Use undo, redo and hints to study positions and understand the consequences of a move.</li>
-    </ul>
-    <h3 style="font-size:21px;margin:26px 0 8px">Frequently asked questions</h3>
-    <h4 style="font-size:17px;margin:14px 0 4px">Can a piece move anywhere on the board?</h4>
-    <p>No. During the movement phase, a piece can move only to an adjacent empty point connected by a line drawn on the selected board. The game does not allow a free move to a distant point.</p>
-    <h4 style="font-size:17px;margin:14px 0 4px">What is different about Corner Cross?</h4>
-    <p>Corner Cross uses 12 gotis per player and includes corner-diagonal connections. Those connections change which positions are adjacent and which straight connected groups count as mills.</p>
-    <h4 style="font-size:17px;margin:14px 0 4px">Where can I read the complete rules?</h4>
-    <p>Visit the <a href="https://games.skyr.space/center-strategy-guide.html" style="color:#276b4b;text-decoration:underline">Center rules and strategy guide</a> for a longer explanation, or return to the <a href="https://games.skyr.space/" style="color:#276b4b;text-decoration:underline">SKYR Game Center</a> to explore the other game.</p>
-    <p style="font-size:13px;color:#64748b;border-top:1px solid #dbe3ea;padding-top:14px;margin-top:26px">Center is an independently developed browser game. These explanations describe the rules implemented in this version; use the in-game settings and instructions for the options available in your match.</p>
-  </div>
-</section>
 </body>
 </html>
