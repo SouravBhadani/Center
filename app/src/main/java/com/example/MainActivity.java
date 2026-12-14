@@ -4,6 +4,12 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
+import android.view.Gravity;
+import android.widget.LinearLayout;
+import com.google.android.gms.ads.AdRequest;
+import com.google.android.gms.ads.AdSize;
+import com.google.android.gms.ads.AdView;
+import com.google.android.gms.ads.MobileAds;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
@@ -24,6 +30,9 @@ public class MainActivity extends ComponentActivity {
   private static final int PEARL_BG_COLOR = Color.parseColor("#F4F8FD");
 
   private WebView gameWebView;
+  private AdView adView;
+  private static final String TEST_BANNER_AD_UNIT_ID = "ca-app-pub-3940256099942544/9214589741";
+  private static final String CENTER_BANNER_AD_UNIT_ID = "ca-app-pub-8111639853717428/6063097344";
 
   @SuppressLint("SetJavaScriptEnabled")
   @Override
@@ -37,6 +46,12 @@ public class MainActivity extends ComponentActivity {
 
     View rootContainer = findViewById(R.id.root_container);
     gameWebView = findViewById(R.id.game_webview);
+    adView = findViewById(R.id.ad_view);
+
+    MobileAds.initialize(this, initializationStatus -> {});
+    adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density > 0 ? (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density) : 320));
+    adView.setAdUnitId(BuildConfig.DEBUG ? TEST_BANNER_AD_UNIT_ID : CENTER_BANNER_AD_UNIT_ID);
+    adView.loadAd(new AdRequest.Builder().build());
 
     ViewCompat.setOnApplyWindowInsetsListener(
         rootContainer,
