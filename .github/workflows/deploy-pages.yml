@@ -1,0 +1,77 @@
+name: Build and deploy protected game site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Prepare clean deployment directory
+        run: |
+          rm -rf dist
+          mkdir -p dist
+
+      - name: Minify game HTML, CSS and JavaScript
+        run: |
+          npx --yes html-minifier-terser@7.2.0 \
+            --input-dir . \
+            --output-dir dist \
+            --file-ext html \
+            --collapse-whitespace \
+            --remove-comments \
+            --minify-css \
+            --minify-js
+
+      - name: Copy public site metadata
+        run: |
+          cp CNAME ads.txt robots.txt sitemap.xml dist/
+          touch dist/.nojekyll
+
+      - name: Validate deployment artifact
+        run: |
+          test -s dist/index.html
+          test -s dist/ads.txt
+          test -s dist/robots.txt
+          test -s dist/sitemap.xml
+          grep -q 'google.com, pub-8111639853717428, DIRECT, f08c47fec0942fa0' dist/ads.txt
+          grep -q 'adsbygoogle.js' dist/index.html
+          test "$(grep -o 'adsbygoogle.js' dist/index.html | wc -l)" -eq 1
+          grep -q 'google-adsense-account' dist/index.html
+          grep -q 'rel="canonical"' dist/index.html
+          grep -q 'games.skyr.space/privacy-policy.html' dist/index.html
+          grep -q 'games.skyr.space/terms.html' dist/index.html
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload deployment artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
