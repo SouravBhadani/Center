@@ -7,6 +7,7 @@ import android.os.Bundle;
 import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Gravity;
 import android.view.ViewParent;
 import android.view.WindowMetrics;
 import android.webkit.RenderProcessGoneDetail;
@@ -176,12 +177,26 @@ public class MainActivity extends ComponentActivity {
       return;
     }
 
+    AdSize bannerSize = getAdaptiveBannerAdSize();
+    int bannerHeightPx = bannerSize.getHeightInPixels(this);
+
     adView = new AdView(this);
     adView.setAdUnitId(adUnitId.trim());
-    adView.setAdSize(getAdaptiveBannerAdSize());
+    adView.setAdSize(bannerSize);
+
+    // Reserve the banner's exact measured height so it cannot overlap the game WebView.
+    ViewGroup.LayoutParams containerParams = adContainer.getLayoutParams();
+    containerParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
+    containerParams.height = bannerHeightPx;
+    adContainer.setLayoutParams(containerParams);
 
     adContainer.removeAllViews();
-    adContainer.addView(adView);
+    FrameLayout.LayoutParams bannerParams =
+        new FrameLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            bannerHeightPx,
+            Gravity.CENTER);
+    adContainer.addView(adView, bannerParams);
     adView.loadAd(new AdRequest.Builder().build());
   }
 
