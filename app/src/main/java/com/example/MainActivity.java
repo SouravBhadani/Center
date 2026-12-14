@@ -4,8 +4,6 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
-import android.view.Gravity;
-import android.widget.LinearLayout;
 import com.google.android.gms.ads.AdRequest;
 import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
@@ -49,7 +47,8 @@ public class MainActivity extends ComponentActivity {
     adView = findViewById(R.id.ad_view);
 
     MobileAds.initialize(this, initializationStatus -> {});
-    adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density > 0 ? (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density) : 320));
+    int adWidth = (int) (getResources().getDisplayMetrics().widthPixels / getResources().getDisplayMetrics().density);
+    adView.setAdSize(AdSize.getCurrentOrientationAnchoredAdaptiveBannerAdSize(this, adWidth));
     adView.setAdUnitId(BuildConfig.DEBUG ? TEST_BANNER_AD_UNIT_ID : CENTER_BANNER_AD_UNIT_ID);
     adView.loadAd(new AdRequest.Builder().build());
 
@@ -136,6 +135,9 @@ public class MainActivity extends ComponentActivity {
   @Override
   protected void onResume() {
     super.onResume();
+    if (adView != null) {
+      adView.resume();
+    }
     if (gameWebView != null) {
       gameWebView.onResume();
     }
@@ -143,6 +145,9 @@ public class MainActivity extends ComponentActivity {
 
   @Override
   protected void onPause() {
+    if (adView != null) {
+      adView.pause();
+    }
     if (gameWebView != null) {
       gameWebView.onPause();
     }
@@ -151,6 +156,10 @@ public class MainActivity extends ComponentActivity {
 
   @Override
   protected void onDestroy() {
+    if (adView != null) {
+      adView.destroy();
+      adView = null;
+    }
     if (gameWebView != null) {
       gameWebView.removeJavascriptInterface(BRIDGE_NAME);
       gameWebView.stopLoading();
