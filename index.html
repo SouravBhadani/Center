@@ -1201,6 +1201,10 @@ footer{
 .test-list li.pass{background:#e8f7ee;color:#1e6a38;border:1px solid #bce6ca;}
 .test-list li.fail{background:#fdeeee;color:#9b1c1c;border:1px solid #f6c4c4;}
 
+
+/* Hide internal browser-test controls from the public game UI; keep the test harness in the DOM for CI. */
+#runSelfTestsBtn,
+#testPanel{display:none!important}
 </style>
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8111639853717428" crossorigin="anonymous"></script>
     <meta name="google-adsense-account" content="ca-pub-8111639853717428">
