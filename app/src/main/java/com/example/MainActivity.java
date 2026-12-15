@@ -144,8 +144,8 @@ public class MainActivity extends ComponentActivity {
       return;
     }
 
-    // Test mode is enabled for this validation build. Disable before production release.
-    StartAppSDK.setTestAdsEnabled(true);
+    // Production release: request live Start.io ads.
+    StartAppSDK.setTestAdsEnabled(false);
     StartAppSDK.initParams(getApplicationContext(), STARTIO_APP_ID)
         .setReturnAdsEnabled(false)
         .setCallback(
