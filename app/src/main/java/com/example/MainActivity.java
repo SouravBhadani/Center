@@ -182,10 +182,6 @@ public class MainActivity extends ComponentActivity {
             ViewGroup.LayoutParams.WRAP_CONTENT,
             Gravity.CENTER);
     adContainer.addView(adView, bannerParams);
-    adContainer.setLayoutParams(
-        new ViewGroup.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            ViewGroup.LayoutParams.WRAP_CONTENT));
   }
 
   @Override
