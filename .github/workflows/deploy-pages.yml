@@ -61,6 +61,8 @@ jobs:
           test "$(grep -o 'adsbygoogle.js' dist/index.html | wc -l)" -eq 1
           grep -q 'google-adsense-account' dist/index.html
           grep -q 'id="game-guide"' dist/index.html
+          grep -q 'data-ad-slot="4574739941"' dist/index.html
+          grep -q 'data-ad-slot="3541548233"' dist/index.html
           grep -q 'rel="canonical"' dist/index.html
           grep -q 'games.skyr.space/privacy-policy.html' dist/index.html
           grep -q 'games.skyr.space/terms.html' dist/index.html
