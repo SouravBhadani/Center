@@ -24,23 +24,20 @@ import androidx.activity.SystemBarStyle;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-import com.google.android.gms.ads.AdRequest;
-import com.google.android.gms.ads.AdSize;
-import com.google.android.gms.ads.AdView;
-import com.google.android.gms.ads.MobileAds;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
+import com.startapp.sdk.ads.banner.Banner;
+import com.startapp.sdk.adsbase.StartAppAd;
+import com.startapp.sdk.adsbase.StartAppSDK;
 
 public class MainActivity extends ComponentActivity {
 
   private static final String GAME_ASSET_URL = "file:///android_asset/center.html";
   private static final String BRIDGE_NAME = "AndroidBridge";
   private static final int PEARL_BG_COLOR = Color.parseColor("#F4F8FD");
+  private static final String STARTIO_APP_ID = "211629955";
 
   private WebView gameWebView;
   private FrameLayout adContainer;
-  private AdView adView;
-  private ExecutorService adsInitExecutor;
+  private Banner adView;
 
   @SuppressLint("SetJavaScriptEnabled")
   @Override
@@ -146,74 +143,49 @@ public class MainActivity extends ComponentActivity {
     if (adContainer == null) {
       return;
     }
-    String adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID;
-    if (adUnitId == null || adUnitId.trim().isEmpty()) {
-      adContainer.setVisibility(View.GONE);
-      return;
-    }
 
-    adContainer.setVisibility(View.VISIBLE);
-    adsInitExecutor = Executors.newSingleThreadExecutor();
-    adsInitExecutor.execute(
-        () ->
-            MobileAds.initialize(
-                getApplicationContext(),
-                initializationStatus ->
-                    runOnUiThread(
-                        () -> {
-                          if (!isFinishing() && !isDestroyed() && adContainer != null) {
-                            adContainer.post(this::loadAdaptiveBanner);
-                          }
-                        })));
+    // Test mode is enabled for this validation build. Disable before production release.
+    StartAppSDK.setTestAdsEnabled(true);
+    StartAppSDK.initParams(getApplicationContext(), STARTIO_APP_ID)
+        .setReturnAdsEnabled(false)
+        .setCallback(
+            new Runnable() {
+              @Override
+              public void run() {
+                runOnUiThread(
+                    () -> {
+                      if (!isFinishing() && !isDestroyed() && adContainer != null) {
+                        loadStartIoBanner();
+                      }
+                    });
+              }
+            })
+        .init();
+
+    // Center uses banner ads only; do not show splash or return ads.
+    StartAppAd.disableSplash();
   }
 
-  private void loadAdaptiveBanner() {
+  private void loadStartIoBanner() {
     if (isFinishing() || isDestroyed() || adContainer == null || adView != null) {
       return;
     }
-    String adUnitId = BuildConfig.ADMOB_BANNER_AD_UNIT_ID;
-    if (adUnitId == null || adUnitId.trim().isEmpty()) {
-      adContainer.setVisibility(View.GONE);
-      return;
-    }
 
-    AdSize bannerSize = getAdaptiveBannerAdSize();
-    int bannerHeightPx = bannerSize.getHeightInPixels(this);
-
-    adView = new AdView(this);
-    adView.setAdUnitId(adUnitId.trim());
-    adView.setAdSize(bannerSize);
-
-    // Reserve the banner's exact measured height so it cannot overlap the game WebView.
-    ViewGroup.LayoutParams containerParams = adContainer.getLayoutParams();
-    containerParams.width = ViewGroup.LayoutParams.MATCH_PARENT;
-    containerParams.height = bannerHeightPx;
-    adContainer.setLayoutParams(containerParams);
+    adView = new Banner(this);
+    adView.setBackgroundColor(PEARL_BG_COLOR);
 
     adContainer.removeAllViews();
+    adContainer.setVisibility(View.VISIBLE);
     FrameLayout.LayoutParams bannerParams =
         new FrameLayout.LayoutParams(
-            ViewGroup.LayoutParams.MATCH_PARENT,
-            bannerHeightPx,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT,
             Gravity.CENTER);
     adContainer.addView(adView, bannerParams);
-    adView.loadAd(new AdRequest.Builder().build());
-  }
-
-  private AdSize getAdaptiveBannerAdSize() {
-    int adWidthPixels = adContainer != null ? adContainer.getWidth() : 0;
-    if (adWidthPixels <= 0) {
-      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-        WindowMetrics windowMetrics = getWindowManager().getCurrentWindowMetrics();
-        adWidthPixels = windowMetrics.getBounds().width();
-      } else {
-        DisplayMetrics outMetrics = getResources().getDisplayMetrics();
-        adWidthPixels = outMetrics.widthPixels;
-      }
-    }
-    float density = getResources().getDisplayMetrics().density;
-    int adWidthDp = Math.max(1, (int) (adWidthPixels / (density > 0f ? density : 1f)));
-    return AdSize.getLargeAnchoredAdaptiveBannerAdSize(this, adWidthDp);
+    adContainer.setLayoutParams(
+        new ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT));
   }
 
   @Override
@@ -227,9 +199,6 @@ public class MainActivity extends ComponentActivity {
   @Override
   protected void onResume() {
     super.onResume();
-    if (adView != null) {
-      adView.resume();
-    }
     if (gameWebView != null) {
       gameWebView.onResume();
     }
@@ -237,9 +206,6 @@ public class MainActivity extends ComponentActivity {
 
   @Override
   protected void onPause() {
-    if (adView != null) {
-      adView.pause();
-    }
     if (gameWebView != null) {
       gameWebView.onPause();
     }
@@ -248,12 +214,7 @@ public class MainActivity extends ComponentActivity {
 
   @Override
   protected void onDestroy() {
-    if (adsInitExecutor != null) {
-      adsInitExecutor.shutdownNow();
-      adsInitExecutor = null;
-    }
     if (adView != null) {
-      adView.destroy();
       adView = null;
     }
     if (adContainer != null) {
