@@ -2,6 +2,8 @@ package com.example;
 
 import android.annotation.SuppressLint;
 import android.graphics.Color;
+import android.content.Intent;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
@@ -117,7 +119,13 @@ public class MainActivity extends ComponentActivity {
           @Override
           public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             String url = request.getUrl() != null ? request.getUrl().toString() : "";
-            return !GAME_ASSET_URL.equals(url);
+            if (GAME_ASSET_URL.equals(url)) {
+              return false;
+            }
+            if (url.startsWith("https://games.skyr.space/")) {
+              MainActivity.this.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+            }
+            return true;
           }
 
           @Override
