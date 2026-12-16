@@ -3821,7 +3821,7 @@ function runBuiltInTests() {
       clickPoint(4); // far empty corner must be rejected
       assert(state.b[0] === 1 && state.b[4] === 0, 'Flying with 3 pieces must be disabled');
       clickPoint(1); // adjacent move allowed
-      assert(state.b[0] === 0 && state.b[1] === 1, 'Adjacent move with 3 gotis should succeed');
+      assert(state.b[0] === 0 && state.b[1] === 1, 'Adjacent move with 3 pieces should succeed');
     });
 
     test('Undo & Redo restore previous board state accurately', () => {
