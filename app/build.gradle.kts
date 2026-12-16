@@ -119,7 +119,7 @@ dependencies {
   // implementation(libs.logging.interceptor)
   // implementation(libs.moshi.kotlin)
   // implementation(libs.okhttp)
-  implementation("com.startapp:inapp-sdk:5.5.2")
+  implementation(libs.play.services.ads)
   // implementation(libs.play.services.location)
   // implementation(libs.retrofit)
   // testImplementation(libs.androidx.compose.ui.test.junit4)
