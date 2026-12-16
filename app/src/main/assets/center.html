@@ -1199,6 +1199,126 @@ footer{
 .test-list li.pass{background:#e8f7ee;color:#1e6a38;border:1px solid #bce6ca;}
 .test-list li.fail{background:#fdeeee;color:#9b1c1c;border:1px solid #f6c4c4;}
 
+
+/* Concept A — Silk & Sky Premium Minimalist */
+:root{
+  --card-border:rgba(167,202,238,.48);
+  --board-rim:#c7e2f7;
+}
+header{padding:12px 16px 4px}
+header .eyebrow{background:rgba(255,255,255,.82);border-color:rgba(177,211,242,.72)}
+.shell{gap:12px}
+.card{
+  border-radius:22px;
+  padding:16px;
+  box-shadow:0 8px 24px rgba(72,113,157,.075),0 2px 7px rgba(226,134,168,.045);
+}
+.setup-card{padding:18px}
+.setup-hero{margin-bottom:16px}
+.setup-hero h2{font-size:21px;letter-spacing:-.015em}
+.setup-hero p{font-size:13px;line-height:1.5}
+.setup-top{justify-content:flex-start;gap:10px}
+.setup-top .segmented{flex:1;min-width:0}
+.setup-top #soundToggleBtn{margin-left:auto}
+.variant-section{margin:14px 0}
+.variant-heading{margin-bottom:8px;font-weight:700;color:#314966}
+.variant-card{
+  min-height:82px;
+  border-radius:17px;
+  padding:11px;
+  background:linear-gradient(150deg,#fff 0%,#f8fbff 100%);
+}
+.variant-card.active{
+  border:1.7px solid var(--sky);
+  box-shadow:0 0 0 2px rgba(74,163,232,.10),0 7px 17px rgba(74,163,232,.10);
+}
+.names-row{gap:10px;margin:14px 0}
+.name-field{border-radius:14px;background:#fbfdff}
+.setup-actions{display:grid;gap:9px;margin-top:16px}
+.start-btn{min-height:54px;font-size:16px;border-radius:16px}
+.resume-btn{min-height:48px;border-radius:15px}
+.advanced-rules-card{padding:0;overflow:hidden}
+.advanced-rules-summary{
+  display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 16px;
+  cursor:pointer;list-style:none;user-select:none;
+}
+.advanced-rules-summary::-webkit-details-marker{display:none}
+.advanced-rules-icon{
+  width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;
+  color:#315b88;background:linear-gradient(145deg,#e8f4ff,#fff0f6);font-size:20px;
+}
+.advanced-rules-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.advanced-rules-copy strong{font-size:15px;color:#233754}
+.advanced-rules-copy small{font-size:11.5px;line-height:1.4;color:var(--muted)}
+.advanced-rules-chevron{font-size:22px;color:#7187a1;transition:transform .2s}
+.advanced-rules-card[open] .advanced-rules-chevron{transform:rotate(180deg)}
+.advanced-rules-content{padding:0 16px 16px;border-top:1px solid #edf3fa}
+.advanced-rules-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
+.advanced-rules-content .settings{padding-top:4px}
+.board-card{padding:14px}
+.board-status{font-size:14px;font-weight:650;min-height:46px;border-radius:14px}
+.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px}
+.board-hover-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.board-wrap{
+  border-radius:20px;padding:clamp(7px,1.8vw,13px);
+  box-shadow:inset 0 1px 5px rgba(255,255,255,.95),0 5px 16px rgba(96,133,173,.08);
+}
+.controls{gap:8px;margin-top:10px}
+.controls button,.controls-secondary button{border-radius:14px}
+.side{gap:12px}
+.score-row{gap:10px}
+.player{border-radius:17px;padding:12px}
+.player.active{box-shadow:0 0 0 2px rgba(74,163,232,.15),0 6px 16px rgba(74,133,184,.08)}
+.meta-strip{gap:6px}
+.meta-pill{border-radius:999px}
+.move-log li{border-radius:12px;padding:9px 10px}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{
+  outline:3px solid rgba(74,163,232,.35);outline-offset:2px;
+}
+@media(max-width:760px){
+  header{padding:9px 12px 2px}
+  header .eyebrow{font-size:9px}
+  header p{font-size:11.5px}
+  .shell{width:min(100% - 20px,560px);margin:8px auto 16px;gap:10px}
+  .page-tabs{position:sticky;top:4px;z-index:20;backdrop-filter:blur(12px)}
+  .card{padding:13px;border-radius:19px}
+  .setup-card{padding:15px}
+  .setup-hero h2{font-size:20px}
+  .setup-top{display:grid;grid-template-columns:1fr auto;align-items:center}
+  .setup-top .segmented{grid-column:1/-1;width:100%}
+  .setup-top #soundToggleBtn{grid-column:2;grid-row:2;margin:0}
+  .variant-grid{gap:8px}
+  .variant-card{min-height:78px;padding:9px}
+  .variant-preview{width:34px;height:34px}
+  .variant-title{font-size:12px}
+  .variant-desc{font-size:10px;line-height:1.3}
+  .names-row{grid-template-columns:1fr 1fr;gap:8px}
+  .name-field{padding:6px 8px}
+  .name-field input{font-size:12px}
+  .app{display:flex;flex-direction:column;gap:10px}
+  .side{display:contents}
+  .side>section:first-child{order:0;width:100%}
+  .board-card{order:1;width:100%}
+  .side>section:not(:first-child){order:2;width:100%}
+  .score-row{gap:8px}
+  .player{padding:10px}
+  .player .count{font-size:28px}
+  .board-wrap{max-width:min(100%,440px);margin:0 auto}
+  .board-toolbar{flex-wrap:wrap}
+  .controls{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .controls button,.controls-secondary button{min-height:44px;padding:8px 6px;font-size:12.5px}
+  .controls-secondary{grid-template-columns:1fr 1fr}
+  .shortcut-bar{font-size:10.5px;line-height:1.5}
+  .advanced-rules-summary{min-height:70px;padding:12px 13px}
+  .advanced-rules-content{padding:0 13px 13px}
+}
+@media(max-width:380px){
+  .variant-grid{grid-template-columns:1fr}
+  .names-row{grid-template-columns:1fr}
+  .player .count{font-size:25px}
+  .meta-strip .meta-pill{font-size:10px;padding:5px 7px}
+}
+
 </style>
 </head>
 <body>
@@ -1290,11 +1410,20 @@ footer{
       </div>
     </section>
 
-    <section class="card">
-      <div class="section-head">
-        <h2>Match Rules &amp; Timer</h2>
-        <button id="openPersonalizeBtn" type="button" class="small-btn">🎨 Personalise</button>
-      </div>
+    <details class="card advanced-rules-card">
+      <summary class="advanced-rules-summary">
+        <span class="advanced-rules-icon" aria-hidden="true">⚙</span>
+        <span class="advanced-rules-copy">
+          <strong>Advanced Rules</strong>
+          <small>Timer, mills, vibration and match behaviour</small>
+        </span>
+        <span class="advanced-rules-chevron" aria-hidden="true">⌄</span>
+      </summary>
+      <div class="advanced-rules-content">
+        <div class="advanced-rules-actions">
+          <span class="sub">Customise this match</span>
+          <button id="openPersonalizeBtn" type="button" class="small-btn">🎨 Personalise</button>
+        </div>
       <div class="settings">
         <label>One-Time Mill Lines
           <select id="millRule">
@@ -1330,7 +1459,8 @@ footer{
           </select>
         </label>
       </div>
-    </section>
+      </div>
+    </details>
   </section>
 
   <!-- Separate Section: Theme, Colours & Audio Personalisation -->
