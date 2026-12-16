@@ -3271,6 +3271,8 @@ function showPage(page) {
     if ($(id)) $(id).classList.toggle('hidden', currentPage !== key);
   });
   if ($('lobbyTabs')) $('lobbyTabs').classList.toggle('hidden', !['setup','personalize'].includes(currentPage));
+  const brandHeader = document.querySelector('.brand-header');
+  if (brandHeader) brandHeader.classList.toggle('hidden', currentPage === 'play');
   if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play' || currentPage === 'personalize');
   if ($('tabSetupBtn')) $('tabSetupBtn').classList.toggle('active', currentPage === 'setup');
   if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').classList.toggle('active', currentPage === 'personalize');
