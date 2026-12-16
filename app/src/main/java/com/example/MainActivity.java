@@ -188,7 +188,9 @@ public class MainActivity extends ComponentActivity {
             return;
           }
           float density = getResources().getDisplayMetrics().density;
-          int widthPixels = adContainer.getWidth();
+          View rootContainer = findViewById(R.id.root_container);
+          int widthPixels =
+              rootContainer.getWidth() - rootContainer.getPaddingLeft() - rootContainer.getPaddingRight();
           if (widthPixels <= 0) {
             widthPixels = getResources().getDisplayMetrics().widthPixels;
           }
