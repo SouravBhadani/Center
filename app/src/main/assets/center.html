@@ -1225,7 +1225,7 @@ footer{
   --p2:#168fe0;
 }
 body{
-  padding-bottom:24px;
+  padding-bottom:112px;
   background:
     radial-gradient(ellipse at 8% 17%,rgba(114,190,245,.23),transparent 37%),
     radial-gradient(ellipse at 92% 18%,rgba(246,166,202,.25),transparent 38%),
@@ -2910,6 +2910,7 @@ function render() {
   const cornerEl = $('cornerLines');
   if (cornerEl) cornerEl.style.display = isCornerVariant ? '' : 'none';
   if ($('variantBadge')) $('variantBadge').textContent = isCornerVariant ? 'Corner Cross' : 'Classic Center';
+  if ($('gameSubtitle')) $('gameSubtitle').textContent = (isCornerVariant ? 'Corner Cross' : 'Classic Center') + ' · ' + (appSettings.mode === 'computer' ? 'Play vs AI' : '2 Players');
   renderUsedMillHighlights();
   renderMillHighlights();
   renderLastMoveOverlay();
