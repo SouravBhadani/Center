@@ -1200,138 +1200,213 @@ footer{
 .test-list li.fail{background:#fdeeee;color:#9b1c1c;border:1px solid #f6c4c4;}
 
 
-/* Concept A — Silk & Sky Premium Minimalist */
+
+/* Concept A — faithful implementation of the approved Silk & Sky mockup */
+.brand-header.hidden{display:none}
+.board-card{display:flex;flex-direction:column}
 :root{
-  --card-border:rgba(167,202,238,.48);
-  --board-rim:#c7e2f7;
+  --bg-top:#f4f8fd;
+  --bg-mid:#fbfaff;
+  --bg-bot:#fff1f7;
+  --card:rgba(255,255,255,.94);
+  --card-border:#e3e9f8;
+  --ink:#142b55;
+  --muted:#66748e;
+  --pink:#ec749b;
+  --pink-soft:#ffe7f1;
+  --pink-border:#f7bdd3;
+  --sky:#4aa3e8;
+  --sky-soft:#e7f4ff;
+  --sky-border:#a9d8fb;
+  --board:#fff;
+  --board-rim:#dbe7f7;
+  --line:#466b9b;
+  --p1:#ec749b;
+  --p2:#168fe0;
 }
-header{padding:12px 16px 4px}
-header .eyebrow{background:rgba(255,255,255,.82);border-color:rgba(177,211,242,.72)}
-.shell{gap:12px}
+body{
+  padding-bottom:112px;
+  background:
+    radial-gradient(ellipse at 8% 17%,rgba(114,190,245,.23),transparent 37%),
+    radial-gradient(ellipse at 92% 18%,rgba(246,166,202,.25),transparent 38%),
+    linear-gradient(160deg,#f3f8ff 0%,#fbfaff 52%,#fff0f7 100%);
+}
+.brand-header{padding:12px 16px 8px;text-align:center}
+.brand-mark{height:34px;display:flex;justify-content:center;align-items:center}
+.brand-mark svg{width:90px;height:38px}
+.brand-header h1{
+  margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8vw,48px);
+  line-height:1.02;letter-spacing:-.04em;background:linear-gradient(120deg,#163d70,#315f9c 55%,#c4517d);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.brand-header p{margin:4px 0 0;color:#1b3159;font-size:13px;font-weight:600}
+.shell{width:min(520px,100% - 24px);margin:8px auto 0;gap:10px}
+.page-tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
+  border:1px solid rgba(224,231,246,.95);border-radius:999px;background:rgba(255,255,255,.88);
+  box-shadow:0 5px 15px rgba(62,91,143,.09);
+}
+.page-tab{min-height:43px;border-radius:999px;font-size:13px;box-shadow:none}
+.page-tab.active{background:linear-gradient(105deg,#45b5f4,#ec70ac);box-shadow:0 4px 12px rgba(117,139,219,.20)}
 .card{
-  border-radius:22px;
-  padding:16px;
-  box-shadow:0 8px 24px rgba(72,113,157,.075),0 2px 7px rgba(226,134,168,.045);
+  background:rgba(255,255,255,.92);border:1px solid #e3e9f8;border-radius:19px;
+  padding:15px;box-shadow:0 5px 16px rgba(60,91,145,.075);
 }
-.setup-card{padding:18px}
-.setup-hero{margin-bottom:16px}
-.setup-hero h2{font-size:21px;letter-spacing:-.015em}
-.setup-hero p{font-size:13px;line-height:1.5}
-.setup-top{justify-content:flex-start;gap:10px}
+.setup-card{padding:15px}
+.setup-hero{margin-bottom:12px}
+.setup-hero h2{font-family:Georgia,"Times New Roman",serif;font-size:22px;margin:0 0 3px;color:#152e5c}
+.setup-hero p{font-size:12.5px;line-height:1.4;margin:0;color:#566985}
+.setup-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:10px 0 13px}
 .setup-top .segmented{flex:1;min-width:0}
-.setup-top #soundToggleBtn{margin-left:auto}
-.variant-section{margin:14px 0}
-.variant-heading{margin-bottom:8px;font-weight:700;color:#314966}
+.setup-top #soundToggleBtn{display:none}
+.segmented{padding:3px;border:1px solid #e0e7f5;border-radius:999px;background:#fff;box-shadow:0 3px 9px rgba(55,89,142,.07)}
+.segmented button{min-height:37px;border:0;border-radius:999px;box-shadow:none;font-size:12.5px}
+.segmented button.active{background:linear-gradient(105deg,#48b4f5,#ec70aa);color:#fff}
+.variant-section{margin:10px 0 14px}
+.variant-heading{font-size:13px;font-weight:800;color:#18335f;margin-bottom:7px}
+.variant-grid{grid-template-columns:1fr 1fr;gap:8px}
 .variant-card{
-  min-height:82px;
-  border-radius:17px;
-  padding:11px;
-  background:linear-gradient(150deg,#fff 0%,#f8fbff 100%);
+  min-height:78px;display:flex;align-items:center;gap:8px;text-align:left;padding:8px;
+  border:1px solid #e1e8f7;border-radius:15px;background:#fff;box-shadow:0 3px 9px rgba(57,91,144,.055);
 }
-.variant-card.active{
-  border:1.7px solid var(--sky);
-  box-shadow:0 0 0 2px rgba(74,163,232,.10),0 7px 17px rgba(74,163,232,.10);
+.variant-card.active{border:1.6px solid #42a9f1;box-shadow:0 0 0 2px rgba(66,169,241,.10)}
+.variant-preview{width:40px;height:40px;flex:none}
+.variant-info{min-width:0}
+.variant-title{font-size:11.5px;line-height:1.25;font-weight:800;color:#19335e}
+.variant-desc{font-size:10px;line-height:1.3;color:#66748e}
+.names-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.name-field{
+  display:flex;align-items:center;gap:7px;padding:5px 9px;border:1px solid #e2e8f5;
+  border-radius:999px;background:#fff;box-shadow:0 2px 7px rgba(57,91,144,.045);
 }
-.names-row{gap:10px;margin:14px 0}
-.name-field{border-radius:14px;background:#fbfdff}
-.setup-actions{display:grid;gap:9px;margin-top:16px}
-.start-btn{min-height:54px;font-size:16px;border-radius:16px}
-.resume-btn{min-height:48px;border-radius:15px}
-.advanced-rules-card{padding:0;overflow:hidden}
-.advanced-rules-summary{
-  display:flex;align-items:center;gap:12px;min-height:76px;padding:14px 16px;
-  cursor:pointer;list-style:none;user-select:none;
-}
+.name-field input{font-size:12px;min-height:30px}
+.name-field .dot{width:9px;height:9px;flex:none}
+.setup-actions{display:grid;gap:8px;margin-top:13px}
+.start-btn{min-height:52px;border-radius:999px;font-size:16px;font-weight:800;letter-spacing:.01em}
+button.primary{background:linear-gradient(105deg,#43b4f5,#ed70ad);box-shadow:0 5px 14px rgba(109,132,210,.2)}
+.resume-btn{min-height:44px;border-radius:999px;background:#fff8fb!important;border:1px solid #f6c5d8!important;color:#a42d5d!important;box-shadow:none!important}
+.advanced-rules-card{padding:0;overflow:hidden;border-radius:16px}
+.advanced-rules-summary{display:flex;align-items:center;gap:10px;min-height:62px;padding:10px 13px;cursor:pointer;list-style:none}
 .advanced-rules-summary::-webkit-details-marker{display:none}
-.advanced-rules-icon{
-  width:42px;height:42px;display:grid;place-items:center;flex:none;border-radius:14px;
-  color:#315b88;background:linear-gradient(145deg,#e8f4ff,#fff0f6);font-size:20px;
-}
-.advanced-rules-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
-.advanced-rules-copy strong{font-size:15px;color:#233754}
-.advanced-rules-copy small{font-size:11.5px;line-height:1.4;color:var(--muted)}
-.advanced-rules-chevron{font-size:22px;color:#7187a1;transition:transform .2s}
+.advanced-rules-icon{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:#f1f5ff;color:#294b7d;font-size:18px}
+.advanced-rules-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:2px}
+.advanced-rules-copy strong{font-size:13px;color:#17335f}
+.advanced-rules-copy small{font-size:10.5px;color:#65748f}
+.advanced-rules-chevron{font-size:20px;color:#536b91;transition:transform .2s}
 .advanced-rules-card[open] .advanced-rules-chevron{transform:rotate(180deg)}
-.advanced-rules-content{padding:0 16px 16px;border-top:1px solid #edf3fa}
-.advanced-rules-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 0}
-.advanced-rules-content .settings{padding-top:4px}
-.board-card{padding:14px}
-.board-status{font-size:14px;font-weight:650;min-height:46px;border-radius:14px}
-.board-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 10px}
-.board-hover-pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.advanced-rules-content{padding:0 13px 13px;border-top:1px solid #edf1fa}
+.advanced-rules-actions{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
+.board-card{padding:12px}
+.app{display:grid;grid-template-columns:1fr;gap:10px}
+.side{display:contents}
+.side>section:first-child{order:0}
+.board-card{order:1}
+.side>section:nth-child(2){order:2}
+.side>section:nth-child(3){order:3}
+.side>section:nth-child(4){order:4}
+.score-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.player{padding:10px;border-radius:15px;background:#fff}
+.player.p1-card{background:linear-gradient(145deg,#fff,#fff2f7);border:1px solid #f5c5d9}
+.player.p2-card{background:linear-gradient(145deg,#fff,#eef7ff);border:1px solid #c4e2fb}
+.player .count{font-family:Georgia,"Times New Roman",serif;font-size:27px;color:#183563}
+.player .sub{font-size:10.5px}
+.player-head{gap:4px}
+.player strong{font-size:12px}
+.turn-pill{font-size:9px;padding:3px 7px}
+.meta-strip{gap:5px;margin-top:8px}
+.meta-pill{font-size:10px;padding:5px 8px;border-radius:999px}
+.board-status{
+  margin:10px auto 8px;min-height:0;width:max-content;max-width:100%;padding:8px 17px;
+  border:1px solid #f3bdd4;border-radius:999px;background:linear-gradient(100deg,#fff1f7,#fff);
+  color:#92234f;font-size:12px;font-weight:800;text-align:center;
+}
+.turn-timer-track{margin:0 4px 8px}
 .board-wrap{
-  border-radius:20px;padding:clamp(7px,1.8vw,13px);
-  box-shadow:inset 0 1px 5px rgba(255,255,255,.95),0 5px 16px rgba(96,133,173,.08);
+  order:3;background:#fff;border:1px solid #e1e8f5;border-radius:18px;padding:8px;
+  box-shadow:0 4px 12px rgba(65,94,148,.08);max-width:460px;margin:0 auto;width:100%;
 }
-.controls{gap:8px;margin-top:10px}
-.controls button,.controls-secondary button{border-radius:14px}
-.side{gap:12px}
-.score-row{gap:10px}
-.player{border-radius:17px;padding:12px}
-.player.active{box-shadow:0 0 0 2px rgba(74,163,232,.15),0 6px 16px rgba(74,133,184,.08)}
-.meta-strip{gap:6px}
-.meta-pill{border-radius:999px}
-.move-log li{border-radius:12px;padding:9px 10px}
-button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{
-  outline:3px solid rgba(74,163,232,.35);outline-offset:2px;
+.board-lines{stroke:#466b9b;stroke-width:2.8}
+.board-toolbar{order:4;justify-content:center;margin:8px 0 4px}
+.board-hover-pill{padding:6px 13px;border:1px solid #e3e9f6;border-radius:999px;background:#fff;font-size:10.5px;color:#19345f}
+.controls{order:5;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:8px}
+.controls button,.controls-secondary button{min-height:42px;padding:7px 5px;border-radius:999px;font-size:11.5px;box-shadow:0 3px 8px rgba(57,91,144,.06)}
+.controls-secondary{order:6;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
+.controls-secondary #openTurnStatsBtn{display:block!important}
+.more-actions-panel{order:7;margin-top:8px;border-top:1px solid #edf1fa;padding-top:7px}
+.more-actions-panel summary{font-size:12px;font-weight:700;color:#405b83;cursor:pointer;padding:6px}
+.more-actions-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.more-actions-grid button{min-height:40px;border-radius:999px}
+.shortcut-bar{font-size:10px;color:#6a7891;text-align:center;margin-top:7px}
+.side>section:nth-child(n+2) .section-head{margin-bottom:8px}
+.move-log{max-height:130px}
+.move-log li{font-size:11.5px;padding:7px 9px}
+.stats-grid{gap:7px}
+.stat-box{border-radius:12px;padding:9px}
+.stat-label{font-size:10px}
+.stat-value{font-size:18px}
+.utility-page{gap:10px}
+.utility-hero h2{margin:0 0 4px;font-size:22px}
+.utility-hero p{margin:0;color:var(--muted);font-size:12px}
+.bottom-navigation{
+  position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
+  margin:10px 0 0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));
+  border:1px solid #e6e9f7;border-radius:20px;background:rgba(255,255,255,.96);
+  box-shadow:0 -3px 15px rgba(52,83,137,.07);backdrop-filter:blur(14px);
 }
-@media(max-width:760px){
-  header{padding:9px 12px 2px}
-  header .eyebrow{font-size:9px}
-  header p{font-size:11.5px}
-  .shell{width:min(100% - 20px,560px);margin:8px auto 16px;gap:10px}
-  .page-tabs{position:sticky;top:4px;z-index:20;backdrop-filter:blur(12px)}
-  .card{padding:13px;border-radius:19px}
-  .setup-card{padding:15px}
-  .setup-hero h2{font-size:20px}
-  .setup-top{display:grid;grid-template-columns:1fr auto;align-items:center}
-  .setup-top .segmented{grid-column:1/-1;width:100%}
-  .setup-top #soundToggleBtn{grid-column:2;grid-row:2;margin:0}
-  .variant-grid{gap:8px}
-  .variant-card{min-height:78px;padding:9px}
+.bottom-navigation.hidden{display:none}
+.bottom-nav-item{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  min-height:48px;padding:4px 2px;border:0;border-radius:14px;background:transparent;box-shadow:none;color:#29446e;
+}
+.bottom-nav-item span{font-size:18px;line-height:1.1}
+.bottom-nav-item small{font-size:9.5px;font-weight:700}
+.bottom-nav-item.active{background:linear-gradient(145deg,#fce6f2,#eaf4ff);color:#9a3d73}
+.more-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.game-header{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 10px;
+  text-align:center;color:#1b3159;
+}
+.game-header .game-brand{flex:1;min-width:0}
+.game-header .game-brand strong{display:block;font:700 25px/1 Georgia,serif;color:#193d70}
+.game-header .game-brand small{display:block;font-size:10.5px;margin-top:3px}
+.game-header button{width:38px;min-width:38px;min-height:38px;padding:0;border-radius:50%}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid rgba(74,163,232,.35);outline-offset:2px}
+@media(min-width:760px){
+  .shell{width:min(520px,94vw)}
+  .app{grid-template-columns:1fr}
+  .board-wrap{max-width:460px}
+}
+@media(max-width:390px){
+  .shell{width:calc(100% - 16px)}
+  .variant-card{gap:5px;padding:7px}
   .variant-preview{width:34px;height:34px}
-  .variant-title{font-size:12px}
-  .variant-desc{font-size:10px;line-height:1.3}
-  .names-row{grid-template-columns:1fr 1fr;gap:8px}
-  .name-field{padding:6px 8px}
-  .name-field input{font-size:12px}
-  .app{display:flex;flex-direction:column;gap:10px}
-  .side{display:contents}
-  .side>section:first-child{order:0;width:100%}
-  .board-card{order:1;width:100%}
-  .side>section:not(:first-child){order:2;width:100%}
-  .score-row{gap:8px}
-  .player{padding:10px}
-  .player .count{font-size:28px}
-  .board-wrap{max-width:min(100%,440px);margin:0 auto}
-  .board-toolbar{flex-wrap:wrap}
-  .controls{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .controls button,.controls-secondary button{min-height:44px;padding:8px 6px;font-size:12.5px}
-  .controls-secondary{grid-template-columns:1fr 1fr}
-  .shortcut-bar{font-size:10.5px;line-height:1.5}
-  .advanced-rules-summary{min-height:70px;padding:12px 13px}
-  .advanced-rules-content{padding:0 13px 13px}
-}
-@media(max-width:380px){
-  .variant-grid{grid-template-columns:1fr}
-  .names-row{grid-template-columns:1fr}
-  .player .count{font-size:25px}
-  .meta-strip .meta-pill{font-size:10px;padding:5px 7px}
+  .variant-title{font-size:10.5px}
+  .variant-desc{font-size:9px}
+  .name-field{padding:4px 6px}
+  .name-field input{font-size:11px}
 }
 
 </style>
 </head>
 <body>
-<header>
-  <div class="eyebrow">Traditional Indian Strategy</div>
+<header class="brand-header">
+  <div class="brand-mark" aria-hidden="true">
+    <svg viewBox="0 0 100 42" role="presentation">
+      <path d="M50 29C37 19 38 7 50 1C62 7 63 19 50 29Z" fill="#ec749b"/>
+      <path d="M46 28C29 28 17 19 15 9C29 7 42 14 46 28Z" fill="#56acf0"/>
+      <path d="M54 28C71 28 83 19 85 9C71 7 58 14 54 28Z" fill="#ec749b"/>
+      <path d="M49 30C39 35 29 36 21 34C29 27 39 25 49 30Z" fill="#8dc7f2"/>
+      <path d="M51 30C61 35 71 36 79 34C71 27 61 25 51 30Z" fill="#f3a8c2"/>
+    </svg>
+  </div>
   <h1>Center</h1>
   <p>Nine Men's Morris · Silk &amp; Sky Edition</p>
 </header>
 
 <div class="shell">
-  <nav id="lobbyTabs" class="page-tabs" aria-label="Lobby sections">
+  <nav id="lobbyTabs" class="page-tabs" aria-label="Match setup sections">
     <button id="tabSetupBtn" type="button" class="page-tab active">⚙ Match Setup</button>
-    <button id="tabPersonalizeBtn" type="button" class="page-tab">🎨 Personalise</button>
+    <button id="tabPersonalizeBtn" type="button" class="page-tab">✧ Personalise</button>
   </nav>
 
   <!-- Page 1: Match Setup & Rules -->
@@ -1565,6 +1640,11 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 
   <!-- Page 2: Playing Board & Match Details -->
   <section id="playPage" class="page hidden">
+    <div class="game-header">
+      <button id="gameBackBtn" type="button" aria-label="Back to setup">←</button>
+      <div class="game-brand"><strong>Center</strong><small id="gameSubtitle">Classic Center · 2 Players</small></div>
+      <button id="gameMoreBtn" type="button" aria-label="Open more match controls">⚙</button>
+    </div>
     <main class="app">
       <section class="card board-card">
         <div class="status board-status" id="status" aria-live="polite">Player 1: place a goti on an empty point.</div>
@@ -1572,8 +1652,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
           <div id="turnTimerFill" class="turn-timer-fill"></div>
         </div>
         <div class="board-toolbar">
-          <span class="board-hover-pill" id="lastMovePill">Opponent last move: —</span>
-          <button id="toggleUsedMillsBtn" type="button" class="small-btn">✦ Used Mills OFF</button>
+          <span class="board-hover-pill" id="lastMovePill">Recent Move: —</span>
         </div>
         <div class="board-wrap">
           <svg id="board" viewBox="0 0 600 600" role="img" aria-label="Nine Men's Morris board">
@@ -1593,14 +1672,22 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
         </div>
         <div class="controls">
           <button id="undo" type="button" disabled>↶ Undo</button>
-          <button id="restartMatch" type="button">↻ Restart</button>
-          <button id="restart" type="button" class="primary">＋ New game</button>
+          <button id="hint" type="button" class="pink-tint">♙ Hint</button>
+          <button id="moreActionsBtn" type="button" aria-expanded="false" aria-controls="moreActionsPanel">••• More</button>
         </div>
         <div class="controls-secondary">
-          <button id="redo" type="button" disabled>↷ Redo</button>
-          <button id="hint" type="button" class="pink-tint">✦ Hint</button>
+          <button id="restartMatch" type="button">↻ Restart</button>
+          <button id="restart" type="button" class="primary">＋ New Game</button>
+          <button id="openTurnStatsBtn" type="button" class="small-btn">▥ Turn Stats</button>
         </div>
-        <div class="shortcut-bar">Shortcuts: <b>Z</b> Undo · <b>Y</b> Redo · <b>H</b> Hint · <b>M</b> Mute · <b>R</b> Restart · <b>N</b> New Game</div>
+        <details id="moreActionsPanel" class="more-actions-panel">
+          <summary>More match controls</summary>
+          <div class="more-actions-grid">
+            <button id="redo" type="button" disabled>↷ Redo</button>
+            <button id="toggleUsedMillsBtn" type="button" class="small-btn">✦ Used Mills OFF</button>
+          </div>
+          <div class="shortcut-bar">Shortcuts: <b>Z</b> Undo · <b>Y</b> Redo · <b>H</b> Hint · <b>M</b> Mute · <b>R</b> Restart · <b>N</b> New Game</div>
+        </details>
       </section>
 
       <aside class="side">
@@ -1630,7 +1717,6 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
             <span class="meta-pill" id="timerBadge">⏱ 00:00</span>
             <span class="meta-pill hidden" id="turnTimerBadge">⏳ 15s</span>
             <span class="meta-pill" id="movesBadge">Moves: 0</span>
-            <button id="openTurnStatsBtn" type="button" class="small-btn" style="min-height:28px;padding:4px 10px;font-size:11.5px">📊 Turn Stats</button>
             <button id="quickSoundBtn" type="button" class="small-btn" style="min-height:28px;padding:4px 10px;font-size:11.5px" aria-label="Toggle sound">🔊 80%</button>
           </div>
         </section>
@@ -1645,49 +1731,73 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
           </ul>
         </section>
 
-        <section class="card">
-          <div class="section-head">
-            <h2>Statistics dashboard</h2>
-            <button id="resetStats" type="button" class="small-btn">Reset stats</button>
-          </div>
-          <div class="stats-grid">
-            <div class="stat-box"><div class="stat-label">Total games played</div><div class="stat-value" id="statTotalGames">0</div></div>
-            <div class="stat-box"><div class="stat-label">Avg match duration</div><div class="stat-value" id="statAvgDuration">—</div></div>
-            <div class="stat-box"><div class="stat-label" id="statP1Label">Player 1 wins</div><div class="stat-value" id="statP1Wins">0</div></div>
-            <div class="stat-box"><div class="stat-label" id="statP2Label">P2 / CPU wins</div><div class="stat-value" id="statP2Wins">0</div></div>
-            <div class="stat-box"><div class="stat-label">Best win (moves)</div><div class="stat-value" id="statBestMoves">—</div></div>
-            <div class="stat-box"><div class="stat-label">P1 win streak</div><div class="stat-value" id="statStreak">0</div></div>
-          </div>
-          <div class="ai-stats-wrap">
-            <div class="ai-stats-title">Play vs AI Win / Loss Ratio</div>
-            <div class="ai-row">
-              <div class="ai-row-top"><span>Low Level</span><span class="ai-ratio" id="aiRatioEasy">—</span></div>
-              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarEasy"></div></div>
-            </div>
-            <div class="ai-row">
-              <div class="ai-row-top"><span>Medium Level</span><span class="ai-ratio" id="aiRatioMedium">—</span></div>
-              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarMedium"></div></div>
-            </div>
-            <div class="ai-row">
-              <div class="ai-row-top"><span>High Level</span><span class="ai-ratio" id="aiRatioHard">—</span></div>
-              <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarHard"></div></div>
-            </div>
-          </div>
-          <p class="sub" id="statGames" style="margin:10px 0 0">Best streak: 0 · Progress saved automatically</p>
-        </section>
 
-        <section class="card">
-          <h2>How to play</h2>
-          <ol class="help">
-            <li>Each player has <b>9 gotis</b> (Classic Center) or <b>12 gotis</b> (Corner Cross). Take turns placing them on the 24 points.</li>
-            <li>Make a straight line of 3 along any board line (including corner diagonals in Corner Cross) to form a <b>mill</b> and capture one opponent goti.</li>
-            <li>After placing all pieces, move one goti along any connected line (including corner diagonals in Corner Cross) to an empty point.</li>
-            <li>Win by leaving your opponent with fewer than 3 gotis or no legal move.</li>
-          </ol>
-        </section>
+
+
       </aside>
     </main>
   </section>
+  <section id="statsPage" class="page utility-page hidden">
+    <section class="card utility-hero"><h2>My Stats</h2><p>Your progress across Center matches.</p></section>
+      <section class="card">
+        <div class="section-head">
+          <h2>Statistics dashboard</h2>
+          <button id="resetStats" type="button" class="small-btn">Reset stats</button>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-label">Total games played</div><div class="stat-value" id="statTotalGames">0</div></div>
+          <div class="stat-box"><div class="stat-label">Avg match duration</div><div class="stat-value" id="statAvgDuration">—</div></div>
+          <div class="stat-box"><div class="stat-label" id="statP1Label">Player 1 wins</div><div class="stat-value" id="statP1Wins">0</div></div>
+          <div class="stat-box"><div class="stat-label" id="statP2Label">P2 / CPU wins</div><div class="stat-value" id="statP2Wins">0</div></div>
+          <div class="stat-box"><div class="stat-label">Best win (moves)</div><div class="stat-value" id="statBestMoves">—</div></div>
+          <div class="stat-box"><div class="stat-label">P1 win streak</div><div class="stat-value" id="statStreak">0</div></div>
+        </div>
+        <div class="ai-stats-wrap">
+          <div class="ai-stats-title">Play vs AI Win / Loss Ratio</div>
+          <div class="ai-row">
+            <div class="ai-row-top"><span>Low Level</span><span class="ai-ratio" id="aiRatioEasy">—</span></div>
+            <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarEasy"></div></div>
+          </div>
+          <div class="ai-row">
+            <div class="ai-row-top"><span>Medium Level</span><span class="ai-ratio" id="aiRatioMedium">—</span></div>
+            <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarMedium"></div></div>
+          </div>
+          <div class="ai-row">
+            <div class="ai-row-top"><span>High Level</span><span class="ai-ratio" id="aiRatioHard">—</span></div>
+            <div class="ai-bar-track"><div class="ai-bar-fill" id="aiBarHard"></div></div>
+          </div>
+        </div>
+        <p class="sub" id="statGames" style="margin:10px 0 0">Best streak: 0 · Progress saved automatically</p>
+      </section>
+  </section>
+  <section id="howToPage" class="page utility-page hidden">
+    <section class="card utility-hero"><h2>How to Play</h2><p>Learn the flow of a Center match.</p></section>
+      <section class="card">
+        <h2>How to play</h2>
+        <ol class="help">
+          <li>Each player has <b>9 gotis</b> (Classic Center) or <b>12 gotis</b> (Corner Cross). Take turns placing them on the 24 points.</li>
+          <li>Make a straight line of 3 along any board line (including corner diagonals in Corner Cross) to form a <b>mill</b> and capture one opponent goti.</li>
+          <li>After placing all pieces, move one goti along any connected line (including corner diagonals in Corner Cross) to an empty point.</li>
+          <li>Win by leaving your opponent with fewer than 3 gotis or no legal move.</li>
+        </ol>
+      </section>
+  </section>
+  <section id="morePage" class="page utility-page hidden">
+    <section class="card utility-hero">
+      <h2>More</h2>
+      <p>Personalise your board and adjust your match preferences.</p>
+      <div class="more-page-actions">
+        <button id="morePersonaliseBtn" type="button">🎨 Personalise</button>
+        <button id="moreSetupBtn" type="button">⚙ Match Setup</button>
+      </div>
+    </section>
+  </section>
+  <nav id="bottomNavigation" class="bottom-navigation" aria-label="Main navigation">
+    <button type="button" class="bottom-nav-item active" data-page="setup"><span>♟</span><small>Play</small></button>
+    <button type="button" class="bottom-nav-item" data-page="stats"><span>▥</span><small>Stats</small></button>
+    <button type="button" class="bottom-nav-item" data-page="howto"><span>▤</span><small>How to Play</small></button>
+    <button type="button" class="bottom-nav-item" data-page="more"><span>•••</span><small>More</small></button>
+  </nav>
 </div>
 <footer>
   <span>Center · Nine Men's Morris &amp; 12-Goti Corner Cross · Progress saved locally.</span>
@@ -2800,6 +2910,7 @@ function render() {
   const cornerEl = $('cornerLines');
   if (cornerEl) cornerEl.style.display = isCornerVariant ? '' : 'none';
   if ($('variantBadge')) $('variantBadge').textContent = isCornerVariant ? 'Corner Cross' : 'Classic Center';
+  if ($('gameSubtitle')) $('gameSubtitle').textContent = (isCornerVariant ? 'Corner Cross' : 'Classic Center') + ' · ' + (appSettings.mode === 'computer' ? 'Play vs AI' : '2 Players');
   renderUsedMillHighlights();
   renderMillHighlights();
   renderLastMoveOverlay();
@@ -3156,18 +3267,22 @@ function restartMatch() {
 let currentPage = 'setup';
 
 function showPage(page) {
-  currentPage = (page === 'play' || page === 'personalize') ? page : 'setup';
-  $('setupPage').classList.toggle('hidden', currentPage !== 'setup');
-  if ($('personalizePage')) $('personalizePage').classList.toggle('hidden', currentPage !== 'personalize');
-  $('playPage').classList.toggle('hidden', currentPage !== 'play');
-  if ($('lobbyTabs')) $('lobbyTabs').classList.toggle('hidden', currentPage === 'play');
+  const allowed = ['setup','play','personalize','stats','howto','more'];
+  currentPage = allowed.includes(page) ? page : 'setup';
+  ['setupPage','personalizePage','playPage','statsPage','howToPage','morePage'].forEach((id,index) => {
+    const key = ['setup','personalize','play','stats','howto','more'][index];
+    if ($(id)) $(id).classList.toggle('hidden', currentPage !== key);
+  });
+  if ($('lobbyTabs')) $('lobbyTabs').classList.toggle('hidden', !['setup','personalize'].includes(currentPage));
+  const brandHeader = document.querySelector('.brand-header');
+  if (brandHeader) brandHeader.classList.toggle('hidden', currentPage === 'play');
+  if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play' || currentPage === 'personalize');
   if ($('tabSetupBtn')) $('tabSetupBtn').classList.toggle('active', currentPage === 'setup');
   if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').classList.toggle('active', currentPage === 'personalize');
+  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === currentPage));
   const canResume = Boolean(state && state.moveCount > 0 && !state.winner);
-  $('resumeGameBtn').style.display = canResume ? 'block' : 'none';
-  if (typeof window.scrollTo === 'function') {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
+  if ($('resumeGameBtn')) $('resumeGameBtn').style.display = canResume ? 'block' : 'none';
+  if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 function startNewConfiguredGame() {
@@ -3350,6 +3465,18 @@ function toggleMute() {
 }
 
 function bindEvents() {
+  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+  if ($('morePersonaliseBtn')) $('morePersonaliseBtn').addEventListener('click', () => showPage('personalize'));
+  if ($('moreSetupBtn')) $('moreSetupBtn').addEventListener('click', () => showPage('setup'));
+  if ($('gameBackBtn')) $('gameBackBtn').addEventListener('click', () => showPage('setup'));
+  if ($('gameMoreBtn')) $('gameMoreBtn').addEventListener('click', () => {
+    const panel = $('moreActionsPanel');
+    if (panel) { panel.open = !panel.open; panel.scrollIntoView({behavior:'smooth',block:'nearest'}); }
+  });
+  if ($('moreActionsBtn')) $('moreActionsBtn').addEventListener('click', () => {
+    const panel = $('moreActionsPanel');
+    if (panel) { panel.open = !panel.open; $('moreActionsBtn').setAttribute('aria-expanded', String(panel.open)); }
+  });
   $('startGameBtn').addEventListener('click', startNewConfiguredGame);
   $('resumeGameBtn').addEventListener('click', resumeExistingGame);
   if ($('tabSetupBtn')) $('tabSetupBtn').addEventListener('click', () => showPage('setup'));
