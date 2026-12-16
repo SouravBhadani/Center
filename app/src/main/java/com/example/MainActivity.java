@@ -15,6 +15,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.JavascriptInterface;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 import androidx.activity.ComponentActivity;
@@ -114,6 +115,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     webView.addJavascriptInterface(new GameStorageBridge(this), BRIDGE_NAME);
+    webView.addJavascriptInterface(new BuildInfoBridge(), "CenterBuild");
 
     webView.setWebChromeClient(new WebChromeClient());
     webView.setWebViewClient(
@@ -147,6 +149,14 @@ public class MainActivity extends ComponentActivity {
             return true;
           }
         });
+  }
+
+  /** Exposes build type so developer-only HTML tools never appear in release APKs. */
+  private static final class BuildInfoBridge {
+    @JavascriptInterface
+    public boolean isDebugBuild() {
+      return BuildConfig.DEBUG;
+    }
   }
 
   private void initializeBannerAds() {
