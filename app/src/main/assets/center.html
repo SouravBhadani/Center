@@ -1348,10 +1348,11 @@ button.primary{background:linear-gradient(105deg,#43b4f5,#ed70ad);box-shadow:0 5
 .utility-hero h2{margin:0 0 4px;font-size:22px}
 .utility-hero p{margin:0;color:var(--muted);font-size:12px}
 .bottom-navigation{
-  position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  margin:10px 0 0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));
-  border:1px solid #e6e9f7;border-radius:20px;background:rgba(255,255,255,.96);
-  box-shadow:0 -3px 15px rgba(52,83,137,.07);backdrop-filter:blur(14px);
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:100;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  width:min(520px,calc(100vw - 28px));margin:0;padding:7px 6px;
+  border:1px solid #e6e9f7;border-radius:20px;background:rgba(255,255,255,.97);
+  box-shadow:0 6px 22px rgba(52,83,137,.14);backdrop-filter:blur(14px);
 }
 .bottom-navigation.hidden{display:none}
 .bottom-nav-item{
@@ -1386,6 +1387,17 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
   .name-field input{font-size:11px}
 }
 
+
+/* Mobile setup controls: keep mode and difficulty choices on clean, full-width rows. */
+@media(max-width:760px){
+  .setup-top{display:grid;grid-template-columns:minmax(0,1fr);align-items:stretch;gap:10px}
+  .setup-top>.segmented{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;min-width:0}
+  .setup-top>.diff-row{display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;width:100%;gap:6px}
+  .setup-top>.diff-row .segmented{display:contents}
+  .setup-top>.diff-row button{min-width:0;padding:7px 5px;font-size:12px}
+  .setup-top>.diff-row .diff-label{white-space:nowrap}
+}
+
 </style>
 </head>
 <body>
@@ -1404,11 +1416,6 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 </header>
 
 <div class="shell">
-  <nav id="lobbyTabs" class="page-tabs" aria-label="Match setup sections">
-    <button id="tabSetupBtn" type="button" class="page-tab active">⚙ Match Setup</button>
-    <button id="tabPersonalizeBtn" type="button" class="page-tab">✧ Personalise</button>
-  </nav>
-
   <!-- Page 1: Match Setup & Rules -->
   <section id="setupPage" class="page">
     <section class="card setup-card">
@@ -1801,7 +1808,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 </div>
 <footer>
   <span>Center · Nine Men's Morris &amp; 12-Goti Corner Cross · Progress saved locally.</span>
-  <button id="runSelfTestsBtn" type="button" class="small-btn">Run Browser Tests</button>
+  <button id="runSelfTestsBtn" type="button" class="small-btn" hidden>Run Browser Tests</button>
 </footer>
 
 <section id="testPanel" class="card test-panel hidden" aria-live="polite">
@@ -3273,13 +3280,11 @@ function showPage(page) {
     const key = ['setup','personalize','play','stats','howto','more'][index];
     if ($(id)) $(id).classList.toggle('hidden', currentPage !== key);
   });
-  if ($('lobbyTabs')) $('lobbyTabs').classList.toggle('hidden', !['setup','personalize'].includes(currentPage));
   const brandHeader = document.querySelector('.brand-header');
   if (brandHeader) brandHeader.classList.toggle('hidden', currentPage === 'play');
-  if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play' || currentPage === 'personalize');
-  if ($('tabSetupBtn')) $('tabSetupBtn').classList.toggle('active', currentPage === 'setup');
-  if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').classList.toggle('active', currentPage === 'personalize');
-  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === currentPage));
+  if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play');
+  const navPage = currentPage === 'personalize' ? 'more' : currentPage;
+  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === navPage));
   const canResume = Boolean(state && state.moveCount > 0 && !state.winner);
   if ($('resumeGameBtn')) $('resumeGameBtn').style.display = canResume ? 'block' : 'none';
   if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -3479,8 +3484,6 @@ function bindEvents() {
   });
   $('startGameBtn').addEventListener('click', startNewConfiguredGame);
   $('resumeGameBtn').addEventListener('click', resumeExistingGame);
-  if ($('tabSetupBtn')) $('tabSetupBtn').addEventListener('click', () => showPage('setup'));
-  if ($('tabPersonalizeBtn')) $('tabPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
   if ($('openPersonalizeBtn')) $('openPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
   if ($('backToSetupBtn')) $('backToSetupBtn').addEventListener('click', () => showPage('setup'));
   if ($('personalizeStartBtn')) $('personalizeStartBtn').addEventListener('click', startNewConfiguredGame);
@@ -3970,9 +3973,11 @@ function runBuiltInTests() {
       newGame();
       assert(!$('setupPage').classList.contains('hidden'), 'setupPage should start visible');
       assert($('personalizePage').classList.contains('hidden'), 'personalizePage should start hidden');
-      $('tabPersonalizeBtn').click();
-      assert($('setupPage').classList.contains('hidden'), 'setupPage should hide when Personalise tab active');
-      assert(!$('personalizePage').classList.contains('hidden'), 'personalizePage should show when selected');
+      $('morePage').classList.remove('hidden');
+      showPage('more');
+      $('morePersonaliseBtn').click();
+      assert($('setupPage').classList.contains('hidden'), 'setupPage should hide when Personalise is opened from More');
+      assert(!$('personalizePage').classList.contains('hidden'), 'personalizePage should show from More');
       $('backToSetupBtn').click();
       assert(!$('setupPage').classList.contains('hidden'), 'Back to Setup should return to setupPage');
       assert($('personalizePage').classList.contains('hidden'), 'personalizePage should hide on Back');
