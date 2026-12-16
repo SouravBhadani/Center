@@ -1348,10 +1348,11 @@ button.primary{background:linear-gradient(105deg,#43b4f5,#ed70ad);box-shadow:0 5
 .utility-hero h2{margin:0 0 4px;font-size:22px}
 .utility-hero p{margin:0;color:var(--muted);font-size:12px}
 .bottom-navigation{
-  position:sticky;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;
-  margin:10px 0 0;padding:7px 6px calc(7px + env(safe-area-inset-bottom));
-  border:1px solid #e6e9f7;border-radius:20px;background:rgba(255,255,255,.96);
-  box-shadow:0 -3px 15px rgba(52,83,137,.07);backdrop-filter:blur(14px);
+  position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);
+  z-index:100;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;
+  width:min(520px,calc(100vw - 28px));margin:0;padding:7px 6px;
+  border:1px solid #e6e9f7;border-radius:20px;background:rgba(255,255,255,.97);
+  box-shadow:0 6px 22px rgba(52,83,137,.14);backdrop-filter:blur(14px);
 }
 .bottom-navigation.hidden{display:none}
 .bottom-nav-item{
@@ -3281,8 +3282,9 @@ function showPage(page) {
   });
   const brandHeader = document.querySelector('.brand-header');
   if (brandHeader) brandHeader.classList.toggle('hidden', currentPage === 'play');
-  if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play' || currentPage === 'personalize');
-  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === currentPage));
+  if ($('bottomNavigation')) $('bottomNavigation').classList.toggle('hidden', currentPage === 'play');
+  const navPage = currentPage === 'personalize' ? 'more' : currentPage;
+  document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.classList.toggle('active', btn.dataset.page === navPage));
   const canResume = Boolean(state && state.moveCount > 0 && !state.winner);
   if ($('resumeGameBtn')) $('resumeGameBtn').style.display = canResume ? 'block' : 'none';
   if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
