@@ -1362,7 +1362,20 @@ button.primary{background:linear-gradient(105deg,#43b4f5,#ed70ad);box-shadow:0 5
 .bottom-nav-item span{font-size:18px;line-height:1.1}
 .bottom-nav-item small{font-size:9.5px;font-weight:700}
 .bottom-nav-item.active{background:linear-gradient(145deg,#fce6f2,#eaf4ff);color:#9a3d73}
-.more-page-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.more-personalise-card{padding:18px}
+.more-personalise-btn{width:100%;min-height:54px;border-radius:999px;font-size:15px}
+.game-header-spacer{width:38px;min-width:38px}
+.controls-secondary{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:760px){
+  #playPage{padding-bottom:24px}
+  #playPage .board-card{padding:10px}
+  #playPage .board-wrap{max-width:min(84vw,360px);padding:6px}
+  #playPage .board-status{margin:6px auto;padding:7px 12px;font-size:11px}
+  #playPage .controls{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:7px}
+  #playPage .controls-secondary{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px}
+  #playPage .controls button,#playPage .controls-secondary button{min-height:40px;padding:6px 4px;font-size:11px}
+  #playPage .side>section:nth-child(2){display:none}
+}
 .game-header{
   display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 2px 10px;
   text-align:center;color:#1b3159;
@@ -1454,7 +1467,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
             </span>
             <span class="variant-info">
               <span class="variant-title">Classic Center</span>
-              <span class="variant-desc">Center lines · 9 gotis · 16 mills</span>
+              <span class="variant-desc">Center lines · 9 pieces · 16 mills</span>
             </span>
           </button>
           <button id="variantCornerBtn" type="button" class="variant-card" data-variant="corner_cross">
@@ -1471,7 +1484,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
             </span>
             <span class="variant-info">
               <span class="variant-title">Corner Cross</span>
-              <span class="variant-desc">Corners + center · 12 gotis · 20 mills</span>
+              <span class="variant-desc">Corners + center · 12 pieces · 20 mills</span>
             </span>
           </button>
         </div>
@@ -1502,10 +1515,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
         <span class="advanced-rules-chevron" aria-hidden="true">⌄</span>
       </summary>
       <div class="advanced-rules-content">
-        <div class="advanced-rules-actions">
-          <span class="sub">Customise this match</span>
-          <button id="openPersonalizeBtn" type="button" class="small-btn">🎨 Personalise</button>
-        </div>
+        
       <div class="settings">
         <label>One-Time Mill Lines
           <select id="millRule">
@@ -1550,11 +1560,11 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
     <section class="card">
       <div class="setup-hero">
         <h2>Personalise Appearance &amp; Audio</h2>
-        <p>Customise goti colours, background gradients, board surface &amp; sound effects.</p>
+        <p>Customise piece colours, background gradients, board surface &amp; sound effects.</p>
       </div>
       <div class="settings">
         <div>
-          <label>Player 1 goti colour<input id="color1" type="color" value="#ec749b"></label>
+          <label>Player 1 piece colour<input id="color1" type="color" value="#ec749b"></label>
           <div class="swatches" data-target="color1">
             <button type="button" class="swatch" data-color="#ec749b" style="background:#ec749b" aria-label="Baby Pink"></button>
             <button type="button" class="swatch" data-color="#e56b55" style="background:#e56b55" aria-label="Coral"></button>
@@ -1563,7 +1573,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
           </div>
         </div>
         <div>
-          <label>Player 2 goti colour<input id="color2" type="color" value="#4aa3e8"></label>
+          <label>Player 2 piece colour<input id="color2" type="color" value="#4aa3e8"></label>
           <div class="swatches" data-target="color2">
             <button type="button" class="swatch" data-color="#4aa3e8" style="background:#4aa3e8" aria-label="Sky Blue"></button>
             <button type="button" class="swatch" data-color="#3eb489" style="background:#3eb489" aria-label="Mint"></button>
@@ -1650,11 +1660,11 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
     <div class="game-header">
       <button id="gameBackBtn" type="button" aria-label="Back to setup">←</button>
       <div class="game-brand"><strong>Center</strong><small id="gameSubtitle">Classic Center · 2 Players</small></div>
-      <button id="gameMoreBtn" type="button" aria-label="Open more match controls">⚙</button>
+      <span class="game-header-spacer" aria-hidden="true"></span>
     </div>
     <main class="app">
       <section class="card board-card">
-        <div class="status board-status" id="status" aria-live="polite">Player 1: place a goti on an empty point.</div>
+        <div class="status board-status" id="status" aria-live="polite">Player 1: place a piece on an empty point.</div>
         <div id="turnTimerTrack" class="turn-timer-track hidden" aria-hidden="true">
           <div id="turnTimerFill" class="turn-timer-fill"></div>
         </div>
@@ -1680,21 +1690,14 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
         <div class="controls">
           <button id="undo" type="button" disabled>↶ Undo</button>
           <button id="hint" type="button" class="pink-tint">♙ Hint</button>
-          <button id="moreActionsBtn" type="button" aria-expanded="false" aria-controls="moreActionsPanel">••• More</button>
+          <button id="redo" type="button" disabled>↷ Redo</button>
         </div>
         <div class="controls-secondary">
           <button id="restartMatch" type="button">↻ Restart</button>
           <button id="restart" type="button" class="primary">＋ New Game</button>
           <button id="openTurnStatsBtn" type="button" class="small-btn">▥ Turn Stats</button>
+          <button id="toggleUsedMillsBtn" type="button" class="small-btn">✦ Used Mills OFF</button>
         </div>
-        <details id="moreActionsPanel" class="more-actions-panel">
-          <summary>More match controls</summary>
-          <div class="more-actions-grid">
-            <button id="redo" type="button" disabled>↷ Redo</button>
-            <button id="toggleUsedMillsBtn" type="button" class="small-btn">✦ Used Mills OFF</button>
-          </div>
-          <div class="shortcut-bar">Shortcuts: <b>Z</b> Undo · <b>Y</b> Redo · <b>H</b> Hint · <b>M</b> Mute · <b>R</b> Restart · <b>N</b> New Game</div>
-        </details>
       </section>
 
       <aside class="side">
@@ -1782,21 +1785,16 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
       <section class="card">
         <h2>How to play</h2>
         <ol class="help">
-          <li>Each player has <b>9 gotis</b> (Classic Center) or <b>12 gotis</b> (Corner Cross). Take turns placing them on the 24 points.</li>
-          <li>Make a straight line of 3 along any board line (including corner diagonals in Corner Cross) to form a <b>mill</b> and capture one opponent goti.</li>
-          <li>After placing all pieces, move one goti along any connected line (including corner diagonals in Corner Cross) to an empty point.</li>
+          <li>Each player has <b>9 pieces</b> (Classic Center) or <b>12 pieces</b> (Corner Cross). Take turns placing them on the 24 points.</li>
+          <li>Make a straight line of 3 along any board line (including corner diagonals in Corner Cross) to form a <b>mill</b> and capture one opponent piece.</li>
+          <li>After placing all pieces, move one piece along any connected line (including corner diagonals in Corner Cross) to an empty point.</li>
           <li>Win by leaving your opponent with fewer than 3 gotis or no legal move.</li>
         </ol>
       </section>
   </section>
   <section id="morePage" class="page utility-page hidden">
-    <section class="card utility-hero">
-      <h2>More</h2>
-      <p>Personalise your board and adjust your match preferences.</p>
-      <div class="more-page-actions">
-        <button id="morePersonaliseBtn" type="button">🎨 Personalise</button>
-        <button id="moreSetupBtn" type="button">⚙ Match Setup</button>
-      </div>
+    <section class="card utility-hero more-personalise-card">
+      <button id="morePersonaliseBtn" type="button" class="primary more-personalise-btn">🎨 Personalise</button>
     </section>
   </section>
   <nav id="bottomNavigation" class="bottom-navigation" aria-label="Main navigation">
@@ -1828,7 +1826,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
     <div class="celebration-stats">
       <div class="celebration-stat"><strong id="celMoves">0</strong><span>Moves</span></div>
       <div class="celebration-stat"><strong id="celTime">00:00</strong><span>Time</span></div>
-      <div class="celebration-stat"><strong id="celGotis">0</strong><span>Gotis Left</span></div>
+      <div class="celebration-stat"><strong id="celGotis">0</strong><span>Pieces Left</span></div>
     </div>
     <div class="celebration-actions">
       <button id="celInspectBtn" type="button">Inspect Board</button>
@@ -2196,7 +2194,7 @@ function fresh() {
     moveLog: [],
     scored: false,
     variant: appSettings.variant || 'classic',
-    message: `${p1}: place a goti on an empty point.`
+    message: `${p1}: place a piece on an empty point.`
   };
 }
 
@@ -2577,7 +2575,7 @@ function afterAction(i, actionSummary) {
     if (limit > 0) {
       state.turnRemainingSec = Math.max(state.turnRemainingSec || 0, Math.min(limit, 8));
     }
-    state.message = `Mill! ${getPlayerName(player)}, capture an opponent goti.`;
+    state.message = `Mill! ${getPlayerName(player)}, capture an opponent piece.`;
     pushLog(player, `${actionSummary} · Mill!`);
     Sound.playMill();
     Storage.vibrate(55);
@@ -3472,16 +3470,7 @@ function toggleMute() {
 function bindEvents() {
   document.querySelectorAll('.bottom-nav-item').forEach(btn => btn.addEventListener('click', () => showPage(btn.dataset.page)));
   if ($('morePersonaliseBtn')) $('morePersonaliseBtn').addEventListener('click', () => showPage('personalize'));
-  if ($('moreSetupBtn')) $('moreSetupBtn').addEventListener('click', () => showPage('setup'));
   if ($('gameBackBtn')) $('gameBackBtn').addEventListener('click', () => showPage('setup'));
-  if ($('gameMoreBtn')) $('gameMoreBtn').addEventListener('click', () => {
-    const panel = $('moreActionsPanel');
-    if (panel) { panel.open = !panel.open; panel.scrollIntoView({behavior:'smooth',block:'nearest'}); }
-  });
-  if ($('moreActionsBtn')) $('moreActionsBtn').addEventListener('click', () => {
-    const panel = $('moreActionsPanel');
-    if (panel) { panel.open = !panel.open; $('moreActionsBtn').setAttribute('aria-expanded', String(panel.open)); }
-  });
   $('startGameBtn').addEventListener('click', startNewConfiguredGame);
   $('resumeGameBtn').addEventListener('click', resumeExistingGame);
   if ($('openPersonalizeBtn')) $('openPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
@@ -3788,20 +3777,20 @@ function runBuiltInTests() {
       assert(!$('playPage').classList.contains('hidden'), 'playPage should show on Start');
     });
 
-    test('Classic Center gives 9 gotis and rejects diagonal [0,8,16]', () => {
+    test('Classic Center gives 9 pieces and rejects diagonal [0,8,16]', () => {
       setMode('local');
       setVariant('classic');
       startNewConfiguredGame();
-      assert($('left1').textContent === '9 to place', 'Classic should start with 9 gotis');
+      assert($('left1').textContent === '9 to place', 'Classic should start with 9 pieces');
       clickPoint(0); clickPoint(2); clickPoint(8); clickPoint(3); clickPoint(16);
       assert(!state.capture, 'Classic must not form diagonal mill [0,8,16]');
     });
 
-    test('Corner Cross gives 12 gotis and forms diagonal mill [0,8,16]', () => {
+    test('Corner Cross gives 12 pieces and forms diagonal mill [0,8,16]', () => {
       setMode('local');
       setVariant('corner_cross');
       startNewConfiguredGame();
-      assert($('left1').textContent === '12 to place', 'Corner Cross should start with 12 gotis');
+      assert($('left1').textContent === '12 to place', 'Corner Cross should start with 12 pieces');
       clickPoint(0); clickPoint(2); clickPoint(8); clickPoint(3); clickPoint(16);
       assert(state.capture === true && state.turn === 1, 'Corner Cross must form diagonal mill [0,8,16]');
       clickPoint(2); // capture opponent piece at 2
