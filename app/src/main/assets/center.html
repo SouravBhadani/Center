@@ -1788,7 +1788,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
           <li>Each player has <b>9 pieces</b> (Classic Center) or <b>12 pieces</b> (Corner Cross). Take turns placing them on the 24 points.</li>
           <li>Make a straight line of 3 along any board line (including corner diagonals in Corner Cross) to form a <b>mill</b> and capture one opponent piece.</li>
           <li>After placing all pieces, move one piece along any connected line (including corner diagonals in Corner Cross) to an empty point.</li>
-          <li>Win by leaving your opponent with fewer than 3 gotis or no legal move.</li>
+          <li>Win by leaving your opponent with fewer than 3 pieces or no legal move.</li>
         </ol>
       </section>
   </section>
@@ -1805,7 +1805,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
   </nav>
 </div>
 <footer>
-  <span>Center · Nine Men's Morris &amp; 12-Goti Corner Cross · Progress saved locally.</span>
+  <span>Center · Nine Men's Morris &amp; 12-Piece Corner Cross · Progress saved locally.</span>
   <button id="runSelfTestsBtn" type="button" class="small-btn" hidden>Run Browser Tests</button>
 </footer>
 
@@ -2549,7 +2549,7 @@ function endTurn(next) {
   } else if (placementComplete && (count(state, next) < 3 || legalMoves(state, next).length === 0)) {
     const winPlayer = next === 1 ? 2 : 1;
     const reason = count(state, next) < 3
-      ? `${getPlayerName(next)} has fewer than 3 gotis left`
+      ? `${getPlayerName(next)} has fewer than 3 pieces left`
       : `${getPlayerName(next)} has no legal moves remaining`;
     triggerWinCelebration(winPlayer, reason);
   } else {
@@ -2618,7 +2618,7 @@ function clickPoint(i) {
     Storage.vibrate(38);
     const totalGotis = getPiecesPerPlayer(state);
     if (state.placed[0] === totalGotis && state.placed[1] === totalGotis && count(state, enemy) < 3) {
-      triggerWinCelebration(capturer, `${getPlayerName(enemy)} has fewer than 3 gotis left`);
+      triggerWinCelebration(capturer, `${getPlayerName(enemy)} has fewer than 3 pieces left`);
     } else {
       endTurn(enemy);
     }
@@ -3330,7 +3330,7 @@ function hint() {
   }) || moves[0];
   state.selected = from;
   render();
-  $('status').textContent = `Hint: move goti ${from + 1} to point ${to + 1}.`;
+  $('status').textContent = `Hint: move piece ${from + 1} to point ${to + 1}.`;
 }
 
 function lineWouldForm(board, i, p) {
@@ -3473,7 +3473,6 @@ function bindEvents() {
   if ($('gameBackBtn')) $('gameBackBtn').addEventListener('click', () => showPage('setup'));
   $('startGameBtn').addEventListener('click', startNewConfiguredGame);
   $('resumeGameBtn').addEventListener('click', resumeExistingGame);
-  if ($('openPersonalizeBtn')) $('openPersonalizeBtn').addEventListener('click', () => showPage('personalize'));
   if ($('backToSetupBtn')) $('backToSetupBtn').addEventListener('click', () => showPage('setup'));
   if ($('personalizeStartBtn')) $('personalizeStartBtn').addEventListener('click', startNewConfiguredGame);
   if ($('openTurnStatsBtn')) $('openTurnStatsBtn').addEventListener('click', openTurnStatsModal);
@@ -3811,7 +3810,7 @@ function runBuiltInTests() {
       assert(state.b[0] === 0 && state.b[8] === 1, 'Corner diagonal move 0->8 failed');
     });
 
-    test('No free-flow / flying rule even when player has 3 gotis left', () => {
+    test('No free-flow / flying rule even when player has 3 pieces left', () => {
       setMode('local');
       setVariant('classic');
       state = fresh();
@@ -3820,7 +3819,7 @@ function runBuiltInTests() {
       render();
       clickPoint(0);
       clickPoint(4); // far empty corner must be rejected
-      assert(state.b[0] === 1 && state.b[4] === 0, 'Flying with 3 gotis must be disabled');
+      assert(state.b[0] === 1 && state.b[4] === 0, 'Flying with 3 pieces must be disabled');
       clickPoint(1); // adjacent move allowed
       assert(state.b[0] === 0 && state.b[1] === 1, 'Adjacent move with 3 gotis should succeed');
     });
@@ -3962,6 +3961,10 @@ function runBuiltInTests() {
       newGame();
       assert(!$('setupPage').classList.contains('hidden'), 'setupPage should start visible');
       assert($('personalizePage').classList.contains('hidden'), 'personalizePage should start hidden');
+      assert(!$('setupPage').querySelector('#openPersonalizeBtn'), 'Setup must not contain a Personalise shortcut');
+      assert(!$('morePage').querySelector('#moreSetupBtn'), 'More must not contain a Match Setup shortcut');
+      assert(!$('playPage').querySelector('#gameMoreBtn') && !$('playPage').querySelector('#moreActionsBtn'), 'Gameplay must not contain a redundant More button');
+      assert($('morePage').querySelectorAll('button').length === 1, 'More must contain only the Personalise option');
       $('morePage').classList.remove('hidden');
       showPage('more');
       $('morePersonaliseBtn').click();
@@ -3972,13 +3975,13 @@ function runBuiltInTests() {
       assert($('personalizePage').classList.contains('hidden'), 'personalizePage should hide on Back');
     });
 
-    test('Spring drop-in animation class applies to newly placed gotis', () => {
+    test('Spring drop-in animation class applies to newly placed pieces', () => {
       setMode('local');
       setVariant('classic');
       startNewConfiguredGame();
       clickPoint(0);
       const springs = document.querySelectorAll('#pieces .goti-spring.goti-drop-in');
-      assert(springs.length === 1, `Expected 1 newly placed goti with goti-drop-in, found ${springs.length}`);
+      assert(springs.length === 1, `Expected 1 newly placed piece with goti-drop-in, found ${springs.length}`);
       clickPoint(1); // place second piece; only newly placed point gets goti-drop-in on render
       assert(document.querySelectorAll('#pieces .goti-spring').length === 2, 'Expected 2 rendered pieces');
     });
