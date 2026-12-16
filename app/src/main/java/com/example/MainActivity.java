@@ -4,12 +4,10 @@ import android.annotation.SuppressLint;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
-import android.util.DisplayMetrics;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.Gravity;
 import android.view.ViewParent;
-import android.view.WindowMetrics;
 import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebChromeClient;
 import android.webkit.WebResourceRequest;
@@ -221,6 +219,9 @@ public class MainActivity extends ComponentActivity {
     if (gameWebView != null) {
       gameWebView.onResume();
     }
+    if (adView != null) {
+      adView.resume();
+    }
   }
 
   @Override
@@ -232,14 +233,6 @@ public class MainActivity extends ComponentActivity {
       adView.pause();
     }
     super.onPause();
-  }
-
-  @Override
-  protected void onStart() {
-    super.onStart();
-    if (adView != null) {
-      adView.resume();
-    }
   }
 
   @Override
