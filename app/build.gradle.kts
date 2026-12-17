@@ -39,6 +39,7 @@ android {
 
   buildTypes {
     release {
+      buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"ca-app-pub-8111639853717428/6063097344\"")
       isMinifyEnabled = false
       isShrinkResources = false
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
@@ -47,9 +48,14 @@ android {
       signingConfig = signingConfigs.getByName("release")
     }
     debug {
-      // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
-      // AI Studio.
-      signingConfig = signingConfigs.getByName("debugConfig")
+      buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"ca-app-pub-3940256099942544/9214589741\"")
+      // AI Studio supplies debug.keystore; CI uses Gradle's generated default debug key.
+      signingConfig =
+        if (file("${rootDir}/debug.keystore").exists()) {
+          signingConfigs.getByName("debugConfig")
+        } else {
+          signingConfigs.getByName("debug")
+        }
     }
   }
   compileOptions {
@@ -120,6 +126,7 @@ dependencies {
   // implementation(libs.moshi.kotlin)
   // implementation(libs.okhttp)
   implementation(libs.play.services.ads)
+  implementation("com.google.android.ump:user-messaging-platform:4.0.0")
   // implementation(libs.play.services.location)
   // implementation(libs.retrofit)
   // testImplementation(libs.androidx.compose.ui.test.junit4)

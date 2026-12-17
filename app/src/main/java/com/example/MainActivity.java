@@ -31,18 +31,21 @@ import com.google.android.gms.ads.AdSize;
 import com.google.android.gms.ads.AdView;
 import com.google.android.gms.ads.LoadAdError;
 import com.google.android.gms.ads.MobileAds;
+import com.google.android.ump.ConsentInformation;
+import com.google.android.ump.ConsentRequestParameters;
+import com.google.android.ump.UserMessagingPlatform;
 
 public class MainActivity extends ComponentActivity {
 
   private static final String GAME_ASSET_URL = "file:///android_asset/center.html";
   private static final String BRIDGE_NAME = "AndroidBridge";
   private static final int PEARL_BG_COLOR = Color.parseColor("#F4F8FD");
-  private static final String PRODUCTION_BANNER_ID = "ca-app-pub-8111639853717428/6063097344";
-  private static final String TEST_BANNER_ID = "ca-app-pub-3940256099942544/9214589741";
 
   private WebView gameWebView;
   private FrameLayout adContainer;
   private AdView adView;
+  private ConsentInformation consentInformation;
+  private boolean adsInitializationStarted = false;
 
   @SuppressLint("SetJavaScriptEnabled")
   @Override
@@ -67,7 +70,7 @@ public class MainActivity extends ComponentActivity {
         });
 
     configureWebView(gameWebView);
-    initializeBannerAds();
+    initializeConsentAndAds();
 
     if (savedInstanceState != null) {
       gameWebView.restoreState(savedInstanceState);
@@ -111,22 +114,29 @@ public class MainActivity extends ComponentActivity {
     settings.setDisplayZoomControls(false);
     settings.setCacheMode(WebSettings.LOAD_DEFAULT);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      settings.setSafeBrowsingEnabled(false);
+      settings.setSafeBrowsingEnabled(true);
     }
 
     webView.addJavascriptInterface(new GameStorageBridge(this), BRIDGE_NAME);
     webView.addJavascriptInterface(new BuildInfoBridge(), "CenterBuild");
+    webView.addJavascriptInterface(new PrivacyBridge(), "CenterPrivacy");
 
     webView.setWebChromeClient(new WebChromeClient());
     webView.setWebViewClient(
         new WebViewClient() {
+          @Override
+          public void onPageFinished(WebView view, String url) {
+            super.onPageFinished(view, url);
+            updatePrivacyOptionsEntryPoint();
+          }
+
           @Override
           public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
             String url = request.getUrl() != null ? request.getUrl().toString() : "";
             if (GAME_ASSET_URL.equals(url)) {
               return false;
             }
-            if (url.startsWith("https://games.skyr.space/")) {
+            if (url.startsWith("https://center.games.skyr.space/") || url.startsWith("https://games.skyr.space/")) {
               MainActivity.this.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             }
             return true;
@@ -159,17 +169,59 @@ public class MainActivity extends ComponentActivity {
     }
   }
 
-  private void initializeBannerAds() {
-    if (adContainer == null) {
-      return;
-    }
+  private void initializeConsentAndAds() {
+    consentInformation = UserMessagingPlatform.getConsentInformation(this);
+    ConsentRequestParameters parameters = new ConsentRequestParameters.Builder().build();
+    consentInformation.requestConsentInfoUpdate(
+        this,
+        parameters,
+        () -> UserMessagingPlatform.loadAndShowConsentFormIfRequired(
+            this,
+            formError -> {
+              updatePrivacyOptionsEntryPoint();
+              if (consentInformation.canRequestAds()) initializeMobileAds();
+            }),
+        requestError -> {
+          updatePrivacyOptionsEntryPoint();
+          if (consentInformation.canRequestAds()) initializeMobileAds();
+        });
+  }
 
-    // Initialise Google Mobile Ads off the main thread, then request a banner.
+  private void initializeMobileAds() {
+    if (adContainer == null || adsInitializationStarted) return;
+    adsInitializationStarted = true;
     new Thread(
         () -> MobileAds.initialize(
             getApplicationContext(),
             initializationStatus -> runOnUiThread(() -> loadAdMobBanner())))
         .start();
+  }
+
+  private void updatePrivacyOptionsEntryPoint() {
+    if (gameWebView == null) return;
+    gameWebView.post(() -> gameWebView.evaluateJavascript(
+        "(function(){var b=document.getElementById('privacyOptionsBtn');if(b&&window.CenterPrivacy){b.hidden=!window.CenterPrivacy.isPrivacyOptionsRequired();}})();",
+        null));
+  }
+
+  private final class PrivacyBridge {
+    @JavascriptInterface
+    public boolean isPrivacyOptionsRequired() {
+      return consentInformation != null
+          && consentInformation.getPrivacyOptionsRequirementStatus()
+              == ConsentInformation.PrivacyOptionsRequirementStatus.REQUIRED;
+    }
+
+    @JavascriptInterface
+    public void showPrivacyOptions() {
+      runOnUiThread(() -> {
+        if (consentInformation != null && !isFinishing() && !isDestroyed()) {
+          UserMessagingPlatform.showPrivacyOptionsForm(
+              MainActivity.this,
+              formError -> updatePrivacyOptionsEntryPoint());
+        }
+      });
+    }
   }
 
   private void loadAdMobBanner() {
@@ -178,7 +230,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     adView = new AdView(this);
-    adView.setAdUnitId(BuildConfig.DEBUG ? TEST_BANNER_ID : PRODUCTION_BANNER_ID);
+    adView.setAdUnitId(BuildConfig.ADMOB_BANNER_AD_UNIT_ID);
     adView.setBackgroundColor(PEARL_BG_COLOR);
     adView.setAdListener(
         new AdListener() {
@@ -267,6 +319,8 @@ public class MainActivity extends ComponentActivity {
     }
     if (gameWebView != null) {
       gameWebView.removeJavascriptInterface(BRIDGE_NAME);
+      gameWebView.removeJavascriptInterface("CenterBuild");
+      gameWebView.removeJavascriptInterface("CenterPrivacy");
       gameWebView.stopLoading();
       ViewParent parent = gameWebView.getParent();
       if (parent instanceof ViewGroup) {

@@ -1,6 +1,6 @@
 {
   "name": "Center",
-  "description": "Center — Nine Men's Morris traditional Indian strategy board game for two players or vs computer.",
+  "description": "Center is a strategy board game featuring classic Nine Men's Morris and 12-Piece Corner Cross. Play locally with another player or challenge the computer. Game progress and preferences are stored on your device.",
   "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+  "majorCapabilities": []
 }

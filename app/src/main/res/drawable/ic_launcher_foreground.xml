@@ -1,57 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-
-    <!-- Outer board square (safe zone 26..82) -->
-    <path
-        android:pathData="M28,28 H80 V80 H28 Z"
-        android:strokeWidth="3.5"
-        android:strokeColor="#FFD7AD68"
-        android:strokeLineJoin="round" />
-
-    <!-- Inner board square -->
-    <path
-        android:pathData="M42,42 H66 V66 H42 Z"
-        android:strokeWidth="3.2"
-        android:strokeColor="#FFF4E7D0"
-        android:strokeLineJoin="round" />
-
-    <!-- Connecting crosshairs -->
-    <path
-        android:pathData="M54,28 V42 M80,54 H66 M54,80 V66 M28,54 H42"
-        android:strokeWidth="3.2"
-        android:strokeColor="#FFD7AD68"
-        android:strokeLineCap="round" />
-
-    <!-- Crimson goti pieces (Player 1) -->
-    <path
-        android:fillColor="#FFB84232"
-        android:strokeWidth="1.6"
-        android:strokeColor="#FFF4E7D0"
-        android:pathData="M54,22 A6,6 0 1,0 54,34 A6,6 0 1,0 54,22 Z" />
-    <path
-        android:fillColor="#FFB84232"
-        android:strokeWidth="1.6"
-        android:strokeColor="#FFF4E7D0"
-        android:pathData="M28,48 A6,6 0 1,0 28,60 A6,6 0 1,0 28,48 Z" />
-
-    <!-- Cobalt goti pieces (Player 2) -->
-    <path
-        android:fillColor="#FF285F9D"
-        android:strokeWidth="1.6"
-        android:strokeColor="#FFF4E7D0"
-        android:pathData="M80,48 A6,6 0 1,0 80,60 A6,6 0 1,0 80,48 Z" />
-    <path
-        android:fillColor="#FF285F9D"
-        android:strokeWidth="1.6"
-        android:strokeColor="#FFF4E7D0"
-        android:pathData="M54,74 A6,6 0 1,0 54,86 A6,6 0 1,0 54,74 Z" />
-
-    <!-- Center brass hub -->
-    <path
-        android:fillColor="#FFD7AD68"
-        android:pathData="M54,50 A4,4 0 1,0 54,58 A4,4 0 1,0 54,50 Z" />
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+<path android:fillColor="#EC749B" android:pathData="M54,16 C43,27 43,40 54,51 C65,40 65,27 54,16 Z"/>
+<path android:fillColor="#56ACF0" android:pathData="M49,53 C35,39 22,39 13,46 C21,59 35,64 49,53 Z"/>
+<path android:fillColor="#EC749B" android:pathData="M59,53 C73,39 86,39 95,46 C87,59 73,64 59,53 Z"/>
+<path android:fillColor="#8DC7F2" android:pathData="M51,59 C38,58 27,64 23,76 C37,79 48,72 51,59 Z"/>
+<path android:fillColor="#F3A8C2" android:pathData="M57,59 C70,58 81,64 85,76 C71,79 60,72 57,59 Z"/>
+<path android:fillColor="#315F9C" android:pathData="M54,48 C50,53 50,59 54,64 C58,59 58,53 54,48 Z"/>
 </vector>

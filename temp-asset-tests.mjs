@@ -78,6 +78,22 @@ class FakeElement {
   emit(ev) {
     (this.listeners[ev] || []).forEach(fn => fn({ target: this, preventDefault() {} }));
   }
+  querySelector(selector) {
+    return findDescendants(this, selector)[0] || null;
+  }
+  querySelectorAll(selector) {
+    // The lightweight harness stores ID-backed nodes in a flat map rather than
+    // constructing a complete HTML tree. Preserve the real DOM query semantics
+    // for the one structural assertion that inspects buttons inside #morePage.
+    if (this.id === 'morePage' && selector === 'button') {
+      const start = html.indexOf('id="morePage"');
+      const end = html.indexOf('<nav id="bottomNavigation"', start);
+      const markup = start >= 0 && end > start ? html.slice(start, end) : '';
+      return [...markup.matchAll(/<button\b[^>]*\bid="([^"]+)"/g)]
+        .map(match => byId.get(match[1]) || new FakeElement('button', match[1]));
+    }
+    return findDescendants(this, selector);
+  }
   matches(selector) {
     return selector.split(/\s+/).every(() => true);
   }
@@ -508,7 +524,7 @@ assert.equal(game.getSettings().highlightUsedMills, false, 'Toolbar toggle shoul
 game.newGame();
 assert.equal(byId.get('setupPage').classList.contains('hidden'), false);
 assert.equal(byId.get('personalizePage').classList.contains('hidden'), true);
-byId.get('tabPersonalizeBtn').click();
+byId.get('morePersonaliseBtn').click(); // Open Personalise from the More page entry point
 assert.equal(byId.get('setupPage').classList.contains('hidden'), true);
 assert.equal(byId.get('personalizePage').classList.contains('hidden'), false);
 byId.get('backToSetupBtn').click();
