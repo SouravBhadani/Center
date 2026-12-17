@@ -14,8 +14,8 @@
 - Keep the Android application ID unchanged after the Play Console app record is created.
 
 ## Public policy URLs
-- Privacy: https://games.skyr.space/privacy-center.html
-- Terms: https://games.skyr.space/terms-center.html
+- Privacy: https://center.games.skyr.space/privacy-center.html
+- Terms: https://center.games.skyr.space/terms-center.html
 
 The policy pages are publisher-authored disclosures and must be checked against the final SDK configuration and actual target audience before publication. Update the support email references in both policy pages by adding the same support email shown in Play Console if a direct email address is required.
 
