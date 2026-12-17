@@ -74,6 +74,11 @@ header p{
   font-size:12.5px;
   font-weight:500;
 }
+.brand-lockup{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:7px;text-align:left}
+.brand-lockup svg{width:42px;height:38px;flex:0 0 42px}
+.brand-copy h1{margin:0;font-size:clamp(26px,6vw,42px)}
+.brand-copy p{margin:2px 0 0;font-size:12.5px}
+
 .shell{
   width:min(1080px,94vw);
   margin:10px auto 20px;
@@ -1203,8 +1208,16 @@ footer{
 <body>
 <header>
   <div class="eyebrow">Traditional Indian Strategy</div>
-  <h1>Center</h1>
-  <p>Nine Men's Morris &amp; Corner Cross</p>
+<div class="brand-lockup">
+    <svg viewBox="0 0 100 42" role="img" aria-label="Center logo">
+      <path d="M50 29C37 19 38 7 50 1C62 7 63 19 50 29Z" fill="#ec749b"/>
+      <path d="M46 28C29 28 17 19 15 9C29 7 42 14 46 28Z" fill="#56acf0"/>
+      <path d="M54 28C71 28 83 19 85 9C71 7 58 14 54 28Z" fill="#ec749b"/>
+      <path d="M49 30C39 35 29 36 21 34C29 27 39 25 49 30Z" fill="#8dc7f2"/>
+      <path d="M51 30C61 35 71 36 79 34C71 27 61 25 51 30Z" fill="#f3a8c2"/>
+    </svg>
+    <div class="brand-copy"><h1>Center</h1><p>Nine Men's Morris &amp; Corner Cross</p></div>
+  </div>
 </header>
 
 <div class="shell">
