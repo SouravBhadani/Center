@@ -138,7 +138,7 @@ public class MainActivity extends ComponentActivity {
             if (GAME_ASSET_URL.equals(url)) {
               return false;
             }
-            if (url.startsWith("https://games.skyr.space/")) {
+            if (url.startsWith("https://center.games.skyr.space/") || url.startsWith("https://games.skyr.space/")) {
               MainActivity.this.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
             }
             return true;
