@@ -64,8 +64,8 @@ jobs:
           grep -q 'data-ad-slot="4574739941"' dist/index.html
           grep -q 'data-ad-slot="3541548233"' dist/index.html
           grep -q 'rel="canonical"' dist/index.html
-          grep -q 'games.skyr.space/privacy-policy.html' dist/index.html
-          grep -q 'games.skyr.space/terms.html' dist/index.html
+          grep -q 'center.games.skyr.space/privacy-center.html' dist/index.html
+          grep -q 'center.games.skyr.space/terms-center.html' dist/index.html
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
