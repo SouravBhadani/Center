@@ -54,3 +54,30 @@ jobs:
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Build signed release AAB when upload-key secrets are available
+        id: release
+        env:
+          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$UPLOAD_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "Upload-key secrets are not configured; skipping signed AAB build."
+            echo "built=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
+          test -s my-upload-key.jks
+          ./gradlew --no-daemon :app:bundleRelease
+          echo "built=true" >> "$GITHUB_OUTPUT"
+
+      - name: Upload signed release AAB
+        if: steps.release.outputs.built == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: center-release-aab-${{ github.sha }}
+          path: app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
