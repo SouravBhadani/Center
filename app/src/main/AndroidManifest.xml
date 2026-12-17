@@ -11,9 +11,9 @@
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
-        android:icon="@drawable/ic_launcher_legacy"
+        android:icon="@drawable/center_app_icon"
         android:label="@string/app_name"
-        android:roundIcon="@drawable/ic_launcher_legacy"
+        android:roundIcon="@drawable/center_app_icon"
         android:supportsRtl="true"
         android:theme="@style/Theme.MyApplication">
         <meta-data
