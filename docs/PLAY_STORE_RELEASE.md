@@ -44,6 +44,10 @@ Features:
 
 Game progress and preferences are stored locally on your device. The Android app contains advertising.
 
+## Consent implementation
+
+The Android branch integrates Google's User Messaging Platform (UMP) SDK 4.0.0. It refreshes consent information at launch, displays required consent forms, gates AdMob initialization on `canRequestAds()`, and exposes a privacy-choices entry point when UMP requires one. Before release, create and publish the applicable messages in AdMob **Privacy & messaging**, configure the correct privacy policy URL, and test consent flows in required regions. The code integration alone does not configure the AdMob account or establish legal compliance.
+
 ## Play Console declarations — complete from actual product configuration
 - Contains ads: **Yes** (Google Mobile Ads SDK is integrated).
 - App access: no login is required; provide this explanation in the declaration.
