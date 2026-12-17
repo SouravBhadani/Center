@@ -78,7 +78,8 @@ class ExampleRobolectricTest {
 
     val adContainer = activity.findViewById<FrameLayout>(R.id.ad_container)
     assertNotNull(adContainer)
-    assertEquals(View.VISIBLE, adContainer.visibility)
+    // The banner stays hidden until consent is resolved and AdMob returns a loaded ad.
+    assertEquals(View.GONE, adContainer.visibility)
   }
 
   @Test
