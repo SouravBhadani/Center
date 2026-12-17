@@ -16,6 +16,17 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run game regression tests
+        run: |
+          set -euo pipefail
+          node center-tests.mjs
+          node temp-asset-tests.mjs
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
