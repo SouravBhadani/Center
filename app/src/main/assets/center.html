@@ -1233,15 +1233,18 @@ body{
     radial-gradient(ellipse at 92% 18%,rgba(246,166,202,.25),transparent 38%),
     linear-gradient(160deg,#f3f8ff 0%,#fbfaff 52%,#fff0f7 100%);
 }
-.brand-header{padding:12px 16px 8px;text-align:center}
-.brand-mark{height:34px;display:flex;justify-content:center;align-items:center}
-.brand-mark svg{width:90px;height:38px}
+.brand-header{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:5px 14px 4px;text-align:left;min-height:48px;
+}
+.brand-mark{width:42px;height:38px;flex:0 0 42px;display:flex;justify-content:center;align-items:center}
+.brand-mark svg{width:42px;height:38px}
 .brand-header h1{
-  margin:0;font-family:Georgia,"Times New Roman",serif;font-size:clamp(38px,8vw,48px);
-  line-height:1.02;letter-spacing:-.04em;background:linear-gradient(120deg,#163d70,#315f9c 55%,#c4517d);
+  margin:0;font-family:Georgia,"Times New Roman",serif;font-size:27px;
+  line-height:1.05;letter-spacing:-.035em;background:linear-gradient(120deg,#163d70,#315f9c 55%,#c4517d);
   -webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.brand-header p{margin:4px 0 0;color:#1b3159;font-size:13px;font-weight:600}
+.brand-header p{margin:2px 0 0;color:#1b3159;font-size:10.5px;font-weight:600;line-height:1.2}
 .shell{width:min(520px,100% - 24px);margin:8px auto 0;gap:10px}
 .page-tabs{
   display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;
