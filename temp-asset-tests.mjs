@@ -78,6 +78,12 @@ class FakeElement {
   emit(ev) {
     (this.listeners[ev] || []).forEach(fn => fn({ target: this, preventDefault() {} }));
   }
+  querySelector(selector) {
+    return findDescendants(this, selector)[0] || null;
+  }
+  querySelectorAll(selector) {
+    return findDescendants(this, selector);
+  }
   matches(selector) {
     return selector.split(/\s+/).every(() => true);
   }
