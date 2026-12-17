@@ -524,7 +524,7 @@ assert.equal(game.getSettings().highlightUsedMills, false, 'Toolbar toggle shoul
 game.newGame();
 assert.equal(byId.get('setupPage').classList.contains('hidden'), false);
 assert.equal(byId.get('personalizePage').classList.contains('hidden'), true);
-byId.get('tabPersonalizeBtn').click();
+byId.get('morePersonaliseBtn').click(); // Open Personalise from the More page entry point
 assert.equal(byId.get('setupPage').classList.contains('hidden'), true);
 assert.equal(byId.get('personalizePage').classList.contains('hidden'), false);
 byId.get('backToSetupBtn').click();
