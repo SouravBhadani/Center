@@ -1,6 +1,7 @@
 name: Center Android CI
 
 on:
+  workflow_dispatch:
   pull_request:
     branches: [main]
   push:
@@ -45,3 +46,11 @@ jobs:
           set -euo pipefail
           chmod +x ./gradlew
           ./gradlew --no-daemon :app:testDebugUnitTest :app:assembleDebug
+
+      - name: Upload debug APK for device testing
+        uses: actions/upload-artifact@v4
+        with:
+          name: center-debug-${{ github.sha }}
+          path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14
