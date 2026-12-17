@@ -58,18 +58,19 @@ jobs:
       - name: Build signed release AAB when upload-key secrets are available
         id: release
         env:
-          UPLOAD_KEYSTORE_BASE64: ${{ secrets.UPLOAD_KEYSTORE_BASE64 }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PATH: ${{ runner.temp }}/center-upload-key.jks
           STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
         run: |
           set -euo pipefail
-          if [ -z "$UPLOAD_KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_PASSWORD" ]; then
             echo "Upload-key secrets are not configured; skipping signed AAB build."
             echo "built=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
-          printf '%s' "$UPLOAD_KEYSTORE_BASE64" | base64 --decode > my-upload-key.jks
-          test -s my-upload-key.jks
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
           ./gradlew --no-daemon :app:bundleRelease
           echo "built=true" >> "$GITHUB_OUTPUT"
 
