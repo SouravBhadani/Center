@@ -111,7 +111,7 @@ public class MainActivity extends ComponentActivity {
     settings.setDisplayZoomControls(false);
     settings.setCacheMode(WebSettings.LOAD_DEFAULT);
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-      settings.setSafeBrowsingEnabled(false);
+      settings.setSafeBrowsingEnabled(true);
     }
 
     webView.addJavascriptInterface(new GameStorageBridge(this), BRIDGE_NAME);
