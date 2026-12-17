@@ -40,8 +40,6 @@ public class MainActivity extends ComponentActivity {
   private static final String GAME_ASSET_URL = "file:///android_asset/center.html";
   private static final String BRIDGE_NAME = "AndroidBridge";
   private static final int PEARL_BG_COLOR = Color.parseColor("#F4F8FD");
-  private static final String PRODUCTION_BANNER_ID = "ca-app-pub-8111639853717428/6063097344";
-  private static final String TEST_BANNER_ID = "ca-app-pub-3940256099942544/9214589741";
 
   private WebView gameWebView;
   private FrameLayout adContainer;
@@ -232,7 +230,7 @@ public class MainActivity extends ComponentActivity {
     }
 
     adView = new AdView(this);
-    adView.setAdUnitId(BuildConfig.DEBUG ? TEST_BANNER_ID : PRODUCTION_BANNER_ID);
+    adView.setAdUnitId(BuildConfig.ADMOB_BANNER_AD_UNIT_ID);
     adView.setBackgroundColor(PEARL_BG_COLOR);
     adView.setAdListener(
         new AdListener() {
