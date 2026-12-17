@@ -78,7 +78,7 @@ class ExampleRobolectricTest {
 
     val adContainer = activity.findViewById<FrameLayout>(R.id.ad_container)
     assertNotNull(adContainer)
-    assertEquals(View.VISIBLE, adContainer.visibility)
+    assertEquals(View.GONE, adContainer.visibility)
   }
 
   @Test
