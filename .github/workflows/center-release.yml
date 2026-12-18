@@ -77,13 +77,25 @@ jobs:
           set -euo pipefail
           jarsigner -verify app/build/outputs/bundle/release/app-release.aab
 
-      - name: Upload release files
+      - name: Verify native debug symbols
+        run: |
+          set -euo pipefail
+          SYMBOLS_FILE="app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip"
+          if [[ ! -s "$SYMBOLS_FILE" ]]; then
+            echo "::error::Native debug symbols ZIP was not generated. Check the release NDK debugSymbolLevel configuration."
+            find app/build/outputs -maxdepth 5 -type f -print
+            exit 1
+          fi
+          echo "Native debug symbols ready: $SYMBOLS_FILE"
+
+      - name: Upload release files and native debug symbols
         uses: actions/upload-artifact@v4
         with:
           name: Center-Android-Release
           path: |
             app/build/outputs/apk/release/app-release.apk
             app/build/outputs/bundle/release/app-release.aab
+            app/build/outputs/native-debug-symbols/release/native-debug-symbols.zip
           if-no-files-found: error
           retention-days: 14
 
