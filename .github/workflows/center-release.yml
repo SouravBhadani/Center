@@ -107,9 +107,9 @@ jobs:
                   raise SystemExit(f"Could not read {label} from app/build.gradle.kts")
               return match.group(1)
 
-          version_code = required(r"^\\s*versionCode\\s*=\\s*(\\d+)\\s*$", "versionCode")
-          version_name = required(r'^\\s*versionName\\s*=\\s*"([^"]+)"\\s*$', "versionName")
-          application_id = required(r'^\\s*applicationId\\s*=\\s*"([^"]+)"\\s*$', "applicationId")
+          version_code = required(r"^\s*versionCode\s*=\s*(\d+)\s*$", "versionCode")
+          version_name = required(r'^\s*versionName\s*=\s*"([^"]+)"\s*$', "versionName")
+          application_id = required(r'^\s*applicationId\s*=\s*"([^"]+)"\s*$', "applicationId")
 
           print(f"version_code={version_code}")
           print(f"version_name={version_name}")
