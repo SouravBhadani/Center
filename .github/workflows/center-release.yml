@@ -90,6 +90,7 @@ jobs:
       # Runs only after every release step above succeeds. Reads the version
       # directly from the Android module so the log and summary match the build.
       - name: Report successful release version
+        id: version
         if: success()
         shell: bash
         run: |
