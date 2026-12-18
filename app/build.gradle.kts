@@ -13,7 +13,7 @@ android {
     applicationId = "com.skyr.centermorris.qrtxmv"
     minSdk = 24
     targetSdk = 36
-    versionCode = 1
+    versionCode = 2
     versionName = "1.0"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -42,6 +42,11 @@ android {
       buildConfigField("String", "ADMOB_BANNER_AD_UNIT_ID", "\"ca-app-pub-8111639853717428/6063097344\"")
       isMinifyEnabled = false
       isShrinkResources = false
+      // Package native symbol-table data in the AAB so Play Console can symbolicate native crashes.
+      // SYMBOL_TABLE is smaller than FULL while still providing native function names.
+      ndk {
+        debugSymbolLevel = "SYMBOL_TABLE"
+      }
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
       // Do not remove or modify this signingConfig assignment. It is necessary for Android apps in
       // AI Studio.
