@@ -1,4 +1,3 @@
-
 name: Center Android Release
 
 on:
@@ -87,3 +86,40 @@ jobs:
             app/build/outputs/bundle/release/app-release.aab
           if-no-files-found: error
           retention-days: 14
+
+      # Runs only after every release step above succeeds. Reads the version
+      # directly from the Android module so the log and summary match the build.
+      - name: Report successful release version
+        if: success()
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import re
+          from pathlib import Path
+
+          gradle_file = Path("app/build.gradle.kts").read_text(encoding="utf-8")
+
+          def required(pattern, label):
+              match = re.search(pattern, gradle_file, re.MULTILINE)
+              if not match:
+                  raise SystemExit(f"Could not read {label} from app/build.gradle.kts")
+              return match.group(1)
+
+          version_code = required(r"^\\s*versionCode\\s*=\\s*(\\d+)\\s*$", "versionCode")
+          version_name = required(r'^\\s*versionName\\s*=\\s*"([^"]+)"\\s*$', "versionName")
+          application_id = required(r'^\\s*applicationId\\s*=\\s*"([^"]+)"\\s*$', "applicationId")
+
+          print(f"version_code={version_code}")
+          print(f"version_name={version_name}")
+          print(f"application_id={application_id}")
+          PY
+
+          {
+            echo "## Center Android release succeeded"
+            echo ""
+            echo "- **App version:** ${{ steps.version.outputs.version_name }}"
+            echo "- **Version code:** ${{ steps.version.outputs.version_code }}"
+            echo "- **Application ID:** ${{ steps.version.outputs.application_id }}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Release successful: Center ${{ steps.version.outputs.version_name }} (version code ${{ steps.version.outputs.version_code }})"
