@@ -47,16 +47,18 @@ jobs:
 
       - name: Copy public site metadata
         run: |
-          cp CNAME ads.txt robots.txt sitemap.xml dist/
+          cp CNAME ads.txt app-ads.txt robots.txt sitemap.xml dist/
           touch dist/.nojekyll
 
       - name: Validate deployment artifact
         run: |
           test -s dist/index.html
           test -s dist/ads.txt
+          test -s dist/app-ads.txt
           test -s dist/robots.txt
           test -s dist/sitemap.xml
           grep -q 'google.com, pub-8111639853717428, DIRECT, f08c47fec0942fa0' dist/ads.txt
+          grep -q 'google.com, pub-8111639853717428, DIRECT, f08c47fec0942fa0' dist/app-ads.txt
           grep -q 'adsbygoogle.js' dist/index.html
           test "$(grep -o 'adsbygoogle.js' dist/index.html | wc -l)" -eq 1
           grep -q 'google-adsense-account' dist/index.html
